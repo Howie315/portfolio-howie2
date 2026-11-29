@@ -352,34 +352,6 @@
 .portfolio-footer-meta .portfolio-wordmark {
   font-size: 26px;
 }
-.studio-back {
-  position: fixed;
-  top: 104px;
-  left: 24px;
-  z-index: 100;
-  color: white;
-  background: #172b31;
-  border: 1px solid #92a4a5;
-  border-radius: 24px;
-  padding: 10px 17px;
-  font-size: 13px;
-  text-decoration: none;
-}
-.studio-loading {
-  position: relative;
-  z-index: 5;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  background: #172b31;
-}
-.studio-loading a {
-  text-decoration: underline;
-}
 @media (min-width: 1600px) {
   .portfolio-header,
   .portfolio-section,

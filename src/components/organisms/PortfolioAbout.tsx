@@ -1,5 +1,4 @@
 import { profile } from "../../data/site";
-import PortfolioLink from "../atoms/PortfolioLink";
 
 export default function PortfolioAbout() {
   return (
@@ -48,9 +47,6 @@ export default function PortfolioAbout() {
             <p>API integration · AI interfaces · Developer workflows</p>
           </div>
         </div>
-        <PortfolioLink href="?view=studio" secondary>
-          Explore my 3D studio
-        </PortfolioLink>
       </div>
     </section>
   );

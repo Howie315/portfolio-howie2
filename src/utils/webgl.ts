@@ -6,12 +6,12 @@ export const isWebGLSupported = (): boolean => {
   try {
     const canvas = document.createElement("canvas");
 
-    return Boolean(
-      window.WebGLRenderingContext &&
-      (canvas.getContext("webgl2") ||
-        canvas.getContext("webgl") ||
-        canvas.getContext("experimental-webgl")),
-    );
+    // Current Three.js renderers require WebGL 2. Release the probe context
+    // so this capability check does not reserve another GPU context.
+    const context = canvas.getContext("webgl2");
+    if (!context) return false;
+    context.getExtension("WEBGL_lose_context")?.loseContext();
+    return true;
   } catch {
     return false;
   }

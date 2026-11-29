@@ -38,7 +38,7 @@ The following maps the recruiter’s likely task to a design decision. These are
 | Understand contribution             | Label Howie’s contribution separately from project summary and stack.                 | This distinguishes individual work from team or product context.                             |
 | Check experience                    | Present roles in chronological order with dates, role, company, and readable bullets. | A familiar timeline is fast to scan and works without animation.                             |
 | Make contact                        | Keep a visible contact route in navigation, at the end of the page, and in the hero.  | The next step remains easy to find after reading or skipping sections.                       |
-| Explore the visual craft            | Offer the existing 3D studio as an optional destination.                              | The room can reward interested visitors without becoming a gate to essential content.        |
+| Explore the visual craft            | Integrate a new R3F interface sculpture into the main hero.                           | Visitors can see real 3D craft immediately while the page remains readable and navigable.    |
 | Browse on mobile                    | Use stacked content, touch-safe controls, and a reduced-cost or static visual.        | WebGL scenes and hover-only affordances are less reliable on phones and lower-power devices. |
 
 ## Reference notes and tradeoffs
@@ -75,13 +75,13 @@ The following maps the recruiter’s likely task to a design decision. These are
 
 **Tradeoff:** A linear page is less exploratory than a world map, but it supports scanning, direct links, browser find, and assistive technology.
 
-### Optional 3D room
+### Main-page 3D sculpture
 
-**Observed:** R3F portfolio examples show how rooms and objects can serve as interactive portfolio navigation, and Bruno Simon’s scene makes this a memorable form of authorship.
+**Observed:** R3F portfolio examples use modeled objects and environments as memorable visual signatures. Hamish Williams and JavaScript Mastery's project demonstrate that a WebGL centerpiece can coexist with ordinary page content and navigation.
 
-**Recommendation:** Retain the existing studio as an opt-in mode, link to it from About or a discreet secondary action, and always provide a return path to the conventional portfolio.
+**Recommendation:** Remove the old studio mode and build a new, original R3F interface sculpture into the main page. Frame it as a composed landscape: a clear focal object, readable depth layers, and enough breathing room for the hero copy and actions. Keep the sculpture decorative; retain semantic HTML for identity, navigation, projects, and contact.
 
-**Tradeoff:** This preserves the author’s 3D craft while keeping the default page focused on projects and career evidence.
+**Tradeoff:** Showing real geometry in the first screen adds WebGL cost and failure modes. Lazy-load the scene, cap pixel ratio, honor reduced motion and low-capability preferences, and keep a stable CSS/DOM fallback visible if WebGL cannot start.
 
 ## Recommendations for Howie’s portfolio
 
@@ -92,7 +92,7 @@ These are design recommendations drawn from the reference review and the stated 
 3. **Engineered layered interface hero.** Use CSS-rendered interface cards, depth, shadows, and restrained pointer response to communicate product UI craft. Keep it illustrative and aria-hidden; do not imply it is a real product screenshot or a playable 3D object.
 4. **Selected-work case studies.** Give each project a clear title, problem/context, Howie’s contribution, outcome/impact where known, technology, and available demo/source links. Use real screenshots as evidence; avoid floating logo clouds as a substitute for outcomes.
 5. **Linear, semantic content.** Keep Experience, About, Work, and Contact in a predictable vertical reading order with named anchor links. Preserve a skip link, meaningful headings, keyboard focus, and selectable text.
-6. **Optional existing 3D studio.** Keep the existing R3F room available as an opt-in “Explore my 3D studio” destination. Do not make it the required path to résumé, case studies, or contact. Preserve the familiar experience for visitors without WebGL or pointer input.
+6. **New main-page R3F sculpture.** Retire the old studio rather than preserving its mode or interactions. Create an original interface-inspired object/scene with deliberate landscape framing and let it support, not replace, the recruiter-first copy and actions. Keep the composition legible without WebGL or pointer input.
 7. **Be explicit about project evidence.** Use factual language for employers, responsibilities, and achievements. Don’t invent metrics or claim a project is publicly available when its link is not.
 
 ## Assets and licensing
@@ -111,7 +111,10 @@ The following are recommended validation points, not claims that every cited rep
 - Honor `prefers-reduced-motion`; stop decorative animation when the hero is off screen or the tab is hidden.
 - Ensure every control works by keyboard and touch, provide visible focus, and avoid pointer-only interactions.
 - Keep the scene decorative to assistive technology when it adds no information; do not hide meaningful labels or actions inside an aria-hidden canvas/element tree.
-- Limit device pixel ratio and scene complexity on mobile/low-capability devices. Lazy-load the optional studio and avoid continuous rendering when nothing changes.
+- Limit device pixel ratio and scene complexity on mobile/low-capability devices. Lazy-load the scene and avoid continuous rendering when nothing changes.
+- For mostly static R3F scenes, prefer `frameloop="demand"` and invalidate after interaction; use a continuous loop only while visible animation needs it. Keep `useFrame` work small, mutate Three.js objects directly, and never call React state setters per frame. R3F documents automatic callback cleanup on unmount and `Suspense`-based loader fallback behavior ([hooks](https://r3f.docs.pmnd.rs/api/hooks), [performance scaling](https://r3f.docs.pmnd.rs/advanced/scaling-performance)).
+- Preserve artwork texture proportions, mark color textures with `SRGBColorSpace`, and dispose only resources the component owns; shared loader-cached assets must not be disposed by an individual consumer ([Texture](https://threejs.org/docs/pages/Texture.html), [disposal guide](https://threejs.org/manual/pages/how-to-dispose-of-objects.html), [color management](https://threejs.org/manual/en/color-management.html)).
+- Use anime.js v4 scopes for hero animation lifecycle, gate animation via its reduced-motion media query support, and clean up pointer/scroll listeners and any custom animation frame loop on unmount ([scope media queries](https://animejs.com/documentation/scope/scope-parameters/mediaqueries), [scope lifecycle](https://animejs.com/documentation/scope), [onScroll](https://animejs.com/documentation/events/onscroll/)).
 - Check the layout at narrow phone widths, 200% zoom, keyboard-only navigation, reduced motion, and with WebGL unavailable.
 - Verify each résumé, project, contact, and social link, including new-tab behavior and meaningful link labels.
 - Inspect actual project screenshots and text for accidental disclosure of private information before publishing.
