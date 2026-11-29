@@ -3,20 +3,25 @@ import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Color } from "three";
 import {
   valleyPalettes,
+  valleyRainPalettes,
   type ValleyMood,
   type ValleyMotion,
+  type ValleyWeather,
 } from "../../../quarks/valley";
 import { ValleyWater } from "./ValleyWater";
+import { ValleyRain } from "./ValleyRain";
 
 export interface ValleySceneProps {
   motion: ValleyMotion;
   mood: ValleyMood;
+  weather: ValleyWeather;
   onReady?: () => void;
 }
 
 export function ValleyScene({
   motion,
   mood,
+  weather,
   onReady,
 }: ValleySceneProps): React.JSX.Element {
   const { invalidate, camera, size } = useThree();
@@ -84,19 +89,21 @@ export function ValleyScene({
   useEffect(() => {
     invalidate();
   }, [invalidate, mood, motion]);
-  const mist = useMemo(() => new Color(valleyPalettes[mood].mist), [mood]);
+  const raining = weather === "rain";
+  const atmosphere = raining ? valleyRainPalettes[mood] : valleyPalettes[mood];
+  const mist = useMemo(() => new Color(atmosphere.mist), [atmosphere.mist]);
   const dusk = mood === "dusk";
   return (
     <>
-      <color attach="background" args={[valleyPalettes[mood].sky]} />
-      <fog attach="fog" args={[mist, 15, 50]} />
+      <color attach="background" args={[atmosphere.sky]} />
+      <fog attach="fog" args={[mist, raining ? 12 : 15, raining ? 38 : 50]} />
       <ambientLight
-        intensity={dusk ? 0.8 : 1.05}
+        intensity={(dusk ? 0.8 : 1.05) * (raining ? 0.9 : 1)}
         color={dusk ? "#b2b7f0" : "#dcecff"}
       />
       <directionalLight
         position={[-4, 9, 8]}
-        intensity={dusk ? 2.0 : 2.5}
+        intensity={(dusk ? 2.0 : 2.5) * (raining ? 0.65 : 1)}
         color={dusk ? "#f3cebb" : "#fff6e5"}
         castShadow
         shadow-mapSize-width={1024}
@@ -116,9 +123,11 @@ export function ValleyScene({
         <ValleyWater
           mood={mood}
           animate={motion === "running"}
+          raining={raining}
           onReady={onReady}
         />
       </Suspense>
+      <ValleyRain mood={mood} weather={weather} motion={motion} />
     </>
   );
 }

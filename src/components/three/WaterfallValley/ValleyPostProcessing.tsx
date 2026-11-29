@@ -22,6 +22,7 @@ import {
   Vector2,
   WebGLRenderTarget,
 } from "three";
+import { lensFieldFragment, lensRefractFragment } from "./lensRainShaders";
 
 export interface ValleyPostProcessingProps {
   mood: ValleyMood;
@@ -31,18 +32,6 @@ export interface ValleyPostProcessingProps {
 
 const fullscreenVertex = `varying vec2 vUv; void main(){vUv=uv;gl_Position=vec4(position.xy,0.0,1.0);}`;
 const copyFragment = `uniform sampler2D uImage; varying vec2 vUv; void main(){gl_FragColor=texture2D(uImage,vUv);}`;
-
-const fieldFragment = `uniform vec2 uFieldSize; uniform float uAspect; uniform float uPhase; uniform float uIntensity; varying vec2 vUv;
-float hashCell(vec2 id){vec3 h=fract(vec3(id.xyx)*vec3(.1031,.1030,.0973));h+=dot(h,h.yzx+33.33);return fract((h.x+h.y)*h.z);}
-float layer(vec2 p,float density,float travel,float wet,bool moving){vec2 grid=p*density;float col=floor(grid.x);grid.y+=hashCell(vec2(col,1.))*8.+travel*mix(.65,1.35,hashCell(vec2(col,3.)));vec2 cell=floor(grid);float seed=hashCell(cell+7.3);float cov=smoothstep(seed,seed+.12,wet*(moving?.74:.94));float radius=mix(.065,.17,hashCell(cell+19.));vec2 local=fract(grid)-vec2(mix(.24,.76,hashCell(cell+2.6)),moving?.28:.52);if(moving)local.x+=.024*sin(8.*local.y+seed*6.283);vec2 head=local/vec2(radius,radius*(moving?1.23:1.));float h=pow(max(0.,1.-dot(head,head)),1.45);if(moving){float along=clamp(local.y/.54,0.,1.);float width=radius*mix(.34,.06,along);h=max(h,.24*(1.-smoothstep(0.,width,abs(local.x)))*smoothstep(0.,.08,local.y)*(1.-along));}return cov*h;}
-float heightAt(vec2 p){return max(.65*layer(p,38.,0.,uIntensity,false),layer(p+vec2(.13,.21),12.,uPhase*.52,uIntensity,true));}
-void main(){vec2 p=vUv*vec2(uAspect,1.);float stepSize=1./max(1.,uFieldSize.y);float h=heightAt(p);vec2 slope=vec2(heightAt(p+vec2(stepSize,0.))-heightAt(p-vec2(stepSize,0.)),heightAt(p+vec2(0.,stepSize))-heightAt(p-vec2(0.,stepSize)))/(2.*stepSize);vec2 encoded=vec2(128./255.)+(127./255.)*clamp(slope/125.,-1.,1.);gl_FragColor=vec4(encoded,h,1.);}`;
-
-const refractFragment = `uniform sampler2D uScene; uniform sampler2D uField; uniform float uAspect; uniform float uAmount; uniform float uBend; varying vec2 vUv;
-void main(){vec3 data=texture2D(uField,vUv).rgb;vec2 slope=(data.rg*255.-128.)/127.;vec2 bend=slope*vec2(1./uAspect,1.)*uBend*clamp(uAmount,0.,1.);vec4 scene=texture2D(uScene,clamp(vUv+bend,0.,1.));float glint=max(0.,dot(slope,vec2(-.6,.8)))*data.b*uAmount*.12;gl_FragColor=vec4(scene.rgb*(1.+glint),scene.a);
-#include <tonemapping_fragment>
-#include <colorspace_fragment>
-}`;
 
 const burnFragment = `uniform sampler2D uFrom;uniform sampler2D uTo;uniform sampler2D uNoise;uniform vec2 uResolution;uniform float uProgress;uniform float uDirection;uniform float uSeed;varying vec2 vUv;
 float n(vec2 p){return texture2D(uNoise,fract(p)).r;}float broad(vec2 p){return .55*n(p*.52)+.3*n(p*1.17+3.1)+.15*n(p*2.44+7.2);}float aa(float x,float w){return clamp(.5+x/max(w,1e-4),0.,1.);}
@@ -148,7 +137,7 @@ export function ValleyPostProcessing({
           uIntensity: { value: 0 },
         },
         vertexShader: fullscreenVertex,
-        fragmentShader: fieldFragment,
+        fragmentShader: lensFieldFragment,
         depthTest: false,
         depthWrite: false,
         toneMapped: false,
@@ -163,10 +152,10 @@ export function ValleyPostProcessing({
           uField: { value: null },
           uAspect: { value: 1 },
           uAmount: { value: 0 },
-          uBend: { value: 0.005 },
+          uBend: { value: 0.009 },
         },
         vertexShader: fullscreenVertex,
-        fragmentShader: refractFragment,
+        fragmentShader: lensRefractFragment,
         depthTest: false,
         depthWrite: false,
         toneMapped: true,
@@ -345,14 +334,14 @@ export function ValleyPostProcessing({
       if (weather === "rain") {
         if (motion === "running") phase.current += dt;
         fieldMaterial.uniforms.uPhase.value = phase.current;
-        fieldMaterial.uniforms.uIntensity.value = 0.58;
+        fieldMaterial.uniforms.uIntensity.value = 0.78;
         gl.setRenderTarget(fieldTarget);
         gl.clear();
         gl.render(pingQuad.scene, ortho);
         refractMaterial.uniforms.uScene.value = current;
         refractMaterial.uniforms.uField.value = fieldTarget.texture;
         refractMaterial.uniforms.uAspect.value = aspect.current;
-        refractMaterial.uniforms.uAmount.value = 0.72;
+        refractMaterial.uniforms.uAmount.value = 0.9;
         gl.toneMapping = savedTone;
         gl.setRenderTarget(null);
         gl.clear();

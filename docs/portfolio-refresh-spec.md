@@ -4,6 +4,7 @@ This records the user's requested work and subsequent clarifications in the curr
 
 - Refresh the existing portfolio and its visuals so recruiters and prospective employers can understand Howie's work and experience.
 - Continue the Valley of the End as one ongoing animated scene behind the whole website, including projects, experience, about, and contact.
+- Make rain visibly fall through the Valley, rather than relying only on subtle lens refraction. Start with rain enabled and expose its current state in the persistent controls.
 - Research popular open-source 3D JavaScript portfolios on GitHub. Use GPT-6 Luna sub-agents to research, design, plan, and implement the refresh.
 - Apply Atomic Design, the anime.js 4 CSS 3D hero framework, React Three Fiber guidance, frontend-design, and Vercel React best practices.
 - Replace the retired studio mode with a React Three Fiber adaptation of the user-supplied Valley Of The End GLB on the main page. Follow the user's specific anime-inspired Stylized Components Waterfall reference, while keeping career and project information easy to reach.

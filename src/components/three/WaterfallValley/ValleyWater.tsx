@@ -14,6 +14,7 @@ import { ValleyModel } from "./ValleyModel";
 interface ValleyWaterProps {
   mood: ValleyMood;
   animate: boolean;
+  raining: boolean;
   onReady?: () => void;
 }
 const vertex = /* glsl */ `
@@ -35,6 +36,7 @@ const noise = /* glsl */ `
 `;
 const waterFragment = /* glsl */ `
   uniform float uTime;
+  uniform float uRain;
   uniform vec3 uDeep, uShallow;
   varying vec2 vUv;
   varying vec3 vWorld;
@@ -66,6 +68,23 @@ const waterFragment = /* glsl */ `
     float ripple = abs(sin(radius*11.0-uTime*3.6));
     float foam = (1.0-smoothstep(0.025,0.1,ripple))*exp(-radius*0.9);
     color = mix(color,vec3(0.84,1.0,0.96),foam*0.8);
+    if (uRain > 0.0) {
+      vec2 rainUv = vWorld.xz * 1.6;
+      vec2 tile = floor(rainUv), local = fract(rainUv);
+      float impacts = 0.0;
+      for (int y=-1; y<=1; y++) {
+        for (int x=-1; x<=1; x++) {
+          vec2 neighbour = vec2(float(x), float(y));
+          float seed = hash(tile + neighbour + 41.0);
+          vec2 center = vec2(seed, hash(tile + neighbour + 83.0));
+          float age = fract(uTime * 1.1 + seed * 7.0);
+          float d = length(local - neighbour - center);
+          float ring = 1.0 - smoothstep(0.008, 0.025, abs(d - (0.015 + age * 0.32)));
+          impacts += ring * (1.0 - age) * (1.0 - age);
+        }
+      }
+      color = mix(color, vec3(0.77, 0.95, 1.0), min(0.65, impacts * 0.46) * uRain);
+    }
     gl_FragColor = vec4(color,1.0);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
@@ -134,6 +153,7 @@ const mistFragment = /* glsl */ `
 export function ValleyWater({
   mood,
   animate,
+  raining,
   onReady,
 }: ValleyWaterProps): React.JSX.Element {
   const asset = useLoader(GLTFLoader, "/models/valley/valley-of-the-end.glb");
@@ -143,6 +163,7 @@ export function ValleyWater({
       pool: new ShaderMaterial({
         uniforms: {
           uTime: { value: 0 },
+          uRain: { value: 0 },
           uDeep: { value: new Color() },
           uShallow: { value: new Color() },
         },
@@ -198,12 +219,13 @@ export function ValleyWater({
     [materials, sprayGeometry],
   );
   useEffect(() => {
+    materials.pool.uniforms.uRain.value = raining ? 1 : 0;
     materials.pool.uniforms.uDeep.value.set(valleyPalettes[mood].deepWater);
     materials.pool.uniforms.uShallow.value.set(
       valleyPalettes[mood].shallowWater,
     );
     materials.fall.uniforms.uTone.value.set(valleyPalettes[mood].waterfall);
-  }, [materials, mood]);
+  }, [materials, mood, raining]);
   useFrame((_, delta) => {
     if (animate) time.current += Math.min(delta, 0.05);
     for (const material of Object.values(materials))

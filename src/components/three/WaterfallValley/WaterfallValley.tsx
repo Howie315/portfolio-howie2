@@ -43,7 +43,12 @@ export default function WaterfallValley({
       }}
       style={{ width: "100%", height: "100%", touchAction: "pan-y" }}
     >
-      <ValleyScene motion={motion} mood={mood} onReady={onReady} />
+      <ValleyScene
+        motion={motion}
+        mood={mood}
+        weather={weather}
+        onReady={onReady}
+      />
       <ValleyPostProcessing mood={mood} motion={motion} weather={weather} />
     </Canvas>
   );

@@ -32,3 +32,14 @@ export const valleyPalettes = {
     waterfall: "#68aec7",
   },
 } as const satisfies Record<ValleyMood, ValleyPalette>;
+
+interface ValleyRainPalette {
+  sky: string;
+  mist: string;
+  streak: string;
+}
+
+export const valleyRainPalettes = {
+  day: { sky: "#668893", mist: "#6f949e", streak: "#d4edf7" },
+  dusk: { sky: "#4b5b78", mist: "#606c83", streak: "#c1d6f5" },
+} as const satisfies Record<ValleyMood, ValleyRainPalette>;

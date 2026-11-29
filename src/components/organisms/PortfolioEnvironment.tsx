@@ -24,7 +24,7 @@ const WaterfallValley = lazy(
 
 export default function PortfolioEnvironment() {
   const [mood, setMood] = useState<ValleyMood>("day");
-  const [weather, setWeather] = useState<ValleyWeather>("clear");
+  const [weather, setWeather] = useState<ValleyWeather>("rain");
   const [paused, setPaused] = useState(false);
   const [visible, setVisible] = useState(true);
   const [requested, setRequested] = useState(false);
@@ -56,6 +56,7 @@ export default function PortfolioEnvironment() {
         aria-hidden="true"
         data-scene-ready={ready}
         data-scene-motion={motion}
+        data-scene-weather={weather}
       >
         {requested && !reducedMotion ? (
           <VisualBoundary fallback={fallback} onFailure={onFailure}>
@@ -84,7 +85,9 @@ export default function PortfolioEnvironment() {
               ? "Still view"
               : paused
                 ? "Paused"
-                : "Live"}
+                : weather === "rain"
+                  ? "Rain · Live"
+                  : "Clear · Live"}
           </span>
           <i aria-hidden="true">⌃</i>
         </summary>
