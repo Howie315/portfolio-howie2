@@ -23,6 +23,7 @@ npm run preview
 
 - `src/quarks/portfolio.css`: shared color, typography, and utility tokens.
 - `src/components/atoms/`: small reusable controls.
+- `src/components/molecules/ContactAction.tsx`: shared contact dialog with email copying, Gmail, and email-app options.
 - `src/components/organisms/PortfolioHero/`: responsive perspective layers, animation, pointer response, and motion preferences.
 - `src/components/three/InterfaceSculpture/`: original Three.js device geometry, local screenshot textures, lighting, and rendering lifecycle.
 - `src/components/organisms/PortfolioWork/`: selected project case studies and screenshots.

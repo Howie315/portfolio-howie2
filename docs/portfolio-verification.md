@@ -24,6 +24,7 @@ Luna agents researched the reference portfolios, implemented the hero and scene 
 - No old studio links remain. The former query URL shows the current main page.
 - Sizzle thumbnails show the full 1196×787 landscape screenshots with `object-fit: contain`; all four load and remain uncropped at desktop and phone widths.
 - The screenshot viewer uses a native modal with Escape closing, keyboard focus containment, and focus restoration. The mobile menu closes after navigation; email copying announces success.
+- Both “Get in touch” controls open an on-page contact dialog instead of depending on a configured email app. Copying, clipboard-failure guidance, Gmail/email-app links, mobile sizing, initial focus, Tab containment, Escape closing, and focus restoration were checked in the built preview.
 - The revised MCP/AWS experience bullet is kept in both `src/data/experience.ts` and `public/resume.html`.
 - Changed-file formatting and diff whitespace checks pass. Browser captures are in ignored `output/playwright/`.
 

@@ -11,6 +11,7 @@ import {
 import type { ErrorInfo, JSX, ReactNode } from "react";
 import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion";
 import { isWebGLSupported } from "../../../utils/webgl";
+import ContactAction from "../../molecules/ContactAction";
 import "./PortfolioHero.css";
 
 interface PointerPosition {
@@ -255,12 +256,7 @@ const PortfolioHero = (): JSX.Element => {
             >
               View selected work <span aria-hidden="true">↘</span>
             </a>
-            <a
-              className="portfolio-hero__button portfolio-hero__button--text"
-              href="#contact"
-            >
-              Get in touch <span aria-hidden="true">↗</span>
-            </a>
+            <ContactAction className="portfolio-hero__button portfolio-hero__button--text" />
           </div>
           <div className="portfolio-hero__meta" data-hero-enter>
             <span className="portfolio-hero__meta-mark" aria-hidden="true">

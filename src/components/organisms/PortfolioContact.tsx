@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { contactMethods, emailContact } from "../../data/site";
-import PortfolioLink from "../atoms/PortfolioLink";
+import ContactAction from "../molecules/ContactAction";
 
 type CopyStatus = "idle" | "copied" | "failed";
 
@@ -35,7 +35,7 @@ export default function PortfolioContact() {
             I'd love to hear about your team.
           </p>
         </div>
-        <PortfolioLink href={email.href}>Get in touch</PortfolioLink>
+        <ContactAction />
       </div>
       <div className="portfolio-contact-links">
         <a href={email.href}>{email.value}</a>
