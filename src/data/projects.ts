@@ -49,14 +49,8 @@ export const projects: ReadonlyArray<Project> = [
   {
     title: "JymBois Fitness App",
     summary:
-      "A fitness tracker mobile app focused on workout planning, logs, timers, and a responsive mobile-first experience.",
-    technologies: [
-      "React Native",
-      "Firebase",
-      "JavaScript",
-      "Expo",
-      "Mobile-first Design",
-    ],
+      "A mobile app for tracking workouts, timing rest breaks, and reviewing training history.",
+    technologies: ["React Native", "Firebase", "JavaScript", "Expo"],
     href: "https://github.com/CS180-spring/cs180-22-jymbois",
     images: [
       { src: loginScreenImage, alt: "JymBois login screen" },
@@ -68,14 +62,8 @@ export const projects: ReadonlyArray<Project> = [
   {
     title: "Sizzle Messaging App",
     summary:
-      "A cross-platform messaging prototype for dietitians and patients, with Android, iOS, shared, and web project targets.",
-    technologies: [
-      "React",
-      "MongoDB",
-      "Kotlin Multiplatform",
-      "Swift",
-      "Android",
-    ],
+      "A messaging prototype for dietitians and patients, targeting Android, iOS, and web.",
+    technologies: ["React", "MongoDB", "Kotlin Multiplatform", "Swift"],
     href: "https://github.com/Howie315/Sizzle-Messaging",
     images: [
       { src: sizzleLoginImage, alt: "Sizzle login screen" },

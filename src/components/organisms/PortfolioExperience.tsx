@@ -9,16 +9,12 @@ export default function PortfolioExperience() {
       aria-labelledby="experience-heading"
     >
       <div className="portfolio-section-intro">
-        <p className="portfolio-kicker">Where I've contributed</p>
+        <p className="portfolio-kicker">Experience</p>
         <h2 id="experience-heading">
-          Built with teams.
-          <br />
-          Made for people.
+          Where I've
+          <br /> worked.
         </h2>
-        <p>
-          Product engineering across financial services, healthcare software,
-          and developer tools.
-        </p>
+        <p>Frontend roles in financial services and healthcare.</p>
         <ConnectedGlobe />
       </div>
       <div className="portfolio-career">

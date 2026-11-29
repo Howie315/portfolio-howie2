@@ -28,16 +28,13 @@ export default function PortfolioContact() {
       </div>
       <div className="portfolio-contact-top cursor-trail-content">
         <div>
-          <p className="portfolio-kicker">Let's talk</p>
+          <p className="portfolio-kicker">Contact</p>
           <h2 id="contact-heading">
-            Good work starts
-            <br />
-            with a conversation<span>.</span>
+            Let's talk<span>.</span>
           </h2>
           <p>
-            Hiring for frontend engineering, product UI, or AI integration work?
-            <br />
-            I'd love to hear about your team.
+            If you're hiring a frontend engineer, I'd like to hear about the
+            role.
           </p>
         </div>
         <ContactAction />
@@ -73,7 +70,6 @@ export default function PortfolioContact() {
         <a className="portfolio-wordmark" href="#top">
           howie<span>.</span>
         </a>
-        <p>Thoughtful interfaces. Solid engineering.</p>
         <p>© {new Date().getFullYear()} Howie Nguyen</p>
       </div>
     </footer>

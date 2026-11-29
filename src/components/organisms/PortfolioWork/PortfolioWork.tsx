@@ -5,7 +5,6 @@ import "./PortfolioWork.css";
 
 interface WorkItem {
   project: Project;
-  summary: string;
   category: string;
   contributionLabel: string;
   contribution: string;
@@ -17,27 +16,23 @@ interface WorkItem {
 const workItems = [
   {
     project: projects[1],
-    summary:
-      "A mobile fitness tracker for planning workouts, logging exercises, using a rest timer, and reviewing activity by date.",
-    category: "Mobile product · Team project",
+    category: "Team project",
     contributionLabel: "My contribution",
     contribution:
-      "Contributed the calendar experience, exercise log modals, and database and API work for workout records.",
+      "I worked on calendar screens, exercise log dialogs, and the workout database and APIs.",
     variant: "fitness",
     id: "jymbois",
-    sourceLabel: "Explore JymBois on GitHub",
+    sourceLabel: "View source on GitHub",
   },
   {
     project: projects[2],
-    summary:
-      "A cross-platform messaging concept for dietitians and patients, organized for Android, iOS, and web.",
-    category: "Cross-platform product · Team project",
-    contributionLabel: "Project focus",
+    category: "Team prototype",
+    contributionLabel: "Prototype screens",
     contribution:
-      "Messaging and account flows for dietitians and patients, organized across Android, iOS, shared, and web targets.",
+      "Sign-in, patient details, and conversations with the care team.",
     variant: "messaging",
     id: "sizzle",
-    sourceLabel: "Explore Sizzle Messaging on GitHub",
+    sourceLabel: "View source on GitHub",
   },
 ] as const satisfies ReadonlyArray<WorkItem>;
 
@@ -48,14 +43,13 @@ export const PortfolioWork = (): JSX.Element => (
     aria-labelledby="portfolio-work-title"
   >
     <div className="portfolio-work__intro">
-      <p className="portfolio-work__eyebrow">A few things I’ve helped make</p>
+      <p className="portfolio-work__eyebrow">Web & mobile</p>
       <div className="portfolio-work__heading-row">
         <h2 id="portfolio-work-title">
           Selected work<span>.</span>
         </h2>
         <p className="portfolio-work__lede">
-          Product interfaces shaped around real tasks, clear feedback, and the
-          people using them.
+          Two projects, with screenshots and source code.
         </p>
       </div>
     </div>
@@ -64,7 +58,6 @@ export const PortfolioWork = (): JSX.Element => (
       {workItems.map(
         ({
           project,
-          summary,
           category,
           contributionLabel,
           contribution,
@@ -93,7 +86,7 @@ export const PortfolioWork = (): JSX.Element => (
                 {category}
               </p>
               <h3>{project.title}</h3>
-              <p className="portfolio-work__summary">{summary}</p>
+              <p className="portfolio-work__summary">{project.summary}</p>
               <div className="portfolio-work__contribution">
                 <span>{contributionLabel}</span>
                 <p>{contribution}</p>

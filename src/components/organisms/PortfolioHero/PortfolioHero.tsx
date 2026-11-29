@@ -31,7 +31,7 @@ export default function PortfolioHero() {
         </h1>
         <p>
           Frontend engineer
-          <br /> React, TypeScript & AI tools
+          <br /> React & TypeScript
         </p>
       </div>
       <div className="portfolio-hero__introduction">
@@ -40,13 +40,13 @@ export default function PortfolioHero() {
             <span /> Currently at Synchrony
           </p>
           <h2 data-hero-enter>
-            Interfaces with purpose.
+            I build web apps
             <br />
-            <em>A mind that explores.</em>
+            <em>and developer tools.</em>
           </h2>
           <p className="portfolio-hero__intro" data-hero-enter>
-            I build product interfaces with React and TypeScript, and internal
-            AI tools that help developers implement and review code.
+            I've worked on healthcare dashboards, ChatGPT integrations, and
+            internal tools for writing and reviewing code.
           </p>
           <div className="portfolio-hero__actions" data-hero-enter>
             <a
@@ -59,7 +59,7 @@ export default function PortfolioHero() {
           </div>
         </div>
         <div className="portfolio-hero__scene-caption">
-          <span>An animated landscape</span>
+          <span>A nod to manga</span>
           <p>Valley of the End.</p>
           <a href="#work">Scroll to selected work ↓</a>
         </div>

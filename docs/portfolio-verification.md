@@ -36,6 +36,7 @@ Luna agents inspected the live waterfall reference, checked its current public s
 - The screenshot viewer opens synchronously and uses a native modal with Escape closing and focus restoration. Its ref cleanup avoids queued close events during React's development ref replay. The mobile menu closes after navigation; email copying announces success.
 - Both “Get in touch” controls open an on-page contact dialog instead of depending on a configured email app. Copying, clipboard-failure guidance, Gmail/email-app links, mobile sizing, initial focus, Tab containment, Escape closing, and focus restoration were checked in the built preview.
 - The revised MCP/AWS experience bullet is kept in both `src/data/experience.ts` and `public/resume.html`.
+- The content pass replaces generic slogans with specific work, limits each role to three bullets, removes repeated skills/captions, and uses the project data as the single source for project summaries. Rendered copy across the hero, work, experience, about, and contact sections falls from 637 to 410 whitespace-delimited words (about 36%); the printable résumé falls from 300 to 242. Existing facts and the 25%/18% Sizzle metrics are retained. The six experience bullets match between the site and résumé; no ATS score or invented achievement is claimed.
 - Changed-file formatting and diff whitespace checks pass. Browser captures are in ignored `output/playwright/`.
 
 ## Existing validation limits

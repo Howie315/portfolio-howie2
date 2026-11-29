@@ -170,10 +170,6 @@ export default function ConnectedGlobe(): JSX.Element {
           </button>
         )}
       </div>
-      <figcaption className="connected-globe__caption">
-        <h3>Connected systems</h3>
-        <p>Interfaces, APIs, and developer workflows.</p>
-      </figcaption>
     </figure>
   );
 }

@@ -3,6 +3,7 @@
 This records the user's requested work and subsequent clarifications in the current chat.
 
 - Refresh the existing portfolio and its visuals so recruiters and prospective employers can understand Howie's work and experience.
+- Tighten the portfolio and printable résumé copy without redesigning the site. Use plain language, remove repeated claims and technology lists, and preserve the existing facts, contribution boundaries, and recorded metrics.
 - Continue the Valley of the End as one ongoing animated scene behind the whole website, including projects, experience, about, and contact.
 - Make rain visibly fall through the Valley, rather than relying only on subtle lens refraction. Start with rain enabled and expose its current state in the persistent controls.
 - Refine rain with the installed particle skills: natural variation and depth, actual falling motion, coherent wind, and splash particles grounded on the model's water surface. Keep lens beads secondary and retain the mobile/paused/reduced-motion behavior.
