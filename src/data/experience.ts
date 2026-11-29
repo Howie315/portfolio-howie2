@@ -13,7 +13,7 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
     description: [
       "Architected a custom ChatGPT app integration with the Synchrony Marketplace API, using MCP and a bespoke widget framework to generate and render interactive marketplace cards inside the application.",
       "Designed and delivered a reusable agentic orchestration framework as a shared Nexus package, enabling cross-repo adoption without MCP server dependencies.",
-      "Integrated Jira and Bitbucket APIs through secure tokens and implemented an FSM-based workflow with logger and CLI subcommands to improve traceability and standardize agent execution within VS Code Chat sub-agent constraints.",
+      "Built internal MCP tools for Apptimize, ServiceNow, Microsoft Teams, and Splunk, enabling developers and the team's AWS-hosted AI harness to implement and review code.",
       "Contributed to an internal idea platform designed to support employee collaboration, discussion, and innovation.",
     ],
     technologies: [
@@ -23,9 +23,11 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
       "Marketplace API",
       "MCP",
       "Nexus",
-      "FSM Workflows",
-      "Jira API",
-      "Bitbucket API",
+      "Apptimize",
+      "ServiceNow",
+      "Microsoft Teams",
+      "Splunk",
+      "AWS",
     ],
   },
   {
