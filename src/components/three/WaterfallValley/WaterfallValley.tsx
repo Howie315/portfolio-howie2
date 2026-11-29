@@ -40,11 +40,10 @@ export default function WaterfallValley({
         gl.toneMapping = ACESFilmicToneMapping;
         gl.toneMappingExposure = 1.08;
         camera.lookAt(0, 0.3, -3.1);
-        onReady?.();
       }}
       style={{ width: "100%", height: "100%", touchAction: "pan-y" }}
     >
-      <ValleyScene motion={motion} mood={mood} />
+      <ValleyScene motion={motion} mood={mood} onReady={onReady} />
       <ValleyPostProcessing mood={mood} motion={motion} weather={weather} />
     </Canvas>
   );

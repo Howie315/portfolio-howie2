@@ -1,4 +1,5 @@
-import { useFrame } from "@react-three/fiber";
+import { useFrame, useLoader } from "@react-three/fiber";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { useEffect, useMemo, useRef } from "react";
 import {
   BufferAttribute,
@@ -8,10 +9,12 @@ import {
   ShaderMaterial,
 } from "three";
 import { valleyPalettes, type ValleyMood } from "../../../quarks/valley";
+import { ValleyModel } from "./ValleyModel";
 
 interface ValleyWaterProps {
   mood: ValleyMood;
   animate: boolean;
+  onReady?: () => void;
 }
 const vertex = /* glsl */ `
   varying vec2 vUv;
@@ -59,7 +62,7 @@ const waterFragment = /* glsl */ `
     vec3 color = mix(uDeep,uShallow,0.45+0.25*noise(p*0.5));
     color = mix(color,vec3(0.51,0.88,0.86),crest*0.52);
     color += smoothstep(0.96,1.0,stream)*0.07;
-    float radius = length((vWorld.xz-vec2(0.0,-3.5))*vec2(1.0,0.8));
+    float radius = length((vWorld.xz-vec2(0.0,-4.2))*vec2(1.0,0.8));
     float ripple = abs(sin(radius*11.0-uTime*3.6));
     float foam = (1.0-smoothstep(0.025,0.1,ripple))*exp(-radius*0.9);
     color = mix(color,vec3(0.84,1.0,0.96),foam*0.8);
@@ -75,13 +78,14 @@ const waterfallFragment = /* glsl */ `
   varying vec3 vWorld;
   ${noise}
   void main() {
-    float lane = noise(vec2(vUv.x*23.0, vUv.y*2.0+uTime*1.2));
-    float ribbon = noise(vec2(vUv.x*33.0 + noise(vec2(vUv.y*2.0+uTime*.4,1.0))*1.3,0.4));
-    float tears = noise(vec2(vUv.x*35.0,vUv.y*14.0+uTime*5.0));
+    vec2 flowUv=clamp((vWorld.xy-vec2(-2.59,-1.87))/vec2(5.17,6.25),0.0,1.0);
+    float lane = noise(vec2(flowUv.x*23.0, flowUv.y*2.0+uTime*1.2));
+    float ribbon = noise(vec2(flowUv.x*33.0 + noise(vec2(flowUv.y*2.0+uTime*.4,1.0))*1.3,0.4));
+    float tears = noise(vec2(flowUv.x*35.0,flowUv.y*14.0+uTime*5.0));
     float white = smoothstep(0.45,0.6,ribbon*0.72+lane*0.28);
-    white = max(white,smoothstep(0.91,1.0,vUv.y));
-    white = max(white,(1.0-smoothstep(0.0,0.08,vUv.y))*tears);
-    float edge = smoothstep(0.0,0.04,vUv.x)*smoothstep(0.0,0.04,1.0-vUv.x);
+    white = max(white,smoothstep(0.94,1.0,flowUv.y));
+    white = max(white,(1.0-smoothstep(0.0,0.08,flowUv.y))*tears);
+    float edge = smoothstep(0.0,0.025,flowUv.x)*smoothstep(0.0,0.025,1.0-flowUv.x);
     vec3 color = mix(uTone,vec3(0.92,1.0,0.97),white);
     color += tears*0.08;
     gl_FragColor = vec4(color,edge*0.97);
@@ -130,7 +134,9 @@ const mistFragment = /* glsl */ `
 export function ValleyWater({
   mood,
   animate,
+  onReady,
 }: ValleyWaterProps): React.JSX.Element {
+  const asset = useLoader(GLTFLoader, "/models/valley/valley-of-the-end.glb");
   const time = useRef(0);
   const materials = useMemo(
     () => ({
@@ -205,37 +211,20 @@ export function ValleyWater({
   });
   return (
     <>
-      <mesh
-        position={[0, -1.95, 0]}
-        rotation={[-Math.PI / 2, 0, 0]}
-        material={materials.pool}
-      >
-        <planeGeometry args={[20, 30]} />
-      </mesh>
-      <mesh position={[0, 0.8, -4.08]} material={materials.fall}>
-        <planeGeometry args={[4.1, 5.6]} />
-      </mesh>
-      <mesh
-        position={[-2.18, 0.85, -3.98]}
-        rotation={[0, 0, -0.015]}
-        material={materials.fall}
-      >
-        <planeGeometry args={[0.22, 5.7]} />
-      </mesh>
-      <mesh
-        position={[2.18, 0.75, -4]}
-        rotation={[0, 0, 0.02]}
-        material={materials.fall}
-      >
-        <planeGeometry args={[0.18, 5.5]} />
-      </mesh>
+      <ValleyModel
+        asset={asset}
+        mood={mood}
+        pool={materials.pool}
+        waterfall={materials.fall}
+        onReady={onReady}
+      />
       <points
-        position={[0, -1.83, -3.5]}
+        position={[0, -1.83, -4.2]}
         geometry={sprayGeometry}
         material={materials.spray}
         frustumCulled={false}
       />
-      <mesh position={[0, -1.35, -2.7]} material={materials.mist}>
+      <mesh position={[0, -1.35, -3.6]} material={materials.mist}>
         <planeGeometry args={[6, 1.5]} />
       </mesh>
     </>

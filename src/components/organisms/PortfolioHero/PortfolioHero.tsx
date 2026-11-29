@@ -177,8 +177,8 @@ export default function PortfolioHero(): JSX.Element {
           </div>
         </div>
         <div className="portfolio-hero__scene-caption">
-          <span>An imagined landscape</span>
-          <p>A quiet current.</p>
+          <span>An animated landscape</span>
+          <p>Valley of the End.</p>
           <span className="portfolio-hero__scene-hint">
             {prefersReducedMotion
               ? "Still view · reduced motion"
@@ -194,6 +194,24 @@ export default function PortfolioHero(): JSX.Element {
           Scroll to selected work <span aria-hidden="true">↓</span>
         </a>
       </div>
+      <p className="portfolio-hero__credit">
+        Adapted model by{" "}
+        <a
+          href="https://sketchfab.com/3d-models/valley-of-the-end-cba6fe75daf641a3810ec8b95544327c"
+          target="_blank"
+          rel="noreferrer"
+        >
+          jmartinez20592 / JMARTZ504
+        </a>{" "}
+        ·{" "}
+        <a
+          href="https://creativecommons.org/licenses/by/4.0/"
+          target="_blank"
+          rel="noreferrer"
+        >
+          CC BY 4.0
+        </a>
+      </p>
     </section>
   );
 }

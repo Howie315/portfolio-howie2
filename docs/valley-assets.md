@@ -1,16 +1,15 @@
-# Valley scene assets
+# Valley scene asset
 
-## Rock Formation
+- Model: **Valley Of The End**, supplied by the user as `C:/Users/funhousepc/Downloads/valley_of_the_end.glb`.
+- Creator in the embedded metadata: **jmartinez20592 / JMARTZ504**.
+- Source: [Sketchfab model](https://sketchfab.com/3d-models/valley-of-the-end-cba6fe75daf641a3810ec8b95544327c).
+- License in the embedded metadata: **CC-BY-4.0**. Visible credit appears below the hero; the public attribution is in `public/models/valley/ATTRIBUTION.md`.
+- Original size: 9,205,084 bytes. Deployed size: 3,217,248 bytes.
+- Deployed SHA-256: `9a90db55460fcde6b94d9b5cd8f6d737cdcedf2426ca546948d15172092069f2`.
+- Optimization: glTF Transform 4.5.1; texture resize to maximum 1024×1024, followed by WebP quality 88. Geometry remains intact. The original download is unchanged.
+- Contents: 16 meshes, 26,815 triangles, eight embedded color textures, no animation clips.
+- Animation targets: material `Material.010` is the river; `Material.016` is the waterfall. The waterfall has split UV patches, so flow is derived from world-space coordinates instead of a continuous UV assumption.
+- Material ownership: cloned scene instances own replacement materials; cached source geometry and textures remain shared. Day/dusk changes recolor the replacements without mutating the loader cache.
+- Loading and reduced-motion artwork use desktop and portrait WebP stills rendered from the same adapted model.
 
-- File: `public/models/valley/rock-formation.glb` (12,504 bytes)
-- Creator: Kenney
-- Source: [Rock Formation on Poly Pizza](https://poly.pizza/m/pRY9BCFbmQ)
-- License: Public Domain, CC0, as listed on the source model page.
-- Direct model: `https://static.poly.pizza/44f67d9a-2c4f-42e2-beaa-b92c2b789cd9.glb`
-- Preview: `https://static.poly.pizza/44f67d9a-2c4f-42e2-beaa-b92c2b789cd9.jpg`
-- SHA-256: `b21506f1deeb4e54c17b13ca9e7c14c102d091a8f37bde20d1eb49ac12149ae5`
-- Usage: two small rock stacks near the waterfall basin, recolored to the scene's stone palette. Shared loader geometry is retained in the cache; cloned instances own their replacement material. The procedural guardian cliffs remain the dominant silhouettes.
-
-Kenney states that assets on its asset pages are public domain under CC0; attribution is optional. See [Kenney's license FAQ](https://kenney.nl/support).
-
-[Three.js Assets](https://threejsassets.com/) was also inspected as requested. The selected model was downloaded from Poly Pizza's direct CC0 source without an account or paid purchase.
+The former procedural guardians and unused Kenney rock model were removed when this model replaced them. Earlier asset research included [Three.js Assets](https://threejsassets.com/) and Poly Pizza; those assets are not dependencies of the current valley.

@@ -5,6 +5,14 @@
   position: absolute;
   width: 100%;
 }
+.valley-fallback img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.valley-fallback--dusk img {
+  filter: brightness(0.7) saturate(0.85) hue-rotate(10deg);
+}
 
 .valley-controls {
   flex-wrap: wrap;

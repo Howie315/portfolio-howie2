@@ -200,6 +200,17 @@
   gap: 25px;
   text-decoration: none;
 }
+.recruiter-site .portfolio-hero__credit {
+  margin-top: 10px;
+  font-size: 10px;
+  color: var(--portfolio-muted);
+}
+.recruiter-site .portfolio-hero__credit a {
+  display: inline-block;
+  padding-block: 10px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 @media (max-width: 1050px) {
   .portfolio-hero {
     width: calc(100% - 64px);
