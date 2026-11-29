@@ -11,18 +11,18 @@ import messagingImage from "../imgs/SizzleMessenging/messenging.png";
 import patientInfoImage from "../imgs/SizzleMessenging/patient-info.png";
 import sizzleLoginImage from "../imgs/SizzleMessenging/sizzle-login.png";
 
-export type ProjectImage = {
+export interface ProjectImage {
   src: string;
   alt: string;
-};
+}
 
-export type Project = {
+export interface Project {
   title: string;
   summary: string;
   technologies: ReadonlyArray<string>;
   href: string;
   images: ReadonlyArray<ProjectImage>;
-};
+}
 
 export const projects: ReadonlyArray<Project> = [
   {
@@ -68,7 +68,7 @@ export const projects: ReadonlyArray<Project> = [
   {
     title: "Sizzle Messaging App",
     summary:
-      "A cross-platform messaging experience for dietitians and patients, designed to support secure communication and care workflows.",
+      "A cross-platform messaging prototype for dietitians and patients, with Android, iOS, shared, and web project targets.",
     technologies: [
       "React",
       "MongoDB",

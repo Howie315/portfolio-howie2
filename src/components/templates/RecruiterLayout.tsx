@@ -1,0 +1,22 @@
+import type { ReactNode } from "react";
+import PortfolioNavigation from "../organisms/PortfolioNavigation";
+import PortfolioContact from "../organisms/PortfolioContact";
+import "../../quarks/portfolio.css";
+import "./RecruiterLayout.css";
+
+interface RecruiterLayoutProps {
+  children: ReactNode;
+}
+
+export default function RecruiterLayout({ children }: RecruiterLayoutProps) {
+  return (
+    <div className="recruiter-site">
+      <a className="portfolio-skip" href="#main">
+        Skip to content
+      </a>
+      <PortfolioNavigation />
+      <main id="main">{children}</main>
+      <PortfolioContact />
+    </div>
+  );
+}

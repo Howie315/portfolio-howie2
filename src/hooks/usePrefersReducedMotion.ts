@@ -1,38 +1,36 @@
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
-const getInitialValue = (): boolean => {
-  if (typeof window === "undefined" || !("matchMedia" in window)) {
-    return false;
+const getMediaQueryList = (): MediaQueryList | null => {
+  if (
+    typeof window === "undefined" ||
+    typeof window.matchMedia !== "function"
+  ) {
+    return null;
   }
 
-  return window.matchMedia(REDUCED_MOTION_QUERY).matches;
+  return window.matchMedia(REDUCED_MOTION_QUERY);
 };
 
-export const usePrefersReducedMotion = (): boolean => {
-  const [prefersReducedMotion, setPrefersReducedMotion] =
-    useState<boolean>(getInitialValue);
+const subscribe = (onStoreChange: () => void): (() => void) => {
+  const mediaQueryList = getMediaQueryList();
 
-  useEffect(() => {
-    if (!("matchMedia" in window)) {
-      return undefined;
-    }
+  if (!mediaQueryList) {
+    return () => undefined;
+  }
 
-    const mediaQuery = window.matchMedia(REDUCED_MOTION_QUERY);
+  mediaQueryList.addEventListener("change", onStoreChange);
 
-    const handleChange = (event: MediaQueryListEvent): void => {
-      setPrefersReducedMotion(event.matches);
-    };
-
-    setPrefersReducedMotion(mediaQuery.matches);
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => {
-      mediaQuery.removeEventListener("change", handleChange);
-    };
-  }, []);
-
-  return prefersReducedMotion;
+  return () => {
+    mediaQueryList.removeEventListener("change", onStoreChange);
+  };
 };
+
+const getSnapshot = (): boolean => getMediaQueryList()?.matches ?? true;
+
+// Prefer a static, motion-safe server snapshot; hydration reconciles to the browser value.
+const getServerSnapshot = (): boolean => true;
+
+export const usePrefersReducedMotion = (): boolean =>
+  useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);

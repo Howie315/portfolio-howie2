@@ -2,16 +2,18 @@
   "name": "portfolio-howie",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "engines": {
     "node": "24.x"
   },
   "dependencies": {
-    "@react-three/fiber": "^9.6.0",
+    "@react-three/fiber": "^9.8.2",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^13.5.0",
-    "react": "^19.2.5",
-    "react-dom": "^19.2.5",
+    "animejs": "^4.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "three": "^0.184.0",
     "web-vitals": "^2.1.4"
   },
@@ -28,13 +30,13 @@
     "@tailwindcss/vite": "^4.2.2",
     "@types/jest": "^30.0.0",
     "@types/node": "^25.6.0",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "@types/three": "^0.184.0",
-    "@vitejs/plugin-react": "^6.0.1",
+    "@vitejs/plugin-react": "^6.3.0",
     "prettier": "^3.8.3",
     "tailwindcss": "^4.2.2",
-    "typescript": "^6.0.3",
+    "typescript": "^7.0.2",
     "vite": "^8.0.8"
   }
 }

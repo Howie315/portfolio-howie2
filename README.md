@@ -1,71 +1,40 @@
-# Getting Started with Create React App
+# Howie Nguyen — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A recruiter-focused portfolio built with React 19.3, TypeScript 7, Vite, and Tailwind CSS 4. The main page presents selected work, career experience, an introduction, and direct contact links. A layered CSS 3D hero uses anime.js 4, while the original React Three Fiber studio remains available at `/?view=studio`.
 
-## Available Scripts
+## Development
 
-In the project directory, you can run:
+Use Node.js 24 (see `.nvmrc` and `.node-version`).
 
-### `npm start`
+```sh
+npm ci
+npm run dev
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```sh
+npm run typecheck
+npm run build
+npm run preview
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+`npm run format:check` checks repository formatting. Archived components under `src/features/` are retained from the original portfolio and excluded from TypeScript compilation; the active page is `src/components/pages/RecruiterPortfolioPage.tsx`.
 
-### `npm test`
+## Content and structure
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- `src/quarks/portfolio.css`: shared color, typography, and utility tokens.
+- `src/components/atoms/`: small reusable controls.
+- `src/components/organisms/PortfolioHero/`: responsive perspective layers, animation, pointer response, and motion preferences.
+- `src/components/organisms/PortfolioWork/`: selected project case studies and screenshots.
+- `src/components/organisms/Portfolio{Navigation,Experience,About,Contact}.tsx`: main content sections.
+- `src/components/templates/RecruiterLayout.tsx`: page shell and navigation.
+- `src/data/`: experience, project, and contact information shared with the studio.
+- `public/resume.html`: independently accessible, printable résumé. Update it alongside experience and project data when career details change.
+- `docs/portfolio-design-research.md`: seven open-source portfolio references, observations, and design rationale.
 
-### `npm run build`
+The hero is decorative; meaningful text and links remain HTML. Hover tilt is restricted to fine pointers. Reduced-motion preferences disable animation, and visibility checks stop offscreen decoration. The studio is lazy-loaded only when requested, keeping Three.js outside the main page's initial JavaScript path.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Vercel
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+The GitHub repository is `Howie315/portfolio-howie2`, with `main` as the production branch. The connected Vercel project is `howie`, in Howie315's team. Use the Vite preset, Node.js 24, `npm run build`, and output directory `dist` (also recorded in `vercel.json`).
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-"# portfolio-howie2"
+Validate type checking, production build, mobile navigation, résumé, contact links, reduced motion, and the studio return path before pushing to `main`. Browser captures are kept in ignored `output/playwright/`; do not commit browser session state or credentials.

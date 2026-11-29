@@ -12,14 +12,14 @@ export const sceneSectionOrder = [
 
 export type SceneSectionId = (typeof sceneSectionOrder)[number];
 
-export type SceneSection = {
+export interface SceneSection {
   accent: string;
   description: string;
   id: SceneSectionId;
   kicker: string;
   summary?: string;
   title: string;
-};
+}
 
 export const sceneSections: ReadonlyArray<SceneSection> = [
   {

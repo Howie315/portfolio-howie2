@@ -1,0 +1,11 @@
+.recruiter-site {
+  --portfolio-paper: #f5f3ed;
+  --portfolio-ink: #172b31;
+  --portfolio-muted: #52636a;
+  --portfolio-accent: #c4492f;
+  --portfolio-line: #d6d9d2;
+  --portfolio-mist: #e7ece7;
+  --portfolio-display: "Clash Display", "Segoe UI", sans-serif;
+  --portfolio-body: "Cabinet Grotesk", "Segoe UI", sans-serif;
+  --portfolio-utility: "SFMono-Regular", Consolas, monospace;
+}

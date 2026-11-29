@@ -1,0 +1,16 @@
+{
+  "name": "Howie Nguyen — Frontend Software Engineer",
+  "short_name": "Howie",
+  "icons": [
+    {
+      "src": "/monogram.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "theme_color": "#f5f3ed",
+  "background_color": "#f5f3ed",
+  "display": "standalone",
+  "start_url": "/"
+}

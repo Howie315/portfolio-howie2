@@ -11,6 +11,9 @@
 # production
 /build
 /dist
+/output
+/.playwright-cli
+/.vercel
 
 # misc
 .DS_Store

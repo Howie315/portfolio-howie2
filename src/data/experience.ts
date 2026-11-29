@@ -1,10 +1,10 @@
-export type ExperienceEntry = {
+export interface ExperienceEntry {
   title: string;
   duration: string;
   description: ReadonlyArray<string>;
   technologies: ReadonlyArray<string>;
   link?: string;
-};
+}
 
 export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
   {
@@ -34,7 +34,7 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
     description: [
       "Engineered a Dietitian Dashboard for a SaaS-based product using React and TypeScript, translating Figma concepts into production-ready timelines and charts.",
       "Integrated Firebase Analytics to track user behavior and engagement throughout the Dietitian Dashboard experience.",
-      "Improved patient tracking efficiency by 66.7% with RTK Query, reducing response time from 3 ms to 1 ms.",
+      "Used RTK Query to improve patient-data fetching and streamline dashboard state management.",
       "Reduced deployment time by 25% through Vercel automation, CI/CD improvements, and better caching practices.",
       "Improved brand consistency and responsive design by refining shared color themes and typography with SCSS, cutting styling boilerplate by 18%.",
     ],

@@ -1,26 +1,26 @@
 import profileImage from "../imgs/profile-2026.jpg";
 
-export type NavItem = {
+export interface NavItem {
   label: string;
   href: string;
-};
+}
 
-export type Stat = {
+export interface Stat {
   detail?: string;
   label: string;
   value: string;
-};
+}
 
-export type HeroSignal = {
+export interface HeroSignal {
   detail: string;
   title: string;
-};
+}
 
-export type ContactMethod = {
+export interface ContactMethod {
   label: string;
   value: string;
   href: string;
-};
+}
 
 export const navItems: ReadonlyArray<NavItem> = [
   { label: "About", href: "#about" },
@@ -75,12 +75,14 @@ export const aboutHighlights: ReadonlyArray<string> = [
   "Collaboration across design and engineering",
 ];
 
+export const emailContact = {
+  label: "Email",
+  value: "nguyen.howie2010@gmail.com",
+  href: "mailto:nguyen.howie2010@gmail.com",
+} as const satisfies ContactMethod;
+
 export const contactMethods: ReadonlyArray<ContactMethod> = [
-  {
-    label: "Email",
-    value: "nguyen.howie2010@gmail.com",
-    href: "mailto:nguyen.howie2010@gmail.com",
-  },
+  emailContact,
   {
     label: "Phone",
     value: "+1 513 282-5266",
