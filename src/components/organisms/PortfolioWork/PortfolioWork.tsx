@@ -6,11 +6,11 @@ import "./PortfolioWork.css";
 interface WorkItem {
   project: Project;
   summary: string;
-  number: string;
   category: string;
   contributionLabel: string;
   contribution: string;
   variant: "fitness" | "messaging";
+  id: string;
   sourceLabel: string;
 }
 
@@ -19,24 +19,24 @@ const workItems = [
     project: projects[1],
     summary:
       "A mobile fitness tracker for planning workouts, logging exercises, using a rest timer, and reviewing activity by date.",
-    number: "01",
     category: "Mobile product · Team project",
     contributionLabel: "My contribution",
     contribution:
       "Contributed the calendar experience, exercise log modals, and database and API work for workout records.",
     variant: "fitness",
+    id: "jymbois",
     sourceLabel: "Explore JymBois on GitHub",
   },
   {
     project: projects[2],
     summary:
       "A cross-platform messaging concept for dietitians and patients, organized for Android, iOS, and web.",
-    number: "02",
     category: "Cross-platform product · Team project",
     contributionLabel: "Project focus",
     contribution:
       "Messaging and account flows for dietitians and patients, organized across Android, iOS, shared, and web targets.",
     variant: "messaging",
+    id: "sizzle",
     sourceLabel: "Explore Sizzle Messaging on GitHub",
   },
 ] as const satisfies ReadonlyArray<WorkItem>;
@@ -65,22 +65,19 @@ export const PortfolioWork = (): JSX.Element => (
         ({
           project,
           summary,
-          number,
           category,
           contributionLabel,
           contribution,
           variant,
+          id,
           sourceLabel,
         }) => (
-          <article className="portfolio-work__item" key={project.title}>
+          <article className="portfolio-work__item" id={id} key={project.title}>
             <div
               className={`portfolio-work__visual portfolio-work__visual--${variant}`}
               role="group"
               aria-label={`${project.title} interface screenshots`}
             >
-              <span className="portfolio-work__visual-index" aria-hidden="true">
-                {number}
-              </span>
               <ProjectGallery
                 images={project.images}
                 title={project.title}
@@ -90,7 +87,9 @@ export const PortfolioWork = (): JSX.Element => (
 
             <div className="portfolio-work__details">
               <p className="portfolio-work__category">
-                <span>{number}</span>
+                <span>
+                  {variant === "fitness" ? "Fitness" : "Care coordination"}
+                </span>
                 {category}
               </p>
               <h3>{project.title}</h3>
@@ -99,14 +98,10 @@ export const PortfolioWork = (): JSX.Element => (
                 <span>{contributionLabel}</span>
                 <p>{contribution}</p>
               </div>
-              <ul
-                className="portfolio-work__stack"
-                aria-label={`${project.title} technologies`}
-              >
-                {project.technologies.map((technology) => (
-                  <li key={technology}>{technology}</li>
-                ))}
-              </ul>
+              <dl className="portfolio-work__facts">
+                <dt>Built with</dt>
+                <dd>{project.technologies.join(" · ")}</dd>
+              </dl>
               <a
                 className="portfolio-work__link"
                 href={project.href}

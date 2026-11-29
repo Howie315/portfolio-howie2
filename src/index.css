@@ -16,8 +16,8 @@
 }
 :root {
   font-family: var(--font-sans);
-  color: #172b31;
-  background: #f5f3ed;
+  color: #182344;
+  background: #e9edfb;
   color-scheme: light;
 }
 html {
@@ -52,8 +52,8 @@ img {
   max-width: 100%;
 }
 ::selection {
-  background: #f0baa7;
-  color: #172b31;
+  background: #b8b0e7;
+  color: #182344;
 }
 @media (prefers-reduced-motion: reduce) {
   html {

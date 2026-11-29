@@ -23,54 +23,63 @@
   color: inherit;
 }
 .recruiter-site :focus-visible {
-  outline: 3px solid var(--portfolio-accent);
+  outline: 3px solid var(--portfolio-cobalt);
   outline-offset: 5px;
 }
 .recruiter-site ::selection {
-  background: #f0baa7;
+  background: var(--portfolio-lilac);
   color: var(--portfolio-ink);
 }
 .portfolio-header,
 .portfolio-section,
 .portfolio-contact {
-  width: min(1280px, calc(100% - 112px));
   margin-inline: auto;
+  max-width: 1360px;
+  width: calc(100% - 112px);
+}
+.recruiter-site .portfolio-contact .contact-action__trigger.portfolio-link {
+  background: #daf0e8;
+  border-color: #daf0e8;
+  color: #17343d;
+}
+.recruiter-site .portfolio-contact :focus-visible {
+  outline-color: #bce8df;
 }
 .portfolio-header {
+  align-items: center;
+  border-bottom: 1px solid var(--portfolio-line);
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  min-height: 110px;
-  border-bottom: 1px solid var(--portfolio-line);
+  min-height: 108px;
 }
 .portfolio-wordmark {
   font-family: var(--portfolio-display);
-  font-weight: 600;
   font-size: 34px;
+  font-weight: 600;
   letter-spacing: -2px;
   line-height: 1;
 }
 .portfolio-wordmark span {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-cobalt);
 }
 .portfolio-nav {
-  display: flex;
   align-items: center;
-  gap: 30px;
+  display: flex;
   font-size: 15px;
   font-weight: 600;
+  gap: 30px;
 }
 .portfolio-nav a {
   padding-block: 12px;
 }
 .portfolio-nav a:hover {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-cobalt);
 }
 .portfolio-nav .portfolio-resume-link {
-  padding: 10px 20px;
-  border: 1px solid var(--portfolio-ink);
-  border-radius: 5px;
+  border: 1px solid var(--portfolio-cobalt);
+  border-radius: 999px;
   margin-left: 12px;
+  padding: 10px 20px;
 }
 .portfolio-resume-link span {
   margin-left: 12px;
@@ -79,14 +88,14 @@
   display: none;
 }
 .portfolio-skip {
-  position: absolute;
-  z-index: 100;
-  top: 10px;
-  left: 20px;
-  padding: 12px 20px;
   background: var(--portfolio-ink);
   color: white;
+  left: 20px;
+  padding: 12px 20px;
+  position: absolute;
+  top: 10px;
   transform: translateY(-200%);
+  z-index: 100;
 }
 .portfolio-skip:focus {
   transform: none;
@@ -96,62 +105,62 @@
   scroll-margin-top: 30px;
 }
 .portfolio-kicker {
+  color: var(--portfolio-cobalt);
   font-family: var(--portfolio-utility);
-  text-transform: uppercase;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 1.7px;
-  color: var(--portfolio-muted);
+  text-transform: uppercase;
 }
 .recruiter-site h2 {
   font-family: var(--portfolio-display);
-  font-weight: 500;
   font-size: clamp(36px, 4.3vw, 62px);
-  line-height: 1.09;
+  font-weight: 500;
   letter-spacing: -2px;
+  line-height: 1.09;
 }
 .portfolio-link {
-  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-  border: 1px solid var(--portfolio-ink);
-  padding: 15px 23px;
-  border-radius: 4px;
-  background: var(--portfolio-ink);
+  background: var(--portfolio-cobalt);
+  border: 1px solid var(--portfolio-cobalt);
+  border-radius: 999px;
   color: white;
+  display: inline-flex;
   font-size: 16px;
   font-weight: 600;
+  gap: 28px;
+  justify-content: space-between;
   min-height: 54px;
+  padding: 15px 23px;
   transition:
     background 0.2s,
     color 0.2s;
 }
 .portfolio-link svg {
-  width: 20px;
-  height: 20px;
   flex-shrink: 0;
+  height: 20px;
+  width: 20px;
 }
 .portfolio-link:hover {
-  background: var(--portfolio-accent);
-  border-color: var(--portfolio-accent);
+  background: var(--portfolio-ink);
+  border-color: var(--portfolio-ink);
 }
 .portfolio-link--text {
   background: transparent;
-  color: var(--portfolio-ink);
   border: 0;
-  padding: 12px 0;
+  color: var(--portfolio-cobalt);
   justify-content: flex-start;
+  padding: 12px 0;
 }
 .portfolio-link--text:hover {
   background: transparent;
-  color: var(--portfolio-accent);
+  color: var(--portfolio-ink);
 }
 .portfolio-experience {
-  display: grid;
-  grid-template-columns: 0.85fr 1.15fr;
-  gap: 100px;
   border-top: 1px solid var(--portfolio-line);
+  display: grid;
+  gap: 100px;
+  grid-template-columns: 0.85fr 1.15fr;
 }
 .portfolio-section-intro > h2 {
   margin: 24px 0;
@@ -161,43 +170,43 @@
   max-width: 350px;
 }
 .portfolio-role + .portfolio-role {
+  border-top: 1px solid var(--portfolio-line);
   margin-top: 52px;
   padding-top: 40px;
-  border-top: 1px solid var(--portfolio-line);
 }
 .portfolio-role-top {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  display: flex;
   gap: 12px;
+  justify-content: space-between;
   margin-bottom: 18px;
 }
 .portfolio-dates,
 .portfolio-tools {
+  color: var(--portfolio-muted);
   font-family: var(--portfolio-utility);
   font-size: 11px;
-  color: var(--portfolio-muted);
 }
 .portfolio-current {
-  display: inline-flex;
   align-items: center;
-  gap: 7px;
+  color: var(--portfolio-cobalt);
+  display: inline-flex;
   font-size: 11px;
   font-weight: 700;
-  color: #30604d;
+  gap: 7px;
 }
 .portfolio-current::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  background: #4d7a63;
+  background: var(--portfolio-lime);
   border-radius: 50%;
+  content: "";
+  height: 7px;
+  width: 7px;
 }
 .portfolio-role h3 {
   font-family: var(--portfolio-display);
   font-size: 32px;
-  letter-spacing: -1px;
   font-weight: 500;
+  letter-spacing: -1px;
   line-height: 1.2;
 }
 .portfolio-role .portfolio-role-title {
@@ -205,66 +214,66 @@
   margin-top: 5px;
 }
 .portfolio-role ul {
-  padding-left: 18px;
-  margin: 24px 0;
   color: var(--portfolio-muted);
   font-size: 16px;
   line-height: 1.6;
+  margin: 24px 0;
+  padding-left: 18px;
 }
 .portfolio-role li + li {
   margin-top: 13px;
 }
 .portfolio-role li::marker {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-cobalt);
 }
 .portfolio-tools {
   line-height: 1.9;
 }
 .portfolio-about {
+  align-items: center;
   border-top: 1px solid var(--portfolio-line);
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
   gap: 110px;
-  align-items: center;
+  grid-template-columns: 0.8fr 1.2fr;
 }
 .portfolio-portrait {
-  position: relative;
-  padding: 26px 26px 55px;
-  background: #e3e6dd;
-  transform: rotate(-3deg);
+  background: var(--portfolio-stage);
   margin-inline: 12px;
+  padding: 26px 26px 55px;
+  position: relative;
+  transform: rotate(-2deg);
 }
 .portfolio-portrait img {
-  width: 100%;
+  filter: saturate(0.78);
   height: 440px;
   object-fit: cover;
   object-position: center 30%;
-  filter: saturate(0.7);
+  width: 100%;
 }
 .portfolio-portrait span {
-  display: block;
-  position: absolute;
   bottom: 20px;
-  left: 26px;
+  color: var(--portfolio-muted);
+  display: block;
   font-family: var(--portfolio-utility);
   font-size: 10px;
-  color: var(--portfolio-muted);
+  left: 26px;
+  position: absolute;
 }
 .portfolio-about-copy h2 {
   margin: 22px 0 30px;
 }
 .portfolio-about-copy > p:not(.portfolio-kicker) {
-  margin-bottom: 18px;
   color: var(--portfolio-muted);
   font-size: 17px;
+  margin-bottom: 18px;
   max-width: 560px;
 }
 .portfolio-capabilities {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin: 32px 0 20px;
   border-top: 1px solid var(--portfolio-line);
+  display: grid;
+  gap: 25px;
+  grid-template-columns: 1fr 1fr;
+  margin: 32px 0 20px;
   padding-top: 25px;
 }
 .portfolio-capabilities h3 {
@@ -278,22 +287,31 @@
   margin-top: 8px;
 }
 .portfolio-contact {
-  padding-top: 95px;
+  --portfolio-muted: #b8cdd1;
+  --portfolio-line: #42606a;
+  --portfolio-cobalt: #a7dacc;
+  --portfolio-ink: #edf4f2;
+  background: #102d36;
+  color: var(--portfolio-ink);
+  border-radius: 24px;
+  padding-inline: 40px;
+  margin-bottom: 32px;
   border-top: 1px solid var(--portfolio-line);
+  padding-top: 95px;
   scroll-margin-top: 30px;
 }
 .portfolio-contact-top {
-  display: flex;
-  justify-content: space-between;
   align-items: center;
+  display: flex;
   gap: 30px;
+  justify-content: space-between;
 }
 .portfolio-contact-top h2 {
-  margin: 20px 0 25px;
   font-size: clamp(36px, 4.8vw, 66px);
+  margin: 20px 0 25px;
 }
 .portfolio-contact-top h2 span {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-cobalt);
 }
 .portfolio-contact-top p:last-child {
   color: var(--portfolio-muted);
@@ -304,25 +322,25 @@
   margin-top: 40px;
 }
 .portfolio-contact-links {
-  position: relative;
-  display: flex;
   align-items: center;
+  display: flex;
+  font-size: 16px;
   gap: 22px;
   margin-top: 45px;
   padding-bottom: 70px;
-  font-size: 16px;
+  position: relative;
 }
 .portfolio-contact-links > a {
   border-bottom: 1px solid var(--portfolio-line);
 }
 .portfolio-contact-links button {
-  border: 0;
   background: transparent;
+  border: 0;
   color: var(--portfolio-muted);
   font-size: 12px;
+  padding: 12px 4px;
   text-decoration: underline;
   text-underline-offset: 4px;
-  padding: 12px 4px;
 }
 .portfolio-contact-links > div {
   display: flex;
@@ -330,24 +348,24 @@
   margin-left: auto;
 }
 .portfolio-contact-links a:hover {
-  color: var(--portfolio-accent);
+  color: var(--portfolio-cobalt);
 }
 .portfolio-copy-status {
+  font-size: 12px;
   position: absolute;
   top: 45px;
-  font-size: 12px;
 }
 .portfolio-footer-meta {
+  align-items: center;
   border-top: 1px solid var(--portfolio-line);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 30px;
+  justify-content: space-between;
   padding-block: 30px;
 }
 .portfolio-footer-meta p {
-  font-size: 12px;
   color: var(--portfolio-muted);
+  font-size: 12px;
 }
 .portfolio-footer-meta .portfolio-wordmark {
   font-size: 26px;
@@ -356,7 +374,7 @@
   .portfolio-header,
   .portfolio-section,
   .portfolio-contact {
-    width: min(1360px, calc(100% - 160px));
+    width: min(1440px, calc(100% - 160px));
   }
 }
 @media (max-width: 1024px) {
@@ -379,8 +397,8 @@
     gap: 45px;
   }
   .portfolio-portrait {
-    padding: 16px 16px 50px;
     margin: 0;
+    padding: 16px 16px 50px;
   }
   .portfolio-portrait img {
     height: 360px;
@@ -395,22 +413,25 @@
   .portfolio-contact {
     width: calc(100% - 40px);
   }
+  .portfolio-contact {
+    padding-inline: 22px;
+  }
   .portfolio-header {
+    flex-wrap: wrap;
     min-height: 82px;
     position: relative;
-    flex-wrap: wrap;
   }
   .portfolio-wordmark {
     font-size: 30px;
   }
   .portfolio-menu {
-    display: flex;
-    gap: 22px;
     align-items: center;
-    border: 0;
     background: transparent;
-    padding: 15px 0 15px 15px;
+    border: 0;
+    display: flex;
     font-size: 14px;
+    gap: 22px;
+    padding: 15px 0 15px 15px;
   }
   .portfolio-menu span {
     font-size: 24px;
@@ -418,10 +439,10 @@
   .portfolio-nav {
     display: none;
     flex-basis: 100%;
-    padding: 5px 0 25px;
     flex-wrap: wrap;
-    gap: 15px 24px;
     font-size: 15px;
+    gap: 15px 24px;
+    padding: 5px 0 25px;
   }
   .portfolio-nav.is-open {
     display: flex;
@@ -437,8 +458,8 @@
   }
   .portfolio-experience,
   .portfolio-about {
-    grid-template-columns: 1fr;
     gap: 40px;
+    grid-template-columns: 1fr;
   }
   .portfolio-section-intro > p:last-child {
     max-width: 480px;
@@ -450,8 +471,8 @@
     font-size: 28px;
   }
   .portfolio-portrait {
-    max-width: 360px;
     margin: 10px auto;
+    max-width: 360px;
     width: 90%;
   }
   .portfolio-portrait img {
@@ -464,8 +485,8 @@
     padding-top: 65px;
   }
   .portfolio-contact-top {
-    flex-direction: column;
     align-items: flex-start;
+    flex-direction: column;
     gap: 20px;
   }
   .portfolio-contact-top > .portfolio-link {
@@ -473,18 +494,18 @@
   }
   .portfolio-contact-links {
     flex-wrap: wrap;
+    font-size: 14px;
     gap: 6px 16px;
     margin-top: 25px;
     padding-bottom: 45px;
-    font-size: 14px;
   }
   .portfolio-contact-links > div {
     flex-basis: 100%;
     margin: 15px 0 0;
   }
   .portfolio-copy-status {
-    top: auto;
     bottom: 15px;
+    top: auto;
   }
   .portfolio-footer-meta {
     flex-wrap: wrap;
@@ -505,7 +526,7 @@
   .recruiter-site *::before,
   .recruiter-site *::after {
     animation: none !important;
-    transition: none !important;
     scroll-behavior: auto !important;
+    transition: none !important;
   }
 }

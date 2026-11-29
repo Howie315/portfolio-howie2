@@ -1,12 +1,5 @@
-import {
-  startTransition,
-  ViewTransition,
-  useCallback,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useRef, useState } from "react";
 import type { MouseEvent } from "react";
-import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import type { ProjectImage } from "../../data/projects";
 import "./ProjectGallery.css";
 
@@ -39,7 +32,6 @@ const ProjectGallery = ({
   title,
   variant,
 }: ProjectGalleryProps): React.JSX.Element => {
-  const prefersReducedMotion = usePrefersReducedMotion();
   const [selectedImage, setSelectedImage] = useState<ProjectImage | null>(null);
   const [selectedCaption, setSelectedCaption] = useState("");
   const openerRef = useRef<HTMLButtonElement | null>(null);
@@ -51,8 +43,12 @@ const ProjectGallery = ({
     dialog.showModal();
 
     return () => {
-      dialog.close();
-      openerRef.current?.focus();
+      // Removing a dialog already removes it from the top layer. Calling close()
+      // here also queues onClose during React's development ref replay.
+      const opener = openerRef.current;
+      queueMicrotask(() => {
+        if (opener?.isConnected) opener.focus();
+      });
     };
   }, []);
 
@@ -63,16 +59,8 @@ const ProjectGallery = ({
   ): void => {
     openerRef.current = opener;
 
-    if (prefersReducedMotion) {
-      setSelectedCaption(caption);
-      setSelectedImage(image);
-      return;
-    }
-
-    startTransition(() => {
-      setSelectedCaption(caption);
-      setSelectedImage(image);
-    });
+    setSelectedCaption(caption);
+    setSelectedImage(image);
   };
 
   const closeDialog = (event: MouseEvent<HTMLDialogElement>): void => {
@@ -132,37 +120,31 @@ const ProjectGallery = ({
           onClose={() => setSelectedImage(null)}
           ref={dialogRef}
         >
-          <ViewTransition
-            default="none"
-            enter={prefersReducedMotion ? "none" : "project-gallery-enter"}
-            exit={prefersReducedMotion ? "none" : "project-gallery-exit"}
-          >
-            <div className="project-gallery__dialog-content">
-              <div className="project-gallery__dialog-heading">
-                <div>
-                  <p>{title}</p>
-                  <h2>{selectedCaption}</h2>
-                </div>
-                <button
-                  autoFocus
-                  aria-label="Close screenshot"
-                  className="project-gallery__close"
-                  onClick={(event) =>
-                    event.currentTarget.closest("dialog")?.close()
-                  }
-                  type="button"
-                >
-                  <span aria-hidden="true">×</span>
-                </button>
+          <div className="project-gallery__dialog-content">
+            <div className="project-gallery__dialog-heading">
+              <div>
+                <p>{title}</p>
+                <h2>{selectedCaption}</h2>
               </div>
-              <img
-                alt={selectedImage.alt}
-                className="project-gallery__full-image"
-                decoding="async"
-                src={selectedImage.src}
-              />
+              <button
+                autoFocus
+                aria-label="Close screenshot"
+                className="project-gallery__close"
+                onClick={(event) =>
+                  event.currentTarget.closest("dialog")?.close()
+                }
+                type="button"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
-          </ViewTransition>
+            <img
+              alt={selectedImage.alt}
+              className="project-gallery__full-image"
+              decoding="async"
+              src={selectedImage.src}
+            />
+          </div>
         </dialog>
       ) : null}
     </>

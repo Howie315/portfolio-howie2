@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { contactMethods, emailContact } from "../../data/site";
 import ContactAction from "../molecules/ContactAction";
+import CursorTrailGate from "../molecules/CursorTrailGate";
+import "../molecules/cursor-trail.css";
 
 type CopyStatus = "idle" | "copied" | "failed";
 
@@ -17,11 +19,14 @@ export default function PortfolioContact() {
   };
   return (
     <footer
-      className="portfolio-contact"
+      className="portfolio-contact cursor-trail-region"
       id="contact"
       aria-labelledby="contact-heading"
     >
-      <div className="portfolio-contact-top">
+      <div className="cursor-trail-layer" aria-hidden="true">
+        <CursorTrailGate />
+      </div>
+      <div className="portfolio-contact-top cursor-trail-content">
         <div>
           <p className="portfolio-kicker">Let's talk</p>
           <h2 id="contact-heading">
@@ -37,7 +42,7 @@ export default function PortfolioContact() {
         </div>
         <ContactAction />
       </div>
-      <div className="portfolio-contact-links">
+      <div className="portfolio-contact-links cursor-trail-content">
         <a href={email.href}>{email.value}</a>
         <button onClick={copyEmail} type="button">
           {copyStatus === "copied" ? "Email copied ✓" : "Copy email"}
@@ -64,7 +69,7 @@ export default function PortfolioContact() {
             ))}
         </div>
       </div>
-      <div className="portfolio-footer-meta">
+      <div className="portfolio-footer-meta cursor-trail-content">
         <a className="portfolio-wordmark" href="#top">
           howie<span>.</span>
         </a>
