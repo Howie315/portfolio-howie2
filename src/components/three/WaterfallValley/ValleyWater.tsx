@@ -1,6 +1,6 @@
 import { useFrame, useLoader } from "@react-three/fiber";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
-import { useEffect, useMemo, useRef } from "react";
+import { useEffect, useMemo } from "react";
 import {
   BufferAttribute,
   BufferGeometry,
@@ -10,11 +10,14 @@ import {
 } from "three";
 import { valleyPalettes, type ValleyMood } from "../../../quarks/valley";
 import { ValleyModel } from "./ValleyModel";
+import { rainImpactFunctions } from "./rainParticleShaders";
+import type { ValleyRainClock } from "./ValleyRain";
 
 interface ValleyWaterProps {
   mood: ValleyMood;
   animate: boolean;
   raining: boolean;
+  rainClock: ValleyRainClock;
   onReady?: () => void;
 }
 const vertex = /* glsl */ `
@@ -37,10 +40,12 @@ const noise = /* glsl */ `
 const waterFragment = /* glsl */ `
   uniform float uTime;
   uniform float uRain;
+  uniform float uRainTime;
   uniform vec3 uDeep, uShallow;
   varying vec2 vUv;
   varying vec3 vWorld;
   ${noise}
+  ${rainImpactFunctions}
   void main() {
     // World-anchored F1 minus smooth-F1 cells: the technique documented by
     // Cortiz's WaterFloor, evaluated together in one neighbourhood here.
@@ -69,15 +74,14 @@ const waterFragment = /* glsl */ `
     float foam = (1.0-smoothstep(0.025,0.1,ripple))*exp(-radius*0.9);
     color = mix(color,vec3(0.84,1.0,0.96),foam*0.8);
     if (uRain > 0.0) {
-      vec2 rainUv = vWorld.xz * 1.6;
+      vec2 rainUv = vWorld.xz * RAIN_IMPACT_DENSITY;
       vec2 tile = floor(rainUv), local = fract(rainUv);
       float impacts = 0.0;
       for (int y=-1; y<=1; y++) {
         for (int x=-1; x<=1; x++) {
           vec2 neighbour = vec2(float(x), float(y));
-          float seed = hash(tile + neighbour + 41.0);
-          vec2 center = vec2(seed, hash(tile + neighbour + 83.0));
-          float age = fract(uTime * 1.1 + seed * 7.0);
+          vec2 center = rainImpactCenter(tile + neighbour);
+          float age = rainImpactAge(tile + neighbour, uRainTime);
           float d = length(local - neighbour - center);
           float ring = 1.0 - smoothstep(0.008, 0.025, abs(d - (0.015 + age * 0.32)));
           impacts += ring * (1.0 - age) * (1.0 - age);
@@ -154,16 +158,18 @@ export function ValleyWater({
   mood,
   animate,
   raining,
+  rainClock,
   onReady,
 }: ValleyWaterProps): React.JSX.Element {
   const asset = useLoader(GLTFLoader, "/models/valley/valley-of-the-end.glb");
-  const time = useRef(0);
+  const time = useMemo(() => ({ value: 0 }), []);
   const materials = useMemo(
     () => ({
       pool: new ShaderMaterial({
         uniforms: {
-          uTime: { value: 0 },
+          uTime: time,
           uRain: { value: 0 },
+          uRainTime: rainClock,
           uDeep: { value: new Color() },
           uShallow: { value: new Color() },
         },
@@ -172,7 +178,7 @@ export function ValleyWater({
         side: DoubleSide,
       }),
       fall: new ShaderMaterial({
-        uniforms: { uTime: { value: 0 }, uTone: { value: new Color() } },
+        uniforms: { uTime: time, uTone: { value: new Color() } },
         vertexShader: vertex,
         fragmentShader: waterfallFragment,
         transparent: true,
@@ -180,21 +186,21 @@ export function ValleyWater({
         side: DoubleSide,
       }),
       spray: new ShaderMaterial({
-        uniforms: { uTime: { value: 0 } },
+        uniforms: { uTime: time },
         vertexShader: sprayVertex,
         fragmentShader: sprayFragment,
         transparent: true,
         depthWrite: false,
       }),
       mist: new ShaderMaterial({
-        uniforms: { uTime: { value: 0 } },
+        uniforms: { uTime: time },
         vertexShader: vertex,
         fragmentShader: mistFragment,
         transparent: true,
         depthWrite: false,
       }),
     }),
-    [],
+    [rainClock, time],
   );
   const sprayGeometry = useMemo(() => {
     const geometry = new BufferGeometry();
@@ -227,9 +233,7 @@ export function ValleyWater({
     materials.fall.uniforms.uTone.value.set(valleyPalettes[mood].waterfall);
   }, [materials, mood, raining]);
   useFrame((_, delta) => {
-    if (animate) time.current += Math.min(delta, 0.05);
-    for (const material of Object.values(materials))
-      material.uniforms.uTime.value = time.current;
+    if (animate) time.value += Math.min(delta, 0.05);
   });
   return (
     <>

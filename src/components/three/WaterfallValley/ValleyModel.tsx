@@ -2,7 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Color, Mesh, MeshStandardMaterial, MeshToonMaterial } from "three";
 import type { Material, ShaderMaterial } from "three";
 import type { GLTF } from "three/addons/loaders/GLTFLoader.js";
-import type { ValleyMood } from "../../../quarks/valley";
+import { valleyModelPosition, type ValleyMood } from "../../../quarks/valley";
 
 interface ValleyModelProps {
   asset: GLTF;
@@ -70,7 +70,7 @@ export function ValleyModel({
   );
   // Keep the loader's geometry and texture cache intact across remounts.
   return (
-    <group position={[0.5, -1.95, 16.92]} dispose={null}>
+    <group position={valleyModelPosition} dispose={null}>
       <primitive object={prepared.model} />
     </group>
   );

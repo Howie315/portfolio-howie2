@@ -2,6 +2,12 @@ export type ValleyMood = "day" | "dusk";
 export type ValleyMotion = "running" | "still";
 export type ValleyWeather = "clear" | "rain";
 
+export const valleyModelPosition = [0.5, -1.95, 16.92] satisfies [
+  number,
+  number,
+  number,
+];
+
 interface ValleyPalette {
   sky: string;
   mist: string;

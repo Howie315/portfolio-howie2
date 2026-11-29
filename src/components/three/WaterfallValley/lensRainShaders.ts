@@ -37,8 +37,8 @@ export const lensFieldFragment = /* glsl */ `
 
   float heightAt(vec2 p) {
     return max(
-      0.65 * layer(p, 26.0, 0.0, uIntensity, false),
-      layer(p + vec2(0.13, 0.21), 8.5, uPhase * 0.52, uIntensity, true)
+      0.35 * layer(p, 42.0, 0.0, uIntensity * 0.65, false),
+      layer(p + vec2(0.13, 0.21), 6.5, uPhase * 0.44, uIntensity * 0.8, true)
     );
   }
 
@@ -68,8 +68,8 @@ export const lensRefractFragment = /* glsl */ `
     float wet = clamp(uAmount, 0.0, 1.0);
     vec2 bend = slope * vec2(1.0 / uAspect, 1.0) * uBend * wet;
     vec4 scene = texture2D(uScene, clamp(vUv + bend, 0.0, 1.0));
-    float glint = max(0.0, dot(slope, vec2(-0.6, 0.8))) * data.b * wet * 0.2;
-    float rim = length(slope) * smoothstep(0.02, 0.2, data.b) * 0.045 * wet;
+    float glint = max(0.0, dot(slope, vec2(-0.6, 0.8))) * data.b * wet * 0.1;
+    float rim = length(slope) * smoothstep(0.02, 0.2, data.b) * 0.012 * wet;
     gl_FragColor = vec4(scene.rgb * (1.0 + glint) + vec3(0.45, 0.62, 0.68) * rim, scene.a);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

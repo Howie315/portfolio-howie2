@@ -9,7 +9,7 @@ import {
   type ValleyWeather,
 } from "../../../quarks/valley";
 import { ValleyWater } from "./ValleyWater";
-import { ValleyRain } from "./ValleyRain";
+import { ValleyRain, type ValleyRainClock } from "./ValleyRain";
 
 export interface ValleySceneProps {
   motion: ValleyMotion;
@@ -27,6 +27,7 @@ export function ValleyScene({
   const { invalidate, camera, size } = useThree();
   const pointer = useRef({ x: 0, y: 0 });
   const scroll = useRef(0);
+  const rainClock = useMemo<ValleyRainClock>(() => ({ value: 0 }), []);
   const distance = useRef(8);
   const aspect = size.width / Math.max(1, size.height);
   useLayoutEffect(() => {
@@ -69,6 +70,7 @@ export function ValleyScene({
   }, [finePointer]);
   useFrame((_, delta) => {
     if (motion === "running") {
+      if (weather === "rain") rainClock.value += Math.min(delta, 0.05);
       const blend = 1 - Math.exp(-Math.min(delta, 0.05) * 2);
       camera.position.x +=
         (pointer.current.x * 0.25 +
@@ -124,10 +126,11 @@ export function ValleyScene({
           mood={mood}
           animate={motion === "running"}
           raining={raining}
+          rainClock={rainClock}
           onReady={onReady}
         />
+        <ValleyRain mood={mood} weather={weather} clock={rainClock} />
       </Suspense>
-      <ValleyRain mood={mood} weather={weather} motion={motion} />
     </>
   );
 }

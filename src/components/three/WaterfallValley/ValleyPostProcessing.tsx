@@ -152,7 +152,7 @@ export function ValleyPostProcessing({
           uField: { value: null },
           uAspect: { value: 1 },
           uAmount: { value: 0 },
-          uBend: { value: 0.009 },
+          uBend: { value: 0.007 },
         },
         vertexShader: fullscreenVertex,
         fragmentShader: lensRefractFragment,
@@ -341,7 +341,7 @@ export function ValleyPostProcessing({
         refractMaterial.uniforms.uScene.value = current;
         refractMaterial.uniforms.uField.value = fieldTarget.texture;
         refractMaterial.uniforms.uAspect.value = aspect.current;
-        refractMaterial.uniforms.uAmount.value = 0.9;
+        refractMaterial.uniforms.uAmount.value = 0.65;
         gl.toneMapping = savedTone;
         gl.setRenderTarget(null);
         gl.clear();
