@@ -1,6 +1,7 @@
 # 3D Portfolio Design Research
 
-**Research date:** November 29, 2026  
+**Research date:** November 29, 2026
+
 **Scope:** Open-source JavaScript portfolios that use Three.js, React Three Fiber, or a supporting 3D visual. Popularity counts are volatile and are omitted from this design note. The GitHub repositories below were selected for their visibility, source availability, and useful design contrasts.
 
 ## Reference set
