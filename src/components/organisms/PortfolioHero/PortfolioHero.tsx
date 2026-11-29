@@ -1,110 +1,27 @@
 import { createScope, createTimeline, stagger } from "animejs";
-import {
-  Component,
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
-import type { JSX, ReactNode } from "react";
-import type {
-  ValleyMood,
-  ValleyMotion,
-  ValleyWeather,
-} from "../../../quarks/valley";
+import { useEffect, useRef } from "react";
 import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion";
-import { isWebGLSupported } from "../../../utils/webgl";
 import ContactAction from "../../molecules/ContactAction";
-import ValleyFallback from "../../molecules/ValleyFallback";
-import ValleyControls from "../../molecules/ValleyControls";
 import "./PortfolioHero.css";
 
-const WaterfallValley = lazy(
-  () => import("../../three/WaterfallValley/WaterfallValley"),
-);
-
-interface SceneBoundaryProps {
-  children: ReactNode;
-  fallback: ReactNode;
-}
-interface SceneBoundaryState {
-  hasError: boolean;
-}
-class SceneErrorBoundary extends Component<
-  SceneBoundaryProps,
-  SceneBoundaryState
-> {
-  state: SceneBoundaryState = { hasError: false };
-  static getDerivedStateFromError(): SceneBoundaryState {
-    return { hasError: true };
-  }
-  render(): ReactNode {
-    return this.state.hasError ? this.props.fallback : this.props.children;
-  }
-}
-
-export default function PortfolioHero(): JSX.Element {
-  const heroRef = useRef<HTMLElement>(null);
-  const visualRef = useRef<HTMLDivElement>(null);
-  const [mood, setMood] = useState<ValleyMood>("day");
-  const [weather, setWeather] = useState<ValleyWeather>("clear");
-  const [paused, setPaused] = useState(false);
-  const [isActive, setIsActive] = useState(false);
-  const [sceneRequested, setSceneRequested] = useState(false);
-  const [sceneReady, setSceneReady] = useState(false);
-  const webGLSupported = useRef<boolean | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-  const handleSceneReady = useCallback(() => setSceneReady(true), []);
-  const motion: ValleyMotion =
-    isActive && !paused && !prefersReducedMotion ? "running" : "still";
-
+export default function PortfolioHero() {
+  const root = useRef<HTMLElement>(null);
+  const reduced = usePrefersReducedMotion();
   useEffect(() => {
-    const visual = visualRef.current;
-    if (!visual) return;
-    let visible = false;
-    const update = (): void => {
-      const active = visible && document.visibilityState === "visible";
-      setIsActive(active);
-      if (active && !prefersReducedMotion) {
-        webGLSupported.current ??= isWebGLSupported();
-        if (webGLSupported.current) setSceneRequested(true);
-      }
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = Boolean(entry?.isIntersecting);
-        update();
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(visual);
-    document.addEventListener("visibilitychange", update);
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", update);
-    };
-  }, [prefersReducedMotion]);
-
-  useEffect(() => {
-    if (!heroRef.current || prefersReducedMotion) return;
-    const scope = createScope({ root: heroRef.current }).add(() => {
+    if (!root.current || reduced) return;
+    const scope = createScope({ root: root.current }).add(() => {
       createTimeline({ defaults: { duration: 800, ease: "outCubic" } }).add(
         "[data-hero-enter]",
         { opacity: [0, 1], translateY: [22, 0], delay: stagger(85) },
       );
     });
     return () => scope.revert();
-  }, [prefersReducedMotion]);
-
-  const fallback = <ValleyFallback mood={mood} />;
-
+  }, [reduced]);
   return (
     <section
       className="portfolio-hero"
       id="top"
-      ref={heroRef}
+      ref={root}
       aria-labelledby="portfolio-hero-title"
     >
       <div className="portfolio-hero__masthead" data-hero-enter>
@@ -114,45 +31,10 @@ export default function PortfolioHero(): JSX.Element {
         </h1>
         <p>
           Frontend engineer
-          <br />
-          React, TypeScript & AI tools
+          <br /> React, TypeScript & AI tools
         </p>
       </div>
-      <div
-        className={`portfolio-hero__landscape portfolio-hero__landscape--${mood}`}
-        ref={visualRef}
-        data-scene-ready={sceneReady}
-        data-scene-motion={motion}
-      >
-        <div className="portfolio-hero__scene" aria-hidden="true">
-          {sceneRequested && !prefersReducedMotion ? (
-            <SceneErrorBoundary fallback={fallback}>
-              <Suspense fallback={null}>
-                <WaterfallValley
-                  motion={motion}
-                  mood={mood}
-                  weather={weather}
-                  onReady={handleSceneReady}
-                />
-              </Suspense>
-              {!sceneReady && (
-                <div className="portfolio-hero__loading">{fallback}</div>
-              )}
-            </SceneErrorBoundary>
-          ) : (
-            fallback
-          )}
-        </div>
-        <div className="portfolio-hero__shade" aria-hidden="true" />
-        <ValleyControls
-          mood={mood}
-          onMoodChange={setMood}
-          weather={weather}
-          onWeatherChange={setWeather}
-          paused={paused}
-          onPausedChange={setPaused}
-          reducedMotion={prefersReducedMotion || !sceneReady}
-        />
+      <div className="portfolio-hero__introduction">
         <div className="portfolio-hero__copy">
           <p className="portfolio-hero__eyebrow" data-hero-enter>
             <span /> Currently at Synchrony
@@ -179,20 +61,8 @@ export default function PortfolioHero(): JSX.Element {
         <div className="portfolio-hero__scene-caption">
           <span>An animated landscape</span>
           <p>Valley of the End.</p>
-          <span className="portfolio-hero__scene-hint">
-            {prefersReducedMotion
-              ? "Still view · reduced motion"
-              : paused
-                ? "Animation paused"
-                : "Move your pointer to look around"}
-          </span>
+          <a href="#work">Scroll to selected work ↓</a>
         </div>
-      </div>
-      <div className="portfolio-hero__footnote">
-        <span>Product interfaces & developer tools</span>
-        <a href="#work">
-          Scroll to selected work <span aria-hidden="true">↓</span>
-        </a>
       </div>
       <p className="portfolio-hero__credit">
         Adapted model by{" "}

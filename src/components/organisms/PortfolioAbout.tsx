@@ -1,4 +1,5 @@
 import { profile } from "../../data/site";
+import RippleMedia from "../molecules/RippleMedia";
 
 export default function PortfolioAbout() {
   return (
@@ -8,12 +9,11 @@ export default function PortfolioAbout() {
       aria-labelledby="about-heading"
     >
       <div className="portfolio-portrait">
-        <img
-          src={profile.image}
+        <RippleMedia
+          imageUrl={profile.image}
           alt={profile.alt}
-          loading="lazy"
-          width="600"
-          height="750"
+          width={600}
+          height={750}
         />
         <span>Howie, away from the keyboard.</span>
       </div>

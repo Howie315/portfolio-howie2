@@ -4,7 +4,7 @@ Checked November 29, 2026. Scope and subsequent user corrections are recorded in
 
 ## Final design direction
 
-The old room, interface sculpture, and procedural guardian scene have been removed. The single portfolio page now uses the user-supplied **Valley Of The End** GLB, credited to JMARTZ504 under CC BY 4.0. Its existing river and waterfall meshes receive animated materials, spray, and mist. Daylight/dusk, optional refractive lens rain, and a pause control are HTML buttons. Cinder transitions connect the lighting states. Anime.js owns the DOM entrance; R3F owns the landscape rendering. The dark contact panel progressively loads the requested WebGPU halftone cursor trail.
+The old room, interface sculpture, and procedural guardian scene have been removed. The single portfolio page now uses the user-supplied **Valley Of The End** GLB, credited to JMARTZ504 under CC BY 4.0, as a fixed animated environment behind the entire website. Its existing river and waterfall meshes receive animated materials, spray, and mist. Persistent Scene controls expose daylight/dusk, optional refractive lens rain, and pause as HTML buttons. Cinder transitions connect the lighting states. Anime.js owns the DOM entrance; R3F owns the landscape rendering. Readable content panels sit above it. Project galleries progressively add fitted 3D frames; experience adds a particle globe, the portrait a subtle WebGPU ripple, and contact the requested halftone cursor trail.
 
 The prior optional-studio decision was superseded by the user's explicit request to remove it. A legacy `?view=studio` query now renders the main portfolio; it does not load an old room.
 
@@ -23,11 +23,12 @@ Luna agents inspected the live waterfall reference, checked its current public s
 - The exact six-node cursor-trail graph passes the skill's verification script. The contact trail was visually inspected in a browser with an available WebGPU adapter, using screen blending at 0.64 opacity. Contact remains clickable above it. Forced colors and leaving the contact section unmount its canvas; touch uses the static background.
 - All eight project images were individually decoded in the production preview. The résumé and model routes return HTTP 200.
 - Browser layouts at widths 320, 390, 768, and 1440 have no horizontal overflow; scene controls stay inside the frame.
-- Scrolling the hero out of view clears its active state; the scene switches from continuous to demand rendering, and the DOM animation/scroll callbacks clean up.
+- The background has exactly one persistent canvas. Scrolling the hero out of view keeps its motion running, and rendered pixels continue changing while viewing projects. The page-level pause freezes it; hidden tabs switch it to demand rendering. Global passive pointer/scroll callbacks clean up on unmount.
 - A fresh browser context with reduced motion renders the static visual, loads no R3F/Three scene resources, creates no canvas, and runs zero decorative animations.
 - A fresh browser context with WebGL blocked renders the static visual with no page errors. Headline, work, résumé, and contact links remain HTML.
 - No old studio links remain. The former query URL shows the current main page.
-- Sizzle thumbnails show the full 1196×787 landscape screenshots with `object-fit: contain`; all four load and remain uncropped at desktop and phone widths.
+- Sizzle uses the full 1196×787 landscape screenshots with `object-fit: contain`; all four remain uncropped at desktop and phone widths. All eight thumbnails select their corresponding preview and full-size source image. Desktop frames fit the image orientation; touch keeps HTML previews.
+- The particle globe's pause freezes its rendered interior and Play resumes rotation. The portrait ripple and contact trail render on a WebGPU-capable Chromium adapter, preserve their semantic content, and unmount when their regions leave view.
 - The screenshot viewer opens synchronously and uses a native modal with Escape closing and focus restoration. Its ref cleanup avoids queued close events during React's development ref replay. The mobile menu closes after navigation; email copying announces success.
 - Both “Get in touch” controls open an on-page contact dialog instead of depending on a configured email app. Copying, clipboard-failure guidance, Gmail/email-app links, mobile sizing, initial focus, Tab containment, Escape closing, and focus restoration were checked in the built preview.
 - The revised MCP/AWS experience bullet is kept in both `src/data/experience.ts` and `public/resume.html`.
@@ -39,7 +40,7 @@ There is no configured `npm test` runner. The behavior above was checked with Pl
 
 The repository-wide Prettier command reports pre-existing formatting debt in untouched legacy files. Only changed files were formatted in this refresh. Device-dependent WebGL performance/deprecation warnings may still appear, while the checked flows have no JavaScript page errors.
 
-The optional Shaders dependency produces a 304.75 kB gzip chunk, which triggers Vite's existing chunk-size warning. It is dynamically loaded only for eligible, focused, visible contact views; it is absent from the initial module preloads. Reduced-motion, touch, unsupported WebGPU, and forced-color paths keep the complete static content. The waterfall scene chunk is 62.72 kB gzip, with the shared Three.js vendor chunk at 196.51 kB gzip in this build. These are bundle measurements, not device performance claims.
+The optional Shaders dependency produces a 303.34 kB gzip shared chunk, which triggers Vite's existing chunk-size warning. It is dynamically loaded only for eligible, focused, visible portrait/contact views; it is absent from the initial module preloads. Reduced-motion, touch, unsupported WebGPU, and forced-color paths keep the complete static content. The waterfall scene chunk is about 7.2 kB gzip, the shared R3F chunk is 56.07 kB gzip, and the shared Three.js vendor chunk is 197.13 kB gzip. These are bundle measurements, not device performance claims.
 
 ## Deployment target
 

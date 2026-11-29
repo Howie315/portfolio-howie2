@@ -1,0 +1,154 @@
+.connected-globe {
+  --globe-accent: #b8e5dc;
+  color: inherit;
+  margin: 0;
+  max-width: 360px;
+  width: 100%;
+}
+
+.connected-globe__stage {
+  aspect-ratio: 6 / 5;
+  background:
+    radial-gradient(circle at 51% 46%, rgb(50 106 113 / 38%), transparent 45%),
+    linear-gradient(145deg, #173943 0%, #102d36 68%, #0d2731 100%);
+  border: 1px solid rgb(184 229 220 / 18%);
+  border-radius: 1.35rem;
+  isolation: isolate;
+  max-height: 320px;
+  min-height: 265px;
+  overflow: hidden;
+  position: relative;
+  box-shadow:
+    0 16px 35px rgb(16 45 54 / 15%),
+    inset 0 1px rgb(255 255 255 / 7%);
+}
+
+.connected-globe__atmosphere,
+.connected-globe__grid,
+.connected-globe__poster,
+.connected-globe__stage canvas {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.connected-globe__atmosphere {
+  background:
+    radial-gradient(
+      ellipse at 50% 48%,
+      transparent 20%,
+      rgb(4 17 23 / 18%) 76%
+    ),
+    linear-gradient(180deg, rgb(255 255 255 / 4%), transparent 48%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.connected-globe__grid {
+  background-image: radial-gradient(
+    rgb(184 229 220 / 28%) 0.7px,
+    transparent 0.7px
+  );
+  background-position: center;
+  background-size: 17px 17px;
+  mask-image: radial-gradient(ellipse at center, #000 0%, transparent 70%);
+  opacity: 0.2;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.connected-globe__poster {
+  display: block;
+  pointer-events: none;
+}
+
+.connected-globe__stage canvas {
+  display: block;
+  pointer-events: none;
+}
+
+.connected-globe__motion-toggle {
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: rgb(11 36 43 / 78%);
+  border: 1px solid rgb(184 229 220 / 32%);
+  border-radius: 999px;
+  bottom: 0.85rem;
+  color: #edf8f6;
+  cursor: pointer;
+  display: inline-flex;
+  font:
+    600 0.72rem/1 "Cabinet Grotesk",
+    "Segoe UI",
+    sans-serif;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
+  position: absolute;
+  right: 0.85rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+  z-index: 2;
+}
+.recruiter-site .connected-globe__motion-toggle {
+  color: #edf8f6;
+}
+
+.connected-globe__motion-toggle:hover {
+  background: rgb(31 73 80 / 92%);
+  border-color: rgb(184 229 220 / 65%);
+}
+
+.connected-globe__motion-toggle:focus-visible {
+  outline: 2px solid var(--globe-accent);
+  outline-offset: 3px;
+}
+
+.connected-globe__motion-toggle > span {
+  color: var(--globe-accent);
+  font-size: 0.7rem;
+}
+
+.connected-globe__caption {
+  margin-top: 1rem;
+}
+
+.connected-globe__caption h3 {
+  color: inherit;
+  font-family: var(
+    --portfolio-display,
+    "Clash Display",
+    "Segoe UI",
+    sans-serif
+  );
+  font-size: clamp(1.35rem, 2vw, 1.7rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+.connected-globe__caption p {
+  color: var(--portfolio-muted, #56617e);
+  font-family: var(--portfolio-body, "Cabinet Grotesk", "Segoe UI", sans-serif);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  margin: 0.45rem 0 0;
+  max-width: 32ch;
+}
+
+@media (max-width: 720px) {
+  .connected-globe__stage {
+    aspect-ratio: 1.45 / 1;
+    max-height: 240px;
+    min-height: 220px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .connected-globe__motion-toggle {
+    transition: none;
+  }
+}

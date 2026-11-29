@@ -1,5 +1,5 @@
 import { useFrame, useThree } from "@react-three/fiber";
-import { Suspense, useEffect, useLayoutEffect, useMemo } from "react";
+import { Suspense, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { Color } from "three";
 import {
   valleyPalettes,
@@ -19,14 +19,17 @@ export function ValleyScene({
   mood,
   onReady,
 }: ValleySceneProps): React.JSX.Element {
-  const { invalidate, camera, pointer, size } = useThree();
+  const { invalidate, camera, size } = useThree();
+  const pointer = useRef({ x: 0, y: 0 });
+  const scroll = useRef(0);
+  const distance = useRef(8);
   const aspect = size.width / Math.max(1, size.height);
   useLayoutEffect(() => {
-    camera.position.set(
-      0,
-      2.05,
-      Math.max(8, Math.min(19, 2.8 / (Math.tan(Math.PI / 9) * aspect))),
+    distance.current = Math.max(
+      8,
+      Math.min(19, 2.8 / (Math.tan(Math.PI / 9) * aspect)),
     );
+    camera.position.set(0, 2.05, distance.current);
     camera.lookAt(0, 1.65, -4.08);
     invalidate();
   }, [aspect, camera, invalidate]);
@@ -34,13 +37,48 @@ export function ValleyScene({
     () => window.matchMedia("(hover: hover) and (pointer: fine)").matches,
     [],
   );
+  useEffect(() => {
+    const onPointer = (event: PointerEvent): void => {
+      if (finePointer && event.pointerType === "mouse") {
+        pointer.current.x = (event.clientX / window.innerWidth) * 2 - 1;
+        pointer.current.y = -((event.clientY / window.innerHeight) * 2 - 1);
+      }
+    };
+    const onScroll = (): void => {
+      scroll.current = Math.min(
+        1,
+        window.scrollY /
+          Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight,
+          ),
+      );
+    };
+    onScroll();
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [finePointer]);
   useFrame((_, delta) => {
-    if (motion === "running" && finePointer) {
+    if (motion === "running") {
       const blend = 1 - Math.exp(-Math.min(delta, 0.05) * 2);
-      camera.position.x += (pointer.x * 0.25 - camera.position.x) * blend;
+      camera.position.x +=
+        (pointer.current.x * 0.25 +
+          Math.sin(scroll.current * Math.PI) * 0.6 -
+          camera.position.x) *
+        blend;
       camera.position.y +=
-        (2.05 + pointer.y * 0.13 - camera.position.y) * blend;
-      camera.lookAt(0, 1.65, -4.08);
+        (2.05 +
+          pointer.current.y * 0.13 +
+          scroll.current * 0.5 -
+          camera.position.y) *
+        blend;
+      camera.position.z +=
+        (distance.current + scroll.current * 0.6 - camera.position.z) * blend;
+      camera.lookAt(-scroll.current * 0.3, 1.65 + scroll.current * 0.3, -4.08);
     }
   });
   useEffect(() => {

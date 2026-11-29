@@ -1,0 +1,78 @@
+.portfolio-environment {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background: #163941;
+}
+.portfolio-environment__poster {
+  position: absolute;
+  inset: 0;
+}
+.portfolio-environment .valley-fallback {
+  pointer-events: none;
+}
+.portfolio-environment__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #031b2880, #031b281a 65%, #031b2833),
+    linear-gradient(0deg, #06242d75, transparent 65%);
+}
+.portfolio-environment-controls {
+  position: fixed;
+  right: 22px;
+  bottom: 20px;
+  z-index: 40;
+  max-width: calc(100vw - 32px);
+  padding: 6px;
+  background: #102d36f0;
+  color: #f1f8f5;
+  border: 1px solid #b8d9d254;
+  border-radius: 16px;
+  box-shadow: 0 8px 40px #031d2855;
+}
+.portfolio-environment-controls summary {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  list-style: none;
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.portfolio-environment-controls summary::-webkit-details-marker {
+  display: none;
+}
+.portfolio-environment-controls summary span {
+  font-size: 10px;
+  color: #b8dcd2;
+}
+.portfolio-environment-controls summary i {
+  font-style: normal;
+  margin-left: auto;
+  transition: transform 0.2s;
+}
+.portfolio-environment-controls[open] summary i {
+  transform: rotate(180deg);
+}
+.portfolio-environment-controls > .valley-controls {
+  margin-top: 5px;
+  border-radius: 11px;
+}
+@media (max-width: 600px) {
+  .portfolio-environment-controls {
+    right: 12px;
+    bottom: 12px;
+  }
+  .portfolio-environment-controls summary {
+    min-height: 34px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-environment-controls summary i {
+    transition: none;
+  }
+}

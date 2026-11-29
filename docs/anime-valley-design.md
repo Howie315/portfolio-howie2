@@ -13,11 +13,11 @@ Howie Nguyen's portfolio introduces his frontend product engineering and interna
 - Current: `#53c9b7`, the river and falling water.
 - Foam: `#daf0e8`, water highlights and the hero action.
 
-Clash Display carries the name and section headings; Cabinet Grotesk carries readable copy; a restrained monospace face labels dates and materials. A wide scenic frame follows the name. Its lower left holds Howie's role, engineering focus, and actions; the focal waterfall stays in the center. Supporting case studies alternate screenshot and contribution panels. A dark teal contact panel closes the page.
+Clash Display carries the name and section headings; Cabinet Grotesk carries readable copy; a restrained monospace face labels dates and materials. A single fixed landscape fills the viewport behind the entire website. The hero's lower left holds Howie's role, engineering focus, and actions; the focal waterfall stays in the center. Translucent cloud-colored content panels preserve readable career information while exposing the landscape between sections. Supporting case studies alternate screenshot and contribution panels. A dark teal contact panel closes the page.
 
 The memorable element is the luminous waterfall between the detailed stone figures in the supplied model. The landscape connects the owner's manga interest to the portfolio without turning navigation into a game. Camera parallax, flowing ribbons, cellular water highlights, spray, and mist give the scene depth. The name and career information stay selectable and independent of rendering.
 
-The initial generic interface sculpture was replaced to follow the user's explicit anime-waterfall reference. Monumental silhouettes and a turquoise current establish the character; additional decoration stays confined to the landscape and contact background.
+The initial generic interface sculpture was replaced to follow the user's explicit anime-waterfall reference. Monumental silhouettes and a turquoise current establish the character. Project screens use restrained physical frames and a brief cinder changeover; the experience section adds a particle sphere representing connected systems, and the portrait has a subtle pointer ripple on eligible devices.
 
 ## References and inspection evidence
 
@@ -30,13 +30,16 @@ The initial generic interface sculpture was replaced to follow the user's explic
 ## Composition and lifecycle
 
 - `src/quarks/valley.ts` owns lighting palette tokens and scalar mood/motion contracts. Object and component contracts use interfaces.
-- `PortfolioHero` owns selected lighting/weather, visibility, and pause state. `ValleyControls` presents native buttons; `ValleyFallback` supplies desktop and portrait WebP stills of the same model.
+- `PortfolioEnvironment` owns the single page-level landscape, selected lighting/weather, document visibility, and pause state. A persistent collapsible Scene controls panel contains native `ValleyControls` buttons. `PortfolioHero` owns only semantic introduction content and its Anime.js entrance. `ValleyFallback` supplies desktop and portrait WebP stills of the same model.
 - `WaterfallValley` owns one R3F renderer. `ValleyScene` owns camera framing and lighting; `ValleyModel` clones and prepares the supplied GLB without changing its cached resources; `ValleyWater` animates its authored water surfaces and owns the spray and mist shaders.
-- The heavy scene is lazy-loaded after intersection and a WebGL capability check. Reduced motion and unavailable WebGL use the stills without loading the 3D bundle or GLB.
-- Animation uses bounded elapsed time, stops offscreen or in hidden tabs, and can be paused. Pointer camera movement is limited to fine hover pointers. Camera framing accounts for portrait containers.
+- The background scene is lazy-loaded after a WebGL capability check. Reduced motion and unavailable WebGL use the stills without loading the 3D bundle or GLB.
+- Background animation uses bounded elapsed time and continues through every page section. It stops in hidden tabs and can be paused. Global passive pointer/scroll listeners guide a small camera drift; pointer movement is limited to fine hover pointers. Camera framing accounts for portrait containers. Desktop DPR is capped at 1.25 and mobile DPR at 1.
 - Custom geometry, materials, and data textures have explicit ownership and disposal. R3F owns declarative resources and the render loop.
 - `ValleyPostProcessing` owns the R3F render pass: a half-resolution linear droplet field refracts a sampleable scene target, and lighting changes composite a frozen outgoing frame with the live incoming scene across a noisy cinder front. DOM text and controls remain outside these passes. The final pass applies display tone/color conversion once.
 - The contact cursor trail uses the requested six-node `shaders/react` graph in a separate lazy module. Capability, pointer, motion/transparency, forced-color, focus, visibility, and intersection gates keep it off unsupported paths and stop it offscreen.
+- Project galleries retain real contained HTML images, thumbnail buttons, and full-size native dialogs. Visible desktop galleries progressively add a demand-rendered R3F screen: portrait dimensions for mobile screenshots, landscape dimensions for Sizzle. Pointer damping and a 1.05-second cinder transition invalidate only while changing; offscreen, touch, and reduced-motion paths keep static images. Shared loader textures remain cached; owned geometry/materials are released.
+- `ConnectedGlobe` lazily loads its small particle scene when encountered. Its independent pause button and viewport/document gates stop rotation when idle or hidden. Reduced motion and WebGL failure retain an SVG globe. The sphere is decorative and makes no geographic or customer claims.
+- `RippleMedia` retains the real portrait and adds the requested `ImageTexture` / `CursorRipples` graph only when WebGPU, fine pointer, visibility, focus, and accessibility preferences permit it. It unmounts offscreen; the shader appears only after ready. Intensity is deliberately subtle to preserve the portrait.
 - The screenshot dialog opens synchronously. Ref cleanup does not call `close()`, avoiding queued close events during React's development ref replay. Native Escape behavior and focus restoration remain available.
 
 ## Verification limits

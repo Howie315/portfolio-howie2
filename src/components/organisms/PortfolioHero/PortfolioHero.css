@@ -1,87 +1,56 @@
 .portfolio-hero {
   width: calc(100% - 112px);
   max-width: 1360px;
-  margin-inline: auto;
-  padding: 30px 0 0;
+  margin: 0 auto 64px;
+  padding: 38px 0 0;
+  min-height: calc(100svh - 108px);
+  display: flex;
+  flex-direction: column;
+  color: #f4f9f7;
 }
 .portfolio-hero__masthead {
   display: flex;
-  align-items: flex-end;
   justify-content: space-between;
+  align-items: flex-end;
   gap: 32px;
-  padding-bottom: 38px;
 }
 .recruiter-site .portfolio-hero__masthead h1 {
   font: 500 clamp(64px, 9.3vw, 142px)/0.94 var(--portfolio-display);
   letter-spacing: -0.065em;
   white-space: nowrap;
+  text-shadow: 0 4px 36px #031b2877;
 }
 .portfolio-hero__masthead h1 > span:first-child {
-  color: var(--portfolio-accent);
-  margin-left: 0.04em;
+  color: #d4eee6;
+  margin-left: 0.1em;
 }
 .portfolio-hero__period {
-  color: #8273ba;
+  color: #a2cec2;
 }
 .recruiter-site .portfolio-hero__masthead > p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e0eeea;
+  text-align: right;
   padding-bottom: 6px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: var(--portfolio-muted);
+  text-shadow: 0 2px 15px #061d28;
 }
-.portfolio-hero__landscape {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  height: clamp(550px, 45vw, 670px);
-  border-radius: 24px;
-  background: #294a54;
-  border: 1px solid #748d9b;
-  box-shadow: 0 10px 0 -5px #b5b9db;
-}
-.portfolio-hero__scene,
-.portfolio-hero__loading {
-  position: absolute;
-  inset: 0;
-}
-.portfolio-hero__landscape > .valley-controls {
-  position: absolute;
-  z-index: 3;
-  top: 22px;
-  right: 22px;
-}
-.portfolio-hero__scene > svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.portfolio-hero__loading {
-  pointer-events: none;
-}
-.portfolio-hero__loading > svg {
-  width: 100%;
-  height: 100%;
-}
-.portfolio-hero__scene canvas {
-  touch-action: pan-y;
-}
-.portfolio-hero__shade {
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-  inset: 0;
-  background:
-    linear-gradient(0deg, #051c2bea, #051c2b80 28%, transparent 65%),
-    linear-gradient(90deg, #071f2b70, transparent 55%);
+.portfolio-hero__introduction {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  flex: 1;
+  padding-top: clamp(130px, 18vh, 240px);
+  padding-bottom: 28px;
 }
 .portfolio-hero__copy {
-  position: absolute;
-  z-index: 2;
-  bottom: clamp(28px, 3vw, 46px);
-  left: clamp(24px, 3vw, 46px);
-  max-width: 510px;
-  color: #f4f9f7;
-  pointer-events: none;
+  max-width: 530px;
+  padding: 26px 28px;
+  border: 1px solid #b2d0d82b;
+  border-radius: 16px;
+  background: #092a37d9;
+  box-shadow: 0 12px 45px #031d2826;
 }
 .recruiter-site .portfolio-hero__eyebrow {
   display: flex;
@@ -90,7 +59,6 @@
   margin-bottom: 18px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
   color: #d1e3e7;
 }
 .portfolio-hero__eyebrow > span {
@@ -101,9 +69,8 @@
   box-shadow: 0 0 0 4px #a4ddc518;
 }
 .recruiter-site .portfolio-hero__copy h2 {
-  font: 500 clamp(30px, 3vw, 44px)/1.14 var(--portfolio-display);
+  font: 500 clamp(27px, 3vw, 42px)/1.14 var(--portfolio-display);
   letter-spacing: -0.035em;
-  text-shadow: 0 2px 16px #051c2b44;
 }
 .portfolio-hero__copy h2 em {
   font-style: normal;
@@ -122,7 +89,6 @@
   align-items: center;
   gap: 12px 24px;
   margin-top: 24px;
-  pointer-events: auto;
 }
 .portfolio-hero__button {
   display: inline-flex;
@@ -153,13 +119,9 @@
   border-bottom: 1px solid #c6d9db;
 }
 .portfolio-hero__scene-caption {
-  position: absolute;
-  z-index: 2;
-  right: clamp(24px, 3vw, 46px);
-  bottom: clamp(32px, 3vw, 48px);
   color: #e2eeeb;
   text-align: right;
-  pointer-events: none;
+  text-shadow: 0 2px 15px #061d28;
 }
 .portfolio-hero__scene-caption > span {
   font: 10px/1.5 var(--portfolio-utility);
@@ -170,153 +132,93 @@
   font: 400 clamp(22px, 2.4vw, 32px)/1.2 var(--portfolio-display);
   letter-spacing: -0.04em;
 }
-.portfolio-hero__scene-caption .portfolio-hero__scene-hint {
-  display: block;
-  margin-top: 12px;
-  color: #b3ccce;
-  font: 11px/1.5 var(--portfolio-body);
-  letter-spacing: 0;
-}
-.portfolio-hero__footnote {
-  display: flex;
-  justify-content: space-between;
+.portfolio-hero__scene-caption > a {
+  display: inline-flex;
   align-items: center;
-  gap: 20px;
-  margin-top: 30px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--portfolio-line);
+  min-height: 44px;
+  margin-top: 8px;
   font-size: 12px;
-  color: var(--portfolio-muted);
-}
-.portfolio-hero__footnote > span {
-  font-family: var(--portfolio-utility);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-.portfolio-hero__footnote a {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  text-decoration: none;
 }
 .recruiter-site .portfolio-hero__credit {
-  margin-top: 10px;
+  padding-bottom: 22px;
   font-size: 10px;
-  color: var(--portfolio-muted);
+  color: #e0ede8;
+  text-shadow: 0 2px 8px #051923;
 }
-.recruiter-site .portfolio-hero__credit a {
+.portfolio-hero__credit a {
   display: inline-block;
-  padding-block: 10px;
-  text-decoration: underline;
+  padding-block: 8px;
+  text-decoration: underline !important;
   text-underline-offset: 3px;
 }
 @media (max-width: 1050px) {
   .portfolio-hero {
     width: calc(100% - 64px);
   }
-  .portfolio-hero__masthead {
-    gap: 20px;
+  .portfolio-hero__masthead > p {
+    max-width: 180px;
   }
-  .recruiter-site .portfolio-hero__masthead > p {
-    font-size: 12px;
-  }
-  .portfolio-hero__landscape {
-    height: 620px;
-  }
-  .portfolio-hero__copy {
-    max-width: 450px;
-  }
-  .portfolio-hero__scene-caption .portfolio-hero__scene-hint {
+  .portfolio-hero__scene-caption {
     display: none;
   }
 }
 @media (max-width: 800px) {
   .portfolio-hero__masthead {
     display: block;
-    padding-bottom: 26px;
   }
   .recruiter-site .portfolio-hero__masthead h1 {
     font-size: clamp(50px, 10.8vw, 90px);
   }
   .recruiter-site .portfolio-hero__masthead > p {
     margin-top: 16px;
-    font-size: 13px;
+    max-width: none;
+    text-align: left;
   }
   .portfolio-hero__masthead br {
     display: none;
   }
-  .portfolio-hero__scene-caption {
-    display: none;
-  }
-  .portfolio-hero__landscape {
-    height: 650px;
-  }
-  .portfolio-hero__copy {
-    right: 26px;
-    max-width: 460px;
-  }
-  .portfolio-hero__shade {
-    background: linear-gradient(
-      0deg,
-      #051c2bf5,
-      #051c2bba 30%,
-      transparent 70%
-    );
+  .portfolio-hero__introduction {
+    padding-top: 180px;
   }
 }
 @media (max-width: 720px) {
   .portfolio-hero {
     width: calc(100% - 40px);
-    padding-top: 22px;
-  }
-  .portfolio-hero__landscape {
-    border-radius: 16px;
+    padding-top: 28px;
+    min-height: calc(100svh - 90px);
+    margin-bottom: 40px;
   }
   .portfolio-hero__copy {
-    left: 22px;
-    right: 22px;
-    bottom: 28px;
+    padding: 22px 20px;
   }
   .recruiter-site .portfolio-hero__copy h2 {
-    font-size: clamp(27px, 6.4vw, 37px);
+    font-size: clamp(25px, 6.4vw, 37px);
   }
   .recruiter-site .portfolio-hero__intro {
     font-size: 14px;
-    max-width: 42ch;
   }
   .portfolio-hero__actions {
-    margin-top: 20px;
     gap: 18px;
+    margin-top: 20px;
   }
   .portfolio-hero__button {
-    padding: 11px 14px;
-    min-height: 46px;
-    font-size: 13px;
     gap: 17px;
+    padding: 11px 14px;
+    font-size: 13px;
   }
-  .portfolio-hero__footnote {
-    margin-top: 24px;
+  .portfolio-hero__introduction {
+    padding-top: 150px;
   }
-  .portfolio-hero__footnote > span {
-    max-width: 18ch;
-    line-height: 1.5;
-  }
-  .portfolio-hero__footnote a {
-    gap: 10px;
-    font-size: 11px;
+  .recruiter-site .portfolio-hero__credit {
+    padding-bottom: 80px;
   }
 }
 @media (max-width: 370px) {
   .portfolio-hero__copy {
-    left: 17px;
-    right: 17px;
-  }
-  .recruiter-site .portfolio-hero__eyebrow {
-    font-size: 11px;
+    padding: 20px 16px;
   }
   .recruiter-site .portfolio-hero__copy h2 {
-    font-size: 25px;
+    font-size: 23px;
   }
   .portfolio-hero__actions {
     gap: 14px;
@@ -324,11 +226,5 @@
   .portfolio-hero__button {
     gap: 10px;
     font-size: 12px;
-  }
-}
-@media (max-width: 480px) {
-  .portfolio-hero__landscape > .valley-controls {
-    top: 14px;
-    right: 12px;
   }
 }

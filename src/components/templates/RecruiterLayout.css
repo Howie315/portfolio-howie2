@@ -1,9 +1,10 @@
 .recruiter-site {
   position: relative;
-  z-index: 3;
+  z-index: 0;
+  isolation: isolate;
   min-height: 100vh;
   overflow: clip;
-  background: var(--portfolio-paper);
+  background: transparent;
   color: var(--portfolio-ink);
   color-scheme: light;
   font-family: var(--portfolio-body);
@@ -46,11 +47,54 @@
   outline-color: #bce8df;
 }
 .portfolio-header {
+  position: relative;
+  z-index: 10;
+  --portfolio-cobalt: #c4e4da;
+  --portfolio-line: #d4e8e53d;
+  color: #eff7f3;
   align-items: center;
   border-bottom: 1px solid var(--portfolio-line);
   display: flex;
   justify-content: space-between;
   min-height: 108px;
+}
+.recruiter-site > main {
+  position: relative;
+  z-index: 1;
+}
+.recruiter-site > .portfolio-contact {
+  position: relative;
+  z-index: 1;
+}
+.recruiter-site .portfolio-experience,
+.recruiter-site .portfolio-about {
+  background: #e9edfbf5;
+  border: 1px solid #f2f7fb80;
+  border-radius: 24px;
+  padding: 48px;
+  margin-bottom: 64px;
+  box-shadow: 0 18px 65px #051d2940;
+}
+.recruiter-site .portfolio-contact {
+  background: #102d36ed;
+  margin-bottom: 90px;
+}
+.portfolio-experience .connected-globe {
+  margin-top: 34px;
+}
+@media (max-width: 1024px) {
+  .recruiter-site .portfolio-experience,
+  .recruiter-site .portfolio-about {
+    padding: 32px;
+  }
+}
+@media (max-width: 720px) {
+  .recruiter-site .portfolio-experience,
+  .recruiter-site .portfolio-about {
+    padding: 28px 22px;
+    margin-bottom: 40px;
+    border-radius: 18px;
+  }
 }
 .portfolio-wordmark {
   font-family: var(--portfolio-display);
@@ -241,14 +285,18 @@
   margin-inline: 12px;
   padding: 26px 26px 55px;
   position: relative;
-  transform: rotate(-2deg);
+  border: 1px solid var(--portfolio-line);
+  border-radius: 18px;
+  box-shadow: 7px 7px 0 #c1c9e2;
 }
 .portfolio-portrait img {
-  filter: saturate(0.78);
   height: 440px;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center;
   width: 100%;
+}
+.portfolio-portrait .cursor-ripple-media {
+  filter: saturate(0.78);
 }
 .portfolio-portrait span {
   bottom: 20px;

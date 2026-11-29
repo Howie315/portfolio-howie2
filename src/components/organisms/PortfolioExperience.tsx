@@ -1,4 +1,5 @@
 import { experienceEntries } from "../../data/experience";
+import ConnectedGlobe from "../molecules/ConnectedGlobe";
 
 export default function PortfolioExperience() {
   return (
@@ -18,6 +19,7 @@ export default function PortfolioExperience() {
           Product engineering across financial services, healthcare software,
           and developer tools.
         </p>
+        <ConnectedGlobe />
       </div>
       <div className="portfolio-career">
         {experienceEntries.map((entry, index) => {

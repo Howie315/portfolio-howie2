@@ -29,7 +29,7 @@ export default function WaterfallValley({
           ? 1
           : Math.min(
               window.devicePixelRatio || 1,
-              window.innerWidth <= 600 ? 1 : 1.5,
+              window.innerWidth <= 600 ? 1 : 1.25,
             )
       }
       frameloop={motion === "running" ? "always" : "demand"}
