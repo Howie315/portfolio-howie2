@@ -1,15 +1,9 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useId,
-  useRef,
-  useState,
-} from "react";
+import { lazy, Suspense, useCallback, useId, useRef, useState } from "react";
 import type { JSX } from "react";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import { isWebGLSupported } from "../../utils/webgl";
+import { useDocumentVisibility } from "../../hooks/useDocumentVisibility";
+import { useInViewport } from "../../hooks/useInViewport";
+import { useWebGLSupport } from "../../hooks/useWebGLSupport";
 import VisualBoundary from "./VisualBoundary";
 import type { ShowcasePointer } from "../three/showcase.types";
 import "./ConnectedGlobe.css";
@@ -97,10 +91,6 @@ function StaticGlobe({ id }: StaticGlobeProps): JSX.Element {
 
 export default function ConnectedGlobe(): JSX.Element {
   const stageRef = useRef<HTMLDivElement>(null);
-  const webGLStatus = useRef<boolean | null>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const [isPageVisible, setIsPageVisible] = useState(true);
-  const [sceneRequested, setSceneRequested] = useState(false);
   const [hasError, setHasError] = useState(false);
   const [ready, setReady] = useState(false);
   const pointer = useRef<ShowcasePointer>({ x: 0, y: 0 });
@@ -111,52 +101,22 @@ export default function ConnectedGlobe(): JSX.Element {
   }, []);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
+  const inViewport = useInViewport(stageRef, 80, 0.04);
+  const isPageVisible = useDocumentVisibility();
+  const isVisible = inViewport && isPageVisible;
+  const webGLStatus = useWebGLSupport(isVisible && !prefersReducedMotion);
+  const failed = hasError || webGLStatus === "unsupported";
   const id = useId().replaceAll(":", "");
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-    let intersects = false;
-    const updateVisibility = (): void => {
-      const pageIsVisible = document.visibilityState === "visible";
-      setIsPageVisible(pageIsVisible);
-      setIsVisible(intersects && pageIsVisible);
-      if (!intersects || !pageIsVisible || prefersReducedMotion) return;
-
-      if (webGLStatus.current === null) {
-        webGLStatus.current = isWebGLSupported();
-      }
-      if (webGLStatus.current) setSceneRequested(true);
-      else setHasError(true);
-    };
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        intersects = Boolean(entry?.isIntersecting);
-        updateVisibility();
-      },
-      { rootMargin: "80px 0px", threshold: 0.04 },
-    );
-    observer.observe(stage);
-    document.addEventListener("visibilitychange", updateVisibility);
-
-    return () => {
-      observer.disconnect();
-      document.removeEventListener("visibilitychange", updateVisibility);
-    };
-  }, [prefersReducedMotion]);
 
   const staticVisual = <StaticGlobe id={id} />;
   const showScene =
-    sceneRequested && !hasError && !prefersReducedMotion && webGLStatus.current;
+    webGLStatus === "supported" && !failed && !prefersReducedMotion;
   const motion =
-    isVisible && isPageVisible && !paused && !prefersReducedMotion
-      ? "running"
-      : "still";
+    isVisible && !paused && !prefersReducedMotion ? "running" : "still";
 
   return (
     <figure
-      className={`connected-globe${showScene && ready && !hasError ? " is-ready" : ""}`}
+      className={`connected-globe${showScene && ready ? " is-ready" : ""}`}
       data-globe-motion={motion}
     >
       <div
@@ -192,7 +152,7 @@ export default function ConnectedGlobe(): JSX.Element {
             </Suspense>
           </VisualBoundary>
         ) : null}
-        {!prefersReducedMotion && !hasError && (
+        {!prefersReducedMotion && !failed && (
           <button
             aria-label={
               paused ? "Resume globe rotation" : "Pause globe rotation"

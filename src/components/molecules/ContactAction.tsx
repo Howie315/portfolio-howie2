@@ -10,6 +10,14 @@ interface ContactActionProps {
 
 type CopyStatus = "idle" | "copied" | "failed";
 
+const copyMessages = {
+  idle: "",
+  copied: "Email address copied to clipboard.",
+  failed: "Select and copy the email address above.",
+} satisfies Record<CopyStatus, string>;
+
+const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailContact.value)}`;
+
 /** A contact action that always responds without relying on an email app. */
 export default function ContactAction({
   className = "portfolio-link",
@@ -17,7 +25,6 @@ export default function ContactAction({
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingId = useId();
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
-  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailContact.value)}`;
 
   const copyEmail = async () => {
     try {
@@ -85,11 +92,7 @@ export default function ContactAction({
               </button>
             </div>
             <p className="contact-action__status" role="status">
-              {copyStatus === "copied"
-                ? "Email address copied to clipboard."
-                : copyStatus === "failed"
-                  ? "Select and copy the email address above."
-                  : ""}
+              {copyMessages[copyStatus]}
             </p>
             <div className="contact-action__options">
               <a href={gmailUrl} target="_blank" rel="noreferrer">

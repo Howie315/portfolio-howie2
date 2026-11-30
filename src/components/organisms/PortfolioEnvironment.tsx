@@ -1,18 +1,12 @@
-import {
-  lazy,
-  Suspense,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { lazy, Suspense, useCallback, useState } from "react";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import type {
   ValleyMood,
   ValleyMotion,
   ValleyWeather,
 } from "../../quarks/valley";
-import { isWebGLSupported } from "../../utils/webgl";
+import { useDocumentVisibility } from "../../hooks/useDocumentVisibility";
+import { useWebGLSupport } from "../../hooks/useWebGLSupport";
 import ValleyControls from "../molecules/ValleyControls";
 import ValleyFallback from "../molecules/ValleyFallback";
 import VisualBoundary from "../molecules/VisualBoundary";
@@ -26,28 +20,14 @@ export default function PortfolioEnvironment() {
   const [mood, setMood] = useState<ValleyMood>("day");
   const [weather, setWeather] = useState<ValleyWeather>("rain");
   const [paused, setPaused] = useState(false);
-  const [visible, setVisible] = useState(true);
-  const [requested, setRequested] = useState(false);
   const [ready, setReady] = useState(false);
-  const supported = useRef<boolean | null>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const visible = useDocumentVisibility();
+  const supported = useWebGLSupport(visible && !reducedMotion);
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => setReady(false), []);
   const motion: ValleyMotion =
     visible && !paused && !reducedMotion ? "running" : "still";
-  useEffect(() => {
-    const sync = (): void => {
-      const isVisible = document.visibilityState === "visible";
-      setVisible(isVisible);
-      if (isVisible && !reducedMotion) {
-        supported.current ??= isWebGLSupported();
-        if (supported.current) setRequested(true);
-      }
-    };
-    sync();
-    document.addEventListener("visibilitychange", sync);
-    return () => document.removeEventListener("visibilitychange", sync);
-  }, [reducedMotion]);
   const fallback = <ValleyFallback mood={mood} />;
   return (
     <>
@@ -58,7 +38,7 @@ export default function PortfolioEnvironment() {
         data-scene-motion={motion}
         data-scene-weather={weather}
       >
-        {requested && !reducedMotion ? (
+        {supported === "supported" && !reducedMotion ? (
           <VisualBoundary fallback={fallback} onFailure={onFailure}>
             <Suspense fallback={null}>
               <WaterfallValley

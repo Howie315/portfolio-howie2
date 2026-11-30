@@ -9,7 +9,9 @@ import {
 import type { MouseEvent, PointerEvent } from "react";
 import type { ProjectImage, ProjectVariant } from "../../data/projects";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
-import { isWebGLSupported } from "../../utils/webgl";
+import { useDocumentVisibility } from "../../hooks/useDocumentVisibility";
+import { useInViewport } from "../../hooks/useInViewport";
+import { useWebGLSupport } from "../../hooks/useWebGLSupport";
 import VisualBoundary from "./VisualBoundary";
 import "./ProjectGallery.css";
 
@@ -29,16 +31,17 @@ export default function ProjectGallery({
 }: ProjectGalleryProps) {
   const [index, setIndex] = useState(Math.min(1, images.length - 1));
   const [openImage, setOpenImage] = useState<ProjectImage | null>(null);
-  const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [eligible, setEligible] = useState(false);
   const region = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const invalidate = useRef<() => void>(() => {});
-  const webGLStatus = useRef<boolean | null>(null);
   const reduced = usePrefersReducedMotion();
+  const inViewport = useInViewport(region, 0, 0.05);
+  const pageVisible = useDocumentVisibility();
+  const visible = inViewport && pageVisible;
+  const webGLStatus = useWebGLSupport(visible && !reduced);
   const onReady = useCallback(() => setReady(true), []);
   const onFailure = useCallback(() => {
     setFailed(true);
@@ -47,35 +50,7 @@ export default function ProjectGallery({
   const onInvalidate = useCallback((callback: () => void) => {
     invalidate.current = callback;
   }, []);
-  useEffect(() => {
-    const target = region.current;
-    if (!target) return;
-    let intersects = false;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
-    const sync = (): void => {
-      const active = intersects && document.visibilityState === "visible";
-      setVisible(active);
-      if (active && fine.matches && !reduced)
-        webGLStatus.current ??= isWebGLSupported();
-      setEligible(fine.matches && !reduced && webGLStatus.current === true);
-    };
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        intersects = Boolean(entry?.isIntersecting);
-        sync();
-      },
-      { threshold: 0.05 },
-    );
-    observer.observe(target);
-    fine.addEventListener("change", sync);
-    document.addEventListener("visibilitychange", sync);
-    return () => {
-      observer.disconnect();
-      fine.removeEventListener("change", sync);
-      document.removeEventListener("visibilitychange", sync);
-    };
-  }, [reduced]);
-  const show3D = eligible && visible && !failed && !reduced;
+  const show3D = webGLStatus === "supported" && visible && !failed && !reduced;
   useEffect(() => {
     if (!show3D) setReady(false);
   }, [show3D]);

@@ -244,20 +244,86 @@ test("shared WebGPU gates respond to focus, preferences and viewport", async ({
   }
 });
 
-test("touch uses semantic images without downloading the pointer shader modules", async ({
+test("touch animates project selections without downloading pointer shader modules", async ({
   browser,
 }) => {
   const context = await browser.newContext({
     viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 3,
     hasTouch: true,
     isMobile: true,
+    reducedMotion: "no-preference",
   });
   try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
+    await instrumentProjectDraws(page);
     await page.goto(test.info().project.use.baseURL);
-    for (const id of ["sizzle", "about", "contact"])
+    expect(
+      await page.evaluate(() => matchMedia("(pointer: coarse)").matches),
+    ).toBe(true);
+    for (const id of ["jymbois", "sizzle"]) {
+      const project = page.locator(`#${id}`);
+      await project.locator(".project-gallery").scrollIntoViewIfNeeded();
+      await expect(project.locator(".is-3d-ready")).toBeVisible();
+      const thumbnails = project.locator(".project-gallery__thumbnails button");
+      await thumbnails.nth(3).tap();
+      await expect(thumbnails.nth(3)).toHaveAttribute("aria-pressed", "true");
+      await expect
+        .poll(() => page.evaluate((id) => window.__showcaseDraws[id]?.burn, id))
+        .toBe(1);
+      await expect
+        .poll(() =>
+          page.evaluate((id) => {
+            const probe = window.__showcaseDraws[id];
+            return probe?.burn === 0 && probe.progress === 1;
+          }, id),
+        )
+        .toBe(true);
+      const draws = await page.evaluate(
+        (id) => window.__showcaseDraws[id].draws,
+        id,
+      );
+      await page.waitForTimeout(250);
+      expect(
+        await page.evaluate((id) => window.__showcaseDraws[id].draws, id),
+        "Touch project renderer stops drawing after the transition",
+      ).toBe(draws);
+      await project.locator(".project-gallery__image-button").tap();
+      const dialog = page.getByRole("dialog");
+      await expect(dialog).toBeVisible();
+      await expect(dialog.locator("img")).toHaveAttribute(
+        "src",
+        await thumbnails.nth(3).locator("img").getAttribute("src"),
+      );
+      await dialog.getByRole("button", { name: "Close screenshot" }).tap();
+      await page.evaluate(() => {
+        Object.defineProperty(document, "visibilityState", {
+          configurable: true,
+          value: "hidden",
+        });
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      await expect(project.locator("canvas")).toHaveCount(0);
+      await expect(page.locator(".portfolio-environment")).toHaveAttribute(
+        "data-scene-motion",
+        "still",
+      );
+      await page.evaluate(() => {
+        delete document.visibilityState;
+        document.dispatchEvent(new Event("visibilitychange"));
+      });
+      await expect(project.locator(".is-3d-ready")).toBeVisible();
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await expect(project.locator("canvas")).toHaveCount(0);
+      await expect(
+        project.locator(".project-gallery__selected-image"),
+      ).toHaveCSS("opacity", "1");
+      await page.emulateMedia({ reducedMotion: "no-preference" });
+      await expect(project.locator(".is-3d-ready")).toBeVisible();
+    }
+    for (const id of ["about", "contact"])
       await page.locator(`#${id}`).scrollIntoViewIfNeeded();
     await expect(
       page.locator(
@@ -274,9 +340,7 @@ test("touch uses semantic images without downloading the pointer shader modules"
   }
 });
 
-test("project renderers settle after queued transitions and restore artwork after context loss", async ({
-  page,
-}) => {
+async function instrumentProjectDraws(page) {
   await page.addInitScript(() => {
     window.__showcaseDraws = {};
     const draw = WebGL2RenderingContext.prototype.drawElements;
@@ -302,6 +366,12 @@ test("project renderers settle after queued transitions and restore artwork afte
       return draw.apply(this, args);
     };
   });
+}
+
+test("project renderers settle after queued transitions and restore artwork after context loss", async ({
+  page,
+}) => {
+  await instrumentProjectDraws(page);
   await page.goto("/");
   const webGL = await page.evaluate(() =>
     Boolean(document.createElement("canvas").getContext("webgl2")),
