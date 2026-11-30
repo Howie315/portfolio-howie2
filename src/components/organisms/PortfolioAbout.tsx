@@ -1,7 +1,7 @@
 import { profile } from "../../data/site";
 import RippleMedia from "../molecules/RippleMedia";
 
-export default function PortfolioAbout() {
+const PortfolioAbout = () => {
   return (
     <section
       className="portfolio-about portfolio-section"
@@ -31,4 +31,6 @@ export default function PortfolioAbout() {
       </div>
     </section>
   );
-}
+};
+
+export default PortfolioAbout;

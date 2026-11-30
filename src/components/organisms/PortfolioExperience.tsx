@@ -1,7 +1,7 @@
 import { experienceEntries } from "../../data/experience";
 import ConnectedGlobe from "../molecules/ConnectedGlobe";
 
-export default function PortfolioExperience() {
+const PortfolioExperience = () => {
   return (
     <section
       className="portfolio-experience portfolio-section"
@@ -44,4 +44,6 @@ export default function PortfolioExperience() {
       </div>
     </section>
   );
-}
+};
+
+export default PortfolioExperience;

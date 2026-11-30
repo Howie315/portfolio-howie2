@@ -24,11 +24,7 @@ export interface ProjectGalleryProps {
   variant: ProjectVariant;
 }
 
-export default function ProjectGallery({
-  images,
-  title,
-  variant,
-}: ProjectGalleryProps) {
+const ProjectGallery = ({ images, title, variant }: ProjectGalleryProps) => {
   const [index, setIndex] = useState(Math.min(1, images.length - 1));
   const [openImage, setOpenImage] = useState<ProjectImage | null>(null);
   const [ready, setReady] = useState(false);
@@ -181,4 +177,6 @@ export default function ProjectGallery({
       ) : null}
     </div>
   );
-}
+};
+
+export default ProjectGallery;

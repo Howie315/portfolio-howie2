@@ -5,7 +5,7 @@ export interface ValleyFallbackProps {
 }
 
 /** Still renders of the same licensed model, without allocating a GPU context. */
-export default function ValleyFallback({ mood }: ValleyFallbackProps) {
+const ValleyFallback = ({ mood }: ValleyFallbackProps) => {
   return (
     <picture
       className={`valley-fallback valley-fallback--${mood}`}
@@ -24,4 +24,6 @@ export default function ValleyFallback({ mood }: ValleyFallbackProps) {
       />
     </picture>
   );
-}
+};
+
+export default ValleyFallback;

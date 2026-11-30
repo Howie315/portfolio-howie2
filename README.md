@@ -17,7 +17,7 @@ npm run build
 npm run preview
 ```
 
-`npm run format:check` checks repository formatting. The active page is `src/components/pages/RecruiterPortfolioPage.tsx`; earlier unused designs and the CRA/Jest scaffold have been removed. All remaining source code is included in TypeScript checks.
+`npm run format:check` checks repository formatting. `npm run lint` enforces const arrow functions and disallows nested ternaries using the ast-grep rules in `ast-grep/rules/`. `npm run lint:rules` verifies the rules against valid and invalid TypeScript, TSX, and JavaScript fixtures. React error-boundary class methods remain methods. The active page is `src/components/pages/RecruiterPortfolioPage.tsx`; earlier unused designs and the CRA/Jest scaffold have been removed. All remaining source code is included in TypeScript checks.
 
 ## Browser checks
 
@@ -26,7 +26,7 @@ npx playwright install chromium
 npm run check
 ```
 
-`check` runs type checking, builds the production site, then runs the maintained Playwright suite in `tests/`. `npm test` runs against an existing build, starting and stopping its own preview on port 4173. `npm run test:ui` opens Playwright's test UI. Reports, traces, and screenshots are ignored by Git.
+`check` runs Prettier, ast-grep and its rule fixtures, type checking, the production build, and the maintained Playwright suite in `tests/`. `npm test` runs against an existing build, starting and stopping its own preview on port 4173. `npm run test:ui` opens Playwright's test UI. Reports, traces, and screenshots are ignored by Git.
 
 The suite covers all eight source-image dialogs and captions, keyboard/focus restoration, contact email copying, mobile navigation, responsive overflow, reduced-motion/no-graphics fallbacks, queued project transitions, idle rendering, graphics-context loss, and the shared WebGPU gates. The shader lifecycle check requires a real WebGPU adapter and is explicitly skipped when unavailable; WebGL checks likewise require WebGL2. No phone frame-rate benchmark is implied.
 
@@ -46,6 +46,7 @@ To check an already-deployed site, set `PLAYWRIGHT_BASE_URL` to its URL before r
 - `src/components/templates/RecruiterLayout.tsx`: page shell and navigation.
 - `src/data/`: experience, project, and contact information. Each project owns its stable ID, display metadata, images, and image captions; the page renders records without positional lookups.
 - `src/hooks/useWebGPUVisibility.ts`: shared capability, preference, focus, and viewport gate. The portrait uses a 60 px visibility margin and contact uses 120 px. Heavy shader imports stay in lazy modules.
+- `src/hooks/useClipboard.ts`: shared Effect-backed clipboard workflow for the contact dialog and footer, including permission-failure status and dialog reset.
 - `public/resume.html`: independently accessible, printable résumé. Update it alongside experience and project data when career details change. Run `npm run resume:export` to regenerate `public/Howie_Nguyen_Resume.pdf` with Playwright Chromium, then commit both. The PDF is served as a direct download; the Vercel build does not run Chromium. See `docs/resume-review.md` for the content/format review.
 - `docs/supporting-3d-research.md`: primary references, observations, design rationale, and graphics budgets.
 

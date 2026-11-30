@@ -1,0 +1,7 @@
+id: javascript-prefer-arrow-functions
+valid:
+  - "export const double = value => value * 2;"
+  - "const load = async () => {};"
+invalid:
+  - "export function double(value) { return value * 2; }"
+  - "const double = function (value) { return value * 2; };"

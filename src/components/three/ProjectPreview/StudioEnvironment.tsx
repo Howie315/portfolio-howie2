@@ -4,7 +4,7 @@ import { PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 /** Bake reflected studio lights once; keep the gallery's CSS background visible. */
-export default function StudioEnvironment() {
+const StudioEnvironment = () => {
   const { gl, scene, invalidate } = useThree();
   useLayoutEffect(() => {
     const room = new RoomEnvironment();
@@ -30,4 +30,6 @@ export default function StudioEnvironment() {
     };
   }, [gl, scene, invalidate]);
   return null;
-}
+};
+
+export default StudioEnvironment;

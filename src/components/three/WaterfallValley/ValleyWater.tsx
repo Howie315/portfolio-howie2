@@ -154,13 +154,13 @@ const mistFragment = /* glsl */ `
   }
 `;
 
-export function ValleyWater({
+export const ValleyWater = ({
   mood,
   animate,
   raining,
   rainClock,
   onReady,
-}: ValleyWaterProps): React.JSX.Element {
+}: ValleyWaterProps): React.JSX.Element => {
   const asset = useLoader(GLTFLoader, "/models/valley/valley-of-the-end.glb");
   const time = useMemo(() => ({ value: 0 }), []);
   const materials = useMemo(
@@ -255,4 +255,4 @@ export function ValleyWater({
       </mesh>
     </>
   );
-}
+};

@@ -11,12 +11,7 @@ interface RippleMediaProps {
   height: number;
 }
 
-export default function RippleMedia({
-  imageUrl,
-  alt,
-  width,
-  height,
-}: RippleMediaProps) {
+const RippleMedia = ({ imageUrl, alt, width, height }: RippleMediaProps) => {
   const ref = useRef<HTMLElement>(null);
   const enabled = useWebGPUVisibility(ref);
   return (
@@ -38,4 +33,6 @@ export default function RippleMedia({
       ) : null}
     </figure>
   );
-}
+};
+
+export default RippleMedia;

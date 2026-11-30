@@ -12,7 +12,7 @@ export interface ValleyControlsProps {
   reducedMotion: boolean;
 }
 
-export default function ValleyControls({
+const ValleyControls = ({
   mood,
   onMoodChange,
   weather,
@@ -20,7 +20,7 @@ export default function ValleyControls({
   paused,
   onPausedChange,
   reducedMotion,
-}: ValleyControlsProps): JSX.Element {
+}: ValleyControlsProps): JSX.Element => {
   return (
     <div className="valley-controls" role="group" aria-label="Scene controls">
       <div
@@ -66,4 +66,6 @@ export default function ValleyControls({
       </button>
     </div>
   );
-}
+};
+
+export default ValleyControls;

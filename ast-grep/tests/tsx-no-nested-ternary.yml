@@ -1,0 +1,7 @@
+id: tsx-no-nested-ternary
+valid:
+  - 'const Card = () => <p>{active ? "running" : "still"}</p>;'
+  - "const Card = () => <p>{labels[status]}</p>;"
+invalid:
+  - 'const Card = () => <p>{ready ? paused ? "paused" : "running" : "still"}</p>;'
+  - 'const Card = () => <p>{ready ? "running" : (paused ? "paused" : "still")}</p>;'

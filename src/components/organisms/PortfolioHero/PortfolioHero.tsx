@@ -4,7 +4,7 @@ import { usePrefersReducedMotion } from "../../../hooks/usePrefersReducedMotion"
 import ContactAction from "../../molecules/ContactAction";
 import "./PortfolioHero.css";
 
-export default function PortfolioHero() {
+const PortfolioHero = () => {
   const root = useRef<HTMLElement>(null);
   const reduced = usePrefersReducedMotion();
   useEffect(() => {
@@ -84,4 +84,6 @@ export default function PortfolioHero() {
       </p>
     </section>
   );
-}
+};
+
+export default PortfolioHero;

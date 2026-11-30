@@ -9,7 +9,7 @@ interface RecruiterLayoutProps {
   children: ReactNode;
 }
 
-export default function RecruiterLayout({ children }: RecruiterLayoutProps) {
+const RecruiterLayout = ({ children }: RecruiterLayoutProps) => {
   return (
     <div className="recruiter-site">
       <PortfolioEnvironment />
@@ -21,4 +21,6 @@ export default function RecruiterLayout({ children }: RecruiterLayoutProps) {
       <PortfolioContact />
     </div>
   );
-}
+};
+
+export default RecruiterLayout;

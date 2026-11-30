@@ -16,7 +16,18 @@ const WaterfallValley = lazy(
   () => import("../three/WaterfallValley/WaterfallValley"),
 );
 
-export default function PortfolioEnvironment() {
+const getSceneStatus = (
+  still: boolean,
+  paused: boolean,
+  weather: ValleyWeather,
+): string => {
+  if (still) return "Still view";
+  if (paused) return "Paused";
+
+  return weather === "rain" ? "Rain · Live" : "Clear · Live";
+};
+
+const PortfolioEnvironment = () => {
   const [mood, setMood] = useState<ValleyMood>("day");
   const [weather, setWeather] = useState<ValleyWeather>("rain");
   const [paused, setPaused] = useState(false);
@@ -61,13 +72,7 @@ export default function PortfolioEnvironment() {
         <summary>
           Scene controls{" "}
           <span>
-            {reducedMotion || !ready
-              ? "Still view"
-              : paused
-                ? "Paused"
-                : weather === "rain"
-                  ? "Rain · Live"
-                  : "Clear · Live"}
+            {getSceneStatus(reducedMotion || !ready, paused, weather)}
           </span>
           <i aria-hidden="true">⌃</i>
         </summary>
@@ -83,4 +88,6 @@ export default function PortfolioEnvironment() {
       </details>
     </>
   );
-}
+};
+
+export default PortfolioEnvironment;

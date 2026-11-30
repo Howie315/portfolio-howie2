@@ -1,0 +1,7 @@
+id: javascript-no-nested-ternary
+valid:
+  - 'const mode = active ? "running" : "still";'
+  - "const mode = labels[status];"
+invalid:
+  - 'const mode = ready ? paused ? "paused" : "running" : "still";'
+  - 'const mode = ready ? "running" : (paused ? "paused" : "still");'

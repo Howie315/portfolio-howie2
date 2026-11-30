@@ -5,9 +5,7 @@ interface CursorRippleShaderProps {
   imageUrl: string;
 }
 
-export default function CursorRippleShader({
-  imageUrl,
-}: CursorRippleShaderProps) {
+const CursorRippleShader = ({ imageUrl }: CursorRippleShaderProps) => {
   const [ready, setReady] = useState(false);
   const onReady = useCallback(() => setReady(true), []);
   return (
@@ -28,4 +26,6 @@ export default function CursorRippleShader({
       />
     </Shader>
   );
-}
+};
+
+export default CursorRippleShader;

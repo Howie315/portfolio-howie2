@@ -7,7 +7,7 @@ import {
   Shader,
 } from "shaders/react";
 
-export default function CursorTrailShader() {
+const CursorTrailShader = () => {
   return (
     <Shader className="cursor-trail-shader" disableTelemetry colorSpace="srgb">
       <DotGrid
@@ -45,4 +45,6 @@ export default function CursorTrailShader() {
       <FilmGrain strength={0.1} />
     </Shader>
   );
-}
+};
+
+export default CursorTrailShader;

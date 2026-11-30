@@ -39,7 +39,7 @@ float frontField(vec2 uv){float hx=uDirection>0.?uv.x:1.-uv.x;vec2 q=(uv-.5)*vec
 void main(){vec2 uv=vUv;float aspect=uResolution.x/uResolution.y;float hx=uDirection>0.?uv.x:1.-uv.x;float rc=clamp((uProgress-.01)/.97,0.,1.);float front=-.26+1.62*rc;vec2 q=(uv-.5)*vec2(aspect,1.);float bay=broad(q*vec2(1.2,2.1)+vec2(uSeed,4.));float fine=n(q*vec2(5.,13.)+uSeed*2.);float f=frontField(uv);vec2 stepUv=vec2(4./uResolution.x,4./uResolution.y);vec2 gradient=vec2(frontField(uv+vec2(stepUv.x,0.))-frontField(uv-vec2(stepUv.x,0.)),frontField(uv+vec2(0.,stepUv.y))-frontField(uv-vec2(0.,stepUv.y)))/(2.*stepUv);float grad=clamp(length(gradient),.35/aspect,3./aspect);float xc=f/grad*uResolution.x;float aaPx=1.;vec4 old=texture2D(uFrom,uv),live=texture2D(uTo,uv);if(xc>65.){float scorch=clamp(1.-(xc-65.)/(35.+20.*bay),0.,1.);old.rgb*=mix(1.,.43,scorch*scorch);gl_FragColor=old;return;}if(xc < -130.){gl_FragColor=live;return;}float reveal=clamp(.5-xc/aaPx,0.,1.);vec3 col=mix(old.rgb,live.rgb,reveal);float along=uv.y*uResolution.y;float pulse=.5+.5*sin(along*.018-uProgress*5.)*.5+.5*sin(along*.027+uProgress*7.);float flick=n(vec2(along*.11,uProgress*5.)+uSeed);float heat=clamp(.34+.55*pulse+.24*(flick-.5),0.,1.);float w=(.9+2.6*heat)*(.5+fine);float zone=18.+20.*heat;float dist=max(-xc,0.);float k=clamp(1.-dist/zone,0.,1.);vec3 ember=mix(vec3(.34,.022,.003),vec3(.86,.2,.024),smoothstep(.05,.42,k));ember=mix(ember,vec3(1.02,.38,.055),smoothstep(.42,.76,k));ember=mix(ember,vec3(1.10,.64,.17),smoothstep(.86,1.,k)*(.3+.7*heat));float behind=clamp(.5-xc/aaPx,0.,1.);float core=behind*exp(-dist/max(w,.7));float glow=exp(-abs(xc+.5*w)/(2.+2.8*heat))*heat*.6;float flame=exp(-abs(xc)/zone);vec3 fire=ember*k*flame*.75+vec3(1.4,.56,.09)*core+vec3(.95,.2,.022)*glow;
 float charEdge=zone+9.+(broad(q*8.+uSeed)-.5)*18.;float bed=behind*aa(charEdge+min(xc,0.),1.);float pores=n(q*vec2(5.,9.)+uSeed*3.);float poreMask=smoothstep(.35,.65,pores-(dist/45.)*.32);float charCov=bed*poreMask;vec3 charcoal=vec3(.0085,.0062,.0048)*(.6+.8*n(q*20.+uSeed));col=mix(col,charcoal,charCov)+fire;gl_FragColor=vec4(col,1.);}`;
 
-function bakedNoise(seed = 5489): DataTexture {
+const bakedNoise = (seed = 5489): DataTexture => {
   const size = 128,
     bytes = new Uint8Array(size * size * 4);
   const lattice = (x: number, y: number) => {
@@ -81,13 +81,13 @@ function bakedNoise(seed = 5489): DataTexture {
   tex.colorSpace = NoColorSpace;
   tex.needsUpdate = true;
   return tex;
-}
+};
 
-function target(
+const target = (
   width: number,
   height: number,
   depthBuffer = false,
-): WebGLRenderTarget {
+): WebGLRenderTarget => {
   const rt = new WebGLRenderTarget(Math.max(1, width), Math.max(1, height), {
     format: RGBAFormat,
     type: UnsignedByteType,
@@ -100,13 +100,13 @@ function target(
   rt.texture.wrapS = rt.texture.wrapT = ClampToEdgeWrapping;
   rt.texture.colorSpace = NoColorSpace;
   return rt;
-}
+};
 
-export function ValleyPostProcessing({
+export const ValleyPostProcessing = ({
   mood,
   weather,
   motion,
-}: ValleyPostProcessingProps): null {
+}: ValleyPostProcessingProps): null => {
   const { gl, scene, camera, size, invalidate } = useThree();
   const ortho = useMemo(() => new OrthographicCamera(-1, 1, 1, -1, 0, 1), []);
   const quad = useMemo(() => {
@@ -365,6 +365,6 @@ export function ValleyPostProcessing({
     }
   }, 1);
   return null;
-}
+};
 
 // Kept local so this module can be integrated without Drei or postprocessing.

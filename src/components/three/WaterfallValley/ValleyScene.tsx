@@ -18,12 +18,12 @@ export interface ValleySceneProps {
   onReady?: () => void;
 }
 
-export function ValleyScene({
+export const ValleyScene = ({
   motion,
   mood,
   weather,
   onReady,
-}: ValleySceneProps): React.JSX.Element {
+}: ValleySceneProps): React.JSX.Element => {
   const { invalidate, camera, size } = useThree();
   const pointer = useRef({ x: 0, y: 0 });
   const scroll = useRef(0);
@@ -133,4 +133,4 @@ export function ValleyScene({
       </Suspense>
     </>
   );
-}
+};

@@ -1,0 +1,22 @@
+id: tsx-prefer-arrow-functions
+language: Tsx
+severity: error
+message: Use a const arrow function instead of a function declaration or expression.
+files:
+  - src/**/*.tsx
+rule:
+  any:
+    - kind: function_declaration
+    - kind: function_expression
+---
+id: tsx-no-nested-ternary
+language: Tsx
+severity: error
+message: Replace nested ternaries with explicit branches or a typed lookup.
+files:
+  - src/**/*.tsx
+rule:
+  kind: ternary_expression
+  has:
+    kind: ternary_expression
+    stopBy: end

@@ -1,0 +1,8 @@
+id: tsx-prefer-arrow-functions
+valid:
+  - "const Card = () => <article />; export default Card;"
+  - "export const Card = (): JSX.Element => <article />;"
+invalid:
+  - "export default function Card() { return <article />; }"
+  - "export function Card(): JSX.Element { return <article />; }"
+  - "const Card = function () { return <article />; };"

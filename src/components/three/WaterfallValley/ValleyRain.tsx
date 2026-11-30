@@ -40,7 +40,7 @@ export interface ValleyRainClock {
 const MAX_DROPS = 1800;
 const DROPLETS_PER_IMPACT = 3;
 
-function createDropSeeds(): Float32Array {
+const createDropSeeds = (): Float32Array => {
   const data = new Float32Array(MAX_DROPS * 4);
   let state = 0x7261696e;
   for (let i = 0; i < data.length; i++) {
@@ -48,7 +48,7 @@ function createDropSeeds(): Float32Array {
     data[i] = state / 0x100000000;
   }
   return data;
-}
+};
 
 interface ImpactCell {
   x: number;
@@ -63,7 +63,7 @@ interface SplashData {
   count: number;
 }
 
-function createSplashSeeds(source: Object3D): SplashData {
+const createSplashSeeds = (source: Object3D): SplashData => {
   // Sample the supplied water mesh once. Never alter or dispose loader resources.
   const model = source.clone(true);
   model.updateMatrixWorld(true);
@@ -121,9 +121,9 @@ function createSplashSeeds(source: Object3D): SplashData {
     }
   });
   return { seeds: data, heights, count: heights.length };
-}
+};
 
-export function ValleyRain({ mood, weather, clock }: ValleyRainProps) {
+export const ValleyRain = ({ mood, weather, clock }: ValleyRainProps) => {
   const { camera, size, invalidate } = useThree();
   const rainMaterial = useRef<ShaderMaterial>(null);
   const splashMaterial = useRef<ShaderMaterial>(null);
@@ -258,4 +258,4 @@ export function ValleyRain({ mood, weather, clock }: ValleyRainProps) {
       </instancedMesh>
     </group>
   );
-}
+};

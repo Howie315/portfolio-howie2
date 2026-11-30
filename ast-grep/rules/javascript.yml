@@ -1,0 +1,26 @@
+id: javascript-prefer-arrow-functions
+language: JavaScript
+severity: error
+message: Use a const arrow function instead of a function declaration or expression.
+files:
+  - scripts/**/*.mjs
+  - tests/**/*.mjs
+  - "*.mjs"
+rule:
+  any:
+    - kind: function_declaration
+    - kind: function_expression
+---
+id: javascript-no-nested-ternary
+language: JavaScript
+severity: error
+message: Replace nested ternaries with explicit branches or a typed lookup.
+files:
+  - scripts/**/*.mjs
+  - tests/**/*.mjs
+  - "*.mjs"
+rule:
+  kind: ternary_expression
+  has:
+    kind: ternary_expression
+    stopBy: end

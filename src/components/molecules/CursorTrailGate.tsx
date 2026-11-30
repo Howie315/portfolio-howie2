@@ -8,7 +8,7 @@ interface CursorTrailGateProps {
   regionRef: RefObject<HTMLElement | null>;
 }
 
-export default function CursorTrailGate({ regionRef }: CursorTrailGateProps) {
+const CursorTrailGate = ({ regionRef }: CursorTrailGateProps) => {
   const enabled = useWebGPUVisibility(regionRef, 120);
   return (
     <span className="cursor-trail-mount">
@@ -21,4 +21,6 @@ export default function CursorTrailGate({ regionRef }: CursorTrailGateProps) {
       ) : null}
     </span>
   );
-}
+};
+
+export default CursorTrailGate;

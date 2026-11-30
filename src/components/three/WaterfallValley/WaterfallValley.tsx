@@ -7,6 +7,7 @@ import type {
 } from "../../../quarks/valley";
 import { ValleyScene } from "./ValleyScene";
 import { ValleyPostProcessing } from "./ValleyPostProcessing";
+import { getScenePixelRatio } from "../../../utils/pixelRatio";
 
 export interface WaterfallValleyProps {
   motion: ValleyMotion;
@@ -15,23 +16,16 @@ export interface WaterfallValleyProps {
   onReady?: () => void;
 }
 
-export default function WaterfallValley({
+const WaterfallValley = ({
   motion,
   mood,
   weather,
   onReady,
-}: WaterfallValleyProps): React.JSX.Element {
+}: WaterfallValleyProps): React.JSX.Element => {
   return (
     <Canvas
       camera={{ position: [0, 1.1, 8.5], fov: 40, near: 0.1, far: 50 }}
-      dpr={
-        typeof window === "undefined"
-          ? 1
-          : Math.min(
-              window.devicePixelRatio || 1,
-              window.innerWidth <= 600 ? 1 : 1.25,
-            )
-      }
+      dpr={getScenePixelRatio(1.25, 1)}
       frameloop={motion === "running" ? "always" : "demand"}
       gl={{ antialias: true, alpha: false, powerPreference: "low-power" }}
       shadows={{ type: PCFShadowMap }}
@@ -52,4 +46,6 @@ export default function WaterfallValley({
       <ValleyPostProcessing mood={mood} motion={motion} weather={weather} />
     </Canvas>
   );
-}
+};
+
+export default WaterfallValley;

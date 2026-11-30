@@ -6,7 +6,7 @@ import {
   RGBAFormat,
 } from "three";
 
-export function createCinderNoise(): DataTexture {
+export const createCinderNoise = (): DataTexture => {
   const size = 128;
   const pixels = new Uint8Array(size * size * 4);
   const hash = (x: number, y: number): number => {
@@ -38,7 +38,7 @@ export function createCinderNoise(): DataTexture {
   texture.colorSpace = NoColorSpace;
   texture.needsUpdate = true;
   return texture;
-}
+};
 
 export const screenVertex = /* glsl */ `
   varying vec2 vUv;

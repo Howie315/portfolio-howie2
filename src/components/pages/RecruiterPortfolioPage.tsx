@@ -4,7 +4,7 @@ import PortfolioWork from "../organisms/PortfolioWork/PortfolioWork";
 import PortfolioExperience from "../organisms/PortfolioExperience";
 import PortfolioAbout from "../organisms/PortfolioAbout";
 
-export default function RecruiterPortfolioPage() {
+const RecruiterPortfolioPage = () => {
   return (
     <RecruiterLayout>
       <PortfolioHero />
@@ -13,4 +13,6 @@ export default function RecruiterPortfolioPage() {
       <PortfolioAbout />
     </RecruiterLayout>
   );
-}
+};
+
+export default RecruiterPortfolioPage;

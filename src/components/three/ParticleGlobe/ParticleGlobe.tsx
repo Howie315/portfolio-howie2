@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { AdditiveBlending, Color, Group, ShaderMaterial } from "three";
 import type { ShowcasePointer } from "../showcase.types";
 import ContextLossFallback from "../ContextLossFallback";
+import { getScenePixelRatio } from "../../../utils/pixelRatio";
 export type GlobeMotion = "running" | "still";
 
 export interface ParticleGlobeProps {
@@ -123,7 +124,7 @@ const createParticleData = (): ParticleData => {
   return { positions, sizes, layers, seeds };
 };
 
-function GlobeParticles({ motion, pointer, onReady }: ParticleGlobeProps) {
+const GlobeParticles = ({ motion, pointer, onReady }: ParticleGlobeProps) => {
   const group = useRef<Group>(null);
   const material = useRef<ShaderMaterial>(null);
   const { gl, size } = useThree();
@@ -202,21 +203,14 @@ function GlobeParticles({ motion, pointer, onReady }: ParticleGlobeProps) {
       </points>
     </group>
   );
-}
+};
 
-export default function ParticleGlobe(props: ParticleGlobeProps) {
+const ParticleGlobe = (props: ParticleGlobeProps) => {
   return (
     <Canvas
       aria-hidden="true"
       camera={{ fov: 38, position: [0, 0, 5.05], near: 0.1, far: 30 }}
-      dpr={
-        typeof window === "undefined"
-          ? 1
-          : Math.min(
-              window.devicePixelRatio || 1,
-              window.innerWidth <= 600 ? 1 : MAX_PIXEL_RATIO,
-            )
-      }
+      dpr={getScenePixelRatio(MAX_PIXEL_RATIO, 1)}
       frameloop={props.motion === "running" ? "always" : "demand"}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ height: "100%", pointerEvents: "none", width: "100%" }}
@@ -225,4 +219,6 @@ export default function ParticleGlobe(props: ParticleGlobeProps) {
       <ContextLossFallback onFailure={props.onFailure} />
     </Canvas>
   );
-}
+};
+
+export default ParticleGlobe;

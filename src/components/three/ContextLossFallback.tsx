@@ -6,9 +6,7 @@ interface ContextLossFallbackProps {
 }
 
 /** Return decorative views to their semantic fallback if their context is lost. */
-export default function ContextLossFallback({
-  onFailure,
-}: ContextLossFallbackProps) {
+const ContextLossFallback = ({ onFailure }: ContextLossFallbackProps) => {
   const gl = useThree((state) => state.gl);
   useEffect(() => {
     const lost = (event: Event): void => {
@@ -19,4 +17,6 @@ export default function ContextLossFallback({
     return () => gl.domElement.removeEventListener("webglcontextlost", lost);
   }, [gl, onFailure]);
   return null;
-}
+};
+
+export default ContextLossFallback;

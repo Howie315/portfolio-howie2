@@ -136,6 +136,60 @@ test.describe("HTML content and controls", () => {
       await expect(dialog).not.toBeVisible();
       await expect(opener).toBeFocused();
     }
+    const footer = page.locator("#contact");
+    await footer
+      .getByRole("button", { name: "Copy email", exact: true })
+      .click();
+    await expect(footer.locator(".portfolio-copy-status")).toHaveText(
+      "Email address copied to clipboard.",
+    );
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "nguyen.howie2010@gmail.com",
+    );
+  });
+
+  test("copy failures preserve manual email access and reset when the dialog closes", async ({
+    page,
+  }) => {
+    for (const mode of ["denied", "unavailable"]) {
+      await page.addInitScript((mode) => {
+        Object.defineProperty(navigator, "clipboard", {
+          configurable: true,
+          value:
+            mode === "unavailable"
+              ? undefined
+              : {
+                  writeText: () =>
+                    Promise.reject(
+                      new DOMException("Denied", "NotAllowedError"),
+                    ),
+                },
+        });
+      }, mode);
+      await page.goto("/");
+      const footer = page.locator("#contact");
+      await footer
+        .getByRole("button", { name: "Copy email", exact: true })
+        .click();
+      await expect(footer.locator(".portfolio-copy-status")).toHaveText(
+        "Please select the email address to copy it.",
+      );
+      await footer.getByRole("button", { name: "Get in touch" }).click();
+      const dialog = page.getByRole("dialog", { name: "Email Howie" });
+      await dialog.getByRole("button", { name: "Copy email" }).click();
+      await expect(dialog.getByRole("status")).toHaveText(
+        "Select and copy the email address above.",
+      );
+      await expect(
+        dialog.getByRole("textbox", { name: "Email address" }),
+      ).toHaveValue("nguyen.howie2010@gmail.com");
+      await dialog
+        .getByRole("button", { name: "Close contact options" })
+        .click();
+      await footer.getByRole("button", { name: "Get in touch" }).click();
+      await expect(dialog.getByRole("status")).toBeEmpty();
+      await page.keyboard.press("Escape");
+    }
   });
 
   test("mobile menu closes after navigation and layouts stay inside the viewport", async ({
@@ -178,9 +232,10 @@ test("unsupported graphics preserve images and avoid shader imports", async ({
       prototype = Object.getPrototypeOf(prototype);
     }
     const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (kind, ...args) {
-      return /webgl/i.test(kind) ? null : original.call(this, kind, ...args);
-    };
+    HTMLCanvasElement.prototype.getContext = new Proxy(original, {
+      apply: (target, canvas, args) =>
+        /webgl/i.test(args[0]) ? null : Reflect.apply(target, canvas, args),
+    });
   });
   await page.goto("/");
   for (const id of ["jymbois", "sizzle"]) {
@@ -340,33 +395,35 @@ test("touch animates project selections without downloading pointer shader modul
   }
 });
 
-async function instrumentProjectDraws(page) {
+const instrumentProjectDraws = async (page) => {
   await page.addInitScript(() => {
     window.__showcaseDraws = {};
     const draw = WebGL2RenderingContext.prototype.drawElements;
-    WebGL2RenderingContext.prototype.drawElements = function (...args) {
-      const id = this.canvas.closest(".portfolio-work__item")?.id;
-      if (id) {
-        const probe = (window.__showcaseDraws[id] ??= {
-          draws: 0,
-          burn: 0,
-          progress: 1,
-        });
-        probe.draws++;
-        const program = this.getParameter(this.CURRENT_PROGRAM);
-        const burn = program && this.getUniformLocation(program, "uBurn");
-        if (burn) {
-          probe.burn = this.getUniform(program, burn);
-          probe.progress = this.getUniform(
-            program,
-            this.getUniformLocation(program, "uProgress"),
-          );
+    WebGL2RenderingContext.prototype.drawElements = new Proxy(draw, {
+      apply: (target, gl, args) => {
+        const id = gl.canvas.closest(".portfolio-work__item")?.id;
+        if (id) {
+          const probe = (window.__showcaseDraws[id] ??= {
+            draws: 0,
+            burn: 0,
+            progress: 1,
+          });
+          probe.draws++;
+          const program = gl.getParameter(gl.CURRENT_PROGRAM);
+          const burn = program && gl.getUniformLocation(program, "uBurn");
+          if (burn) {
+            probe.burn = gl.getUniform(program, burn);
+            probe.progress = gl.getUniform(
+              program,
+              gl.getUniformLocation(program, "uProgress"),
+            );
+          }
         }
-      }
-      return draw.apply(this, args);
-    };
+        return Reflect.apply(target, gl, args);
+      },
+    });
   });
-}
+};
 
 test("project renderers settle after queued transitions and restore artwork after context loss", async ({
   page,

@@ -1,0 +1,7 @@
+id: typescript-no-nested-ternary
+valid:
+  - 'const mode = active ? "running" : "still";'
+  - 'const shader = "a ? b ? c : d : e";'
+invalid:
+  - 'const mode = ready ? paused ? "paused" : "running" : "still";'
+  - 'const mode = ready ? "running" : (paused ? "paused" : "still");'

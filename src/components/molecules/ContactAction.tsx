@@ -1,14 +1,13 @@
-import { useId, useRef, useState } from "react";
+import { useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { emailContact } from "../../data/site";
+import { useClipboard, type CopyStatus } from "../../hooks/useClipboard";
 import IconArrowUpRight from "../atoms/IconArrowUpRight/IconArrowUpRight";
 import "./ContactAction.css";
 
 interface ContactActionProps {
   className?: string;
 }
-
-type CopyStatus = "idle" | "copied" | "failed";
 
 const copyMessages = {
   idle: "",
@@ -19,21 +18,16 @@ const copyMessages = {
 const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(emailContact.value)}`;
 
 /** A contact action that always responds without relying on an email app. */
-export default function ContactAction({
+const ContactAction = ({
   className = "portfolio-link",
-}: ContactActionProps) {
+}: ContactActionProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const headingId = useId();
-  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
-
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(emailContact.value);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("failed");
-    }
-  };
+  const {
+    status: copyStatus,
+    copy: copyEmail,
+    reset,
+  } = useClipboard(emailContact.value);
 
   return (
     <>
@@ -50,7 +44,7 @@ export default function ContactAction({
           ref={dialogRef}
           className="contact-action__dialog"
           aria-labelledby={headingId}
-          onClose={() => setCopyStatus("idle")}
+          onClose={reset}
           onClick={(event) => {
             if (event.target === event.currentTarget)
               dialogRef.current?.close();
@@ -108,4 +102,6 @@ export default function ContactAction({
       )}
     </>
   );
-}
+};
+
+export default ContactAction;

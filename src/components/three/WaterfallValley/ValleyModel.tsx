@@ -13,13 +13,13 @@ interface ValleyModelProps {
 }
 
 /** User-supplied CC BY 4.0 model by JMARTZ504; see the public attribution. */
-export function ValleyModel({
+export const ValleyModel = ({
   asset,
   mood,
   pool,
   waterfall,
   onReady,
-}: ValleyModelProps): React.JSX.Element {
+}: ValleyModelProps): React.JSX.Element => {
   const prepared = useMemo(() => {
     const model = asset.scene.clone(true);
     const owned: MeshToonMaterial[] = [];
@@ -74,4 +74,4 @@ export function ValleyModel({
       <primitive object={prepared.model} />
     </group>
   );
-}
+};

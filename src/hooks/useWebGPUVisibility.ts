@@ -4,10 +4,10 @@ import { useDocumentVisibility } from "./useDocumentVisibility";
 import { useInViewport } from "./useInViewport";
 
 /** Eligibility only: heavy renderers remain behind their caller's dynamic import. */
-export function useWebGPUVisibility(
+export const useWebGPUVisibility = (
   ref: RefObject<HTMLElement | null>,
   margin = 60,
-): boolean {
+): boolean => {
   const [permitted, setPermitted] = useState(false);
   const inViewport = useInViewport(ref, margin);
   const pageVisible = useDocumentVisibility();
@@ -45,4 +45,4 @@ export function useWebGPUVisibility(
     };
   }, []);
   return permitted && inViewport && pageVisible;
-}
+};

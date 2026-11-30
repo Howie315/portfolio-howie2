@@ -1,0 +1,26 @@
+id: typescript-prefer-arrow-functions
+language: TypeScript
+severity: error
+message: Use a const arrow function instead of a function declaration or expression.
+files:
+  - src/**/*.ts
+  - scripts/**/*.ts
+  - "*.ts"
+rule:
+  any:
+    - kind: function_declaration
+    - kind: function_expression
+---
+id: typescript-no-nested-ternary
+language: TypeScript
+severity: error
+message: Replace nested ternaries with explicit branches or a typed lookup.
+files:
+  - src/**/*.ts
+  - scripts/**/*.ts
+  - "*.ts"
+rule:
+  kind: ternary_expression
+  has:
+    kind: ternary_expression
+    stopBy: end

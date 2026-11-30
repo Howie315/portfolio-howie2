@@ -8,7 +8,7 @@ const navigationItems = [
   { label: "Contact", href: "#contact" },
 ] as const satisfies ReadonlyArray<NavItem>;
 
-export default function PortfolioNavigation() {
+const PortfolioNavigation = () => {
   const [open, setOpen] = useState(false);
   return (
     <header className="portfolio-header">
@@ -50,4 +50,6 @@ export default function PortfolioNavigation() {
       </nav>
     </header>
   );
-}
+};
+
+export default PortfolioNavigation;

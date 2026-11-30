@@ -23,6 +23,7 @@ import { showcaseMotion, showcasePalette } from "../../../quarks/showcase";
 import type { ShowcasePointer } from "../showcase.types";
 import ContextLossFallback from "../ContextLossFallback";
 import StudioEnvironment from "./StudioEnvironment";
+import { getScenePixelRatio } from "../../../utils/pixelRatio";
 import {
   createCinderNoise,
   screenVertex,
@@ -43,6 +44,13 @@ interface TextureDimensions {
   width?: number;
   height?: number;
 }
+
+const previewDotColors = [
+  showcasePalette.accent,
+  showcasePalette.edge,
+  showcasePalette.edge,
+] as const;
+
 interface TransitionState {
   shown: number;
   incoming: number;
@@ -51,14 +59,14 @@ interface TransitionState {
   progress: number;
 }
 
-function fitFor(texture: Texture, panelAspect: number): [number, number] {
+const fitFor = (texture: Texture, panelAspect: number): [number, number] => {
   const image = texture.image as TextureDimensions | undefined;
   const aspect =
     (image?.width ?? panelAspect) / Math.max(1, image?.height ?? 1);
   return aspect >= panelAspect
     ? [1, panelAspect / aspect]
     : [aspect / panelAspect, 1];
-}
+};
 
 interface PreviewCardProps {
   texture: Texture;
@@ -69,14 +77,14 @@ interface PreviewCardProps {
   portrait: boolean;
 }
 
-function PreviewCard({
+const PreviewCard = ({
   texture,
   geometry,
   width,
   height,
   side,
   portrait,
-}: PreviewCardProps) {
+}: PreviewCardProps) => {
   const fit = fitFor(texture, width / height);
   return (
     <group
@@ -110,15 +118,15 @@ function PreviewCard({
       </mesh>
     </group>
   );
-}
+};
 
-function ScreenScene({
+const ScreenScene = ({
   images,
   selectedIndex,
   onReady,
   pointer,
   onInvalidate,
-}: ProjectPreviewProps) {
+}: ProjectPreviewProps) => {
   const textures = useLoader(
     TextureLoader,
     images.map((image) => image.src),
@@ -398,9 +406,7 @@ function ScreenScene({
             >
               <circleGeometry args={[0.016, 16]} />
               <meshBasicMaterial
-                color={
-                  dot === -1 ? showcasePalette.accent : showcasePalette.edge
-                }
+                color={previewDotColors[dot + 1]}
                 toneMapped={false}
               />
             </mesh>
@@ -409,17 +415,13 @@ function ScreenScene({
       </group>
     </>
   );
-}
+};
 
-export default function ProjectPreview(props: ProjectPreviewProps) {
+const ProjectPreview = (props: ProjectPreviewProps) => {
   return (
     <Canvas
       camera={{ position: [0, 0.28, 5], fov: 34, near: 0.1, far: 25 }}
-      dpr={
-        typeof window === "undefined"
-          ? 1
-          : Math.min(window.devicePixelRatio || 1, showcaseMotion.maxDpr)
-      }
+      dpr={getScenePixelRatio(showcaseMotion.maxDpr)}
       frameloop="demand"
       gl={{ antialias: true, alpha: true, powerPreference: "low-power" }}
       onCreated={({ gl, invalidate }) => {
@@ -449,4 +451,6 @@ export default function ProjectPreview(props: ProjectPreviewProps) {
       </Suspense>
     </Canvas>
   );
-}
+};
+
+export default ProjectPreview;

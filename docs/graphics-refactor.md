@@ -18,7 +18,7 @@ These hooks remove duplicate browser synchronization from the components without
 
 ## Dependency and transition decisions
 
-[Effect's current documentation](https://effect.website/docs/v4/getting-started/why-effect) describes typed errors, dependencies, resource management, and async workflows. This app's repeated code is browser subscriptions and renderer eligibility; its loaders already live in R3F/Three.js. Small React hooks remove the repetition without introducing an Effect runtime or wrapping the simple clipboard action. Effect can be reconsidered if a real API workflow introduces retries, cancellation, or coordinated failures.
+[Effect 4.1.7](https://effect.website/docs/v4/getting-started/creating-effects) is installed from npm's stable `latest` tag at the user's request. The shared `useClipboard` hook uses `tryPromise` and `match` to turn browser failures into explicit copied/failed status values, replacing duplicate contact-dialog and footer workflows. It imports `effect/Effect` directly; the existing browser subscriptions and R3F loaders retain their focused hooks. Clipboard execution begins in the click handler, preserving the user gesture required by browsers. No retry, global runtime provider, or service layer is added for this small operation.
 
 The [React ViewTransition API](https://react.dev/reference/react/ViewTransition) was reviewed using the requested skill's audit order:
 
@@ -31,6 +31,14 @@ The [React ViewTransition API](https://react.dev/reference/react/ViewTransition)
 | Resume links                        | Separate static HTML/PDF documents        | No React route boundary.                                                                 |
 
 No new DOM view-transition boundary is needed for this cleanup. A browser snapshot transition would add a second animation owner without simplifying the shader lifecycle.
+
+## Enforced code style
+
+Functions use `const` arrows, with `export const` for named exports and the existing default-export contracts retained for components. React error-boundary class methods remain methods. Nested ternaries are replaced with explicit scene-status branches, color lookups, and a shared pixel-ratio helper that preserves each renderer's desktop/mobile budget. Prettier owns layout and spacing.
+
+The ast-grep rules cover TypeScript, TSX, and JavaScript source, scripts, and tests. Six rule-fixture suites verify accepted arrows/single conditionals and rejected declarations/function expressions/nested conditionals. `npm run check` includes formatting, the source scan, rule fixtures, type checking, the production build, and browser tests.
+
+The production entry JavaScript measures 102.55 kB gzip after Effect and this style cleanup, compared with 93.22 kB before this change (about 9.3 kB added). Graphics modules remain lazy. The existing optional Shaders chunk warning remains.
 
 ## Verification
 

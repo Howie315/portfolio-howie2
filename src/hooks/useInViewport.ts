@@ -1,10 +1,10 @@
 import { useEffect, useState, type RefObject } from "react";
 
-export function useInViewport(
+export const useInViewport = (
   ref: RefObject<HTMLElement | null>,
   margin = 0,
   threshold = 0,
-): boolean {
+): boolean => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -33,4 +33,4 @@ export function useInViewport(
   }, [ref, margin, threshold]);
 
   return visible;
-}
+};

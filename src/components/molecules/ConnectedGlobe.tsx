@@ -16,7 +16,7 @@ interface StaticGlobeProps {
   id: string;
 }
 
-function StaticGlobe({ id }: StaticGlobeProps): JSX.Element {
+const StaticGlobe = ({ id }: StaticGlobeProps): JSX.Element => {
   return (
     <svg
       aria-hidden="true"
@@ -87,9 +87,9 @@ function StaticGlobe({ id }: StaticGlobeProps): JSX.Element {
       <circle cx="267" cy="110" fill="#e3edac" opacity="0.22" r="7" />
     </svg>
   );
-}
+};
 
-export default function ConnectedGlobe(): JSX.Element {
+const ConnectedGlobe = (): JSX.Element => {
   const stageRef = useRef<HTMLDivElement>(null);
   const [hasError, setHasError] = useState(false);
   const [ready, setReady] = useState(false);
@@ -169,4 +169,6 @@ export default function ConnectedGlobe(): JSX.Element {
       </div>
     </figure>
   );
-}
+};
+
+export default ConnectedGlobe;

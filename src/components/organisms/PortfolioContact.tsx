@@ -1,23 +1,20 @@
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { contactMethods, emailContact } from "../../data/site";
+import { useClipboard, type CopyStatus } from "../../hooks/useClipboard";
 import ContactAction from "../molecules/ContactAction";
 import CursorTrailGate from "../molecules/CursorTrailGate";
 import "../molecules/cursor-trail.css";
 
-type CopyStatus = "idle" | "copied" | "failed";
+const copyMessages = {
+  idle: "",
+  copied: "Email address copied to clipboard.",
+  failed: "Please select the email address to copy it.",
+} satisfies Record<CopyStatus, string>;
 
-export default function PortfolioContact() {
+const PortfolioContact = () => {
   const regionRef = useRef<HTMLElement>(null);
-  const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const email = emailContact;
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(email.value);
-      setCopyStatus("copied");
-    } catch {
-      setCopyStatus("failed");
-    }
-  };
+  const { status: copyStatus, copy: copyEmail } = useClipboard(email.value);
   return (
     <footer
       ref={regionRef}
@@ -47,11 +44,7 @@ export default function PortfolioContact() {
           {copyStatus === "copied" ? "Email copied ✓" : "Copy email"}
         </button>
         <span role="status" className="portfolio-copy-status">
-          {copyStatus === "failed"
-            ? "Please select the email address to copy it."
-            : copyStatus === "copied"
-              ? "Email address copied to clipboard."
-              : ""}
+          {copyMessages[copyStatus]}
         </span>
         <div>
           {contactMethods
@@ -76,4 +69,6 @@ export default function PortfolioContact() {
       </div>
     </footer>
   );
-}
+};
+
+export default PortfolioContact;
