@@ -29,14 +29,14 @@ Search results for specific Troveo, 1Password, Ramp, and Beacon AI postings were
 ## Tailoring decisions applied
 
 1. **Put adoption where a reviewer sees it early.** The first Synchrony bullet now begins with the built MCP tooling and the 12+ teams using it with the AWS-hosted harness. This aligns with the developer-platform descriptions' emphasis on tools other engineers actually use.
-2. **Keep visible product work next.** The ChatGPT Marketplace widgets remain the second bullet. The Sizzle dashboard remains the first bullet under that employer, preserving a clear React/TypeScript product-development story.
+2. **Keep visible product work prominent.** Following the later user-supplied API-to-MCP migration detail, Synchrony now presents adoption/integrations, migration, ChatGPT widgets, and framework distribution. The Sizzle dashboard remains the first bullet under that employer, preserving a clear React/TypeScript product-development story.
 3. **Show reuse and delivery through evidence.** The Nexus-distributed framework, 25% deployment-time reduction, and 18% styling-code reduction remain. No new productivity percentage, revenue, user count, or production-scale claim is created.
 4. **Use precise technology names.** MCP is expanded on first use. RTK Query is identified as part of Redux Toolkit, consistent with the supplied Sizzle history. No Python, Next.js, RAG, eval platform, Kubernetes, or specific employer testing stack is added without evidence.
-5. **Keep the presentation conventional.** One column, one page, readable type, visible URLs, three bullets per employer, and ordinary headings. The visual style is Jake-inspired; the content is written around the supplied work rather than the sample student's credentials.
+5. **Keep the presentation conventional.** One column, one page, readable type, visible URLs, four Synchrony bullets, three Sizzle bullets, and ordinary headings. The visual style is Jake-inspired; the content is written around the supplied work rather than the sample student's credentials.
 
 ## How to adapt the base for an actual application
 
-- **AI experience / developer platform:** retain the current MCP-adoption → ChatGPT-widgets → reusable-framework order. Prepare a concrete walkthrough of one MCP integration, the harness's role, how teams onboarded, and what “12+ teams” counts. Only add authentication, testing, error-handling, or evaluation details you can substantiate.
+- **AI experience / developer platform:** retain the MCP-adoption → API-to-MCP migration → ChatGPT-widgets → reusable-framework order. Prepare a concrete walkthrough of one MCP integration, the migration from embedded skill API calls, the harness's role, how teams onboarded, and what “12+ teams” counts. Only add authentication, testing, error-handling, or evaluation details you can substantiate.
 - **Frontend product role:** lead the summary with React/TypeScript interfaces; put the ChatGPT widget bullet first within Synchrony while retaining the adoption bullet. Use the dashboard and shared styling work as product/UI examples. Prepare a feature walkthrough from design to API data to the rendered screen.
 - **Higher-seniority full-stack role:** use the descriptions as gap prompts. Do not relabel the actual employment titles, inflate years, or claim production architecture/operations ownership solely to mirror the ad.
 

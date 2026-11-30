@@ -12,6 +12,7 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
     duration: "July 2024 - Present",
     description: [
       "Built Model Context Protocol (MCP) tools used by 12+ teams with an AWS-hosted AI harness for code implementation and review, integrating Apptimize, ServiceNow, Microsoft Teams, and Splunk.",
+      "Migrated API calls embedded in agent skills into reusable MCP tools for teams' code implementation and review workflows.",
       "Built a ChatGPT app that presents Synchrony Marketplace cards through custom widgets backed by MCP tools.",
       "Published a reusable AI orchestration framework to Nexus for distribution across repositories.",
     ],
