@@ -102,6 +102,9 @@
       .project p {
         margin: 3px 0;
       }
+      .project ul {
+        margin: 3px 0;
+      }
       .project-source {
         font-size: 12px;
       }
@@ -224,6 +227,12 @@
         .project + .project {
           margin-top: 7pt;
         }
+        .project ul {
+          margin: 2pt 0;
+        }
+        .project li + li {
+          margin-top: 1pt;
+        }
         .project-source {
           font-size: 10pt;
         }
@@ -339,11 +348,15 @@
       <h2>Projects</h2>
       <article class="project">
         <h3>JymBois Fitness App | Team project</h3>
-        <p>
-          Contributed calendar screens, exercise log dialogs, and workout
-          database and API features to a React Native fitness app using Expo and
-          Firebase.
-        </p>
+        <ul>
+          <li>
+            Developed React Native and Expo screens for workout calendars and
+            exercise logging.
+          </li>
+          <li>
+            Contributed to the Firebase database and APIs for workout records.
+          </li>
+        </ul>
         <p class="project-source">
           <a href="https://github.com/CS180-spring/cs180-22-jymbois"
             >github.com/CS180-spring/cs180-22-jymbois</a
@@ -354,10 +367,16 @@
       </article>
       <article class="project">
         <h3>Sizzle Messaging | Team prototype</h3>
-        <p>
-          Messaging prototype for dietitians and patients, targeting Android,
-          iOS, and web with React, Kotlin Multiplatform, Swift, and MongoDB.
-        </p>
+        <ul>
+          <li>
+            Designed Swift sign-in, sign-up, and chat screens on a four-person
+            team.
+          </li>
+          <li>
+            Built registration, chat, and notification APIs using WebSockets and
+            MongoDB.
+          </li>
+        </ul>
         <p class="project-source">
           <a href="https://github.com/Howie315/Sizzle-Messaging"
             >github.com/Howie315/Sizzle-Messaging</a
