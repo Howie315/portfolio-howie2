@@ -1,8 +1,17 @@
-import { lazy, Suspense, useEffect, useId, useRef, useState } from "react";
+import {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import type { JSX } from "react";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { isWebGLSupported } from "../../utils/webgl";
 import VisualBoundary from "./VisualBoundary";
+import type { ShowcasePointer } from "../three/showcase.types";
 import "./ConnectedGlobe.css";
 
 const ParticleGlobe = lazy(
@@ -93,6 +102,13 @@ export default function ConnectedGlobe(): JSX.Element {
   const [isPageVisible, setIsPageVisible] = useState(true);
   const [sceneRequested, setSceneRequested] = useState(false);
   const [hasError, setHasError] = useState(false);
+  const [ready, setReady] = useState(false);
+  const pointer = useRef<ShowcasePointer>({ x: 0, y: 0 });
+  const onReady = useCallback(() => setReady(true), []);
+  const onFailure = useCallback(() => {
+    setHasError(true);
+    setReady(false);
+  }, []);
   const [paused, setPaused] = useState(false);
   const prefersReducedMotion = usePrefersReducedMotion();
   const id = useId().replaceAll(":", "");
@@ -139,22 +155,43 @@ export default function ConnectedGlobe(): JSX.Element {
       : "still";
 
   return (
-    <figure className="connected-globe">
-      <div className="connected-globe__stage" ref={stageRef}>
+    <figure
+      className={`connected-globe${showScene && ready && !hasError ? " is-ready" : ""}`}
+      data-globe-motion={motion}
+    >
+      <div
+        className="connected-globe__stage"
+        ref={stageRef}
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse" || prefersReducedMotion) return;
+          const bounds = event.currentTarget.getBoundingClientRect();
+          pointer.current.x =
+            ((event.clientX - bounds.left) / bounds.width) * 2 - 1;
+          pointer.current.y = -(
+            ((event.clientY - bounds.top) / bounds.height) * 2 -
+            1
+          );
+        }}
+        onPointerLeave={() => {
+          pointer.current.x = 0;
+          pointer.current.y = 0;
+        }}
+      >
         <div aria-hidden="true" className="connected-globe__atmosphere" />
         <div aria-hidden="true" className="connected-globe__grid" />
+        {staticVisual}
         {showScene ? (
-          <VisualBoundary
-            fallback={staticVisual}
-            onFailure={() => setHasError(true)}
-          >
-            <Suspense fallback={staticVisual}>
-              <ParticleGlobe motion={motion} />
+          <VisualBoundary onFailure={onFailure}>
+            <Suspense fallback={null}>
+              <ParticleGlobe
+                motion={motion}
+                pointer={pointer}
+                onReady={onReady}
+                onFailure={onFailure}
+              />
             </Suspense>
           </VisualBoundary>
-        ) : (
-          staticVisual
-        )}
+        ) : null}
         {!prefersReducedMotion && !hasError && (
           <button
             aria-label={

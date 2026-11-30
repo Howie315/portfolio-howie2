@@ -25,7 +25,7 @@
   overflow: hidden;
   border: 0;
   border-radius: 14px;
-  background: #e1e6f5;
+  background: transparent;
   padding: 16px;
   isolation: isolate;
   cursor: zoom-in;
@@ -35,10 +35,12 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  transition: opacity 0.18s;
+  transition: none;
+  filter: drop-shadow(0 10px 12px #17343f24);
 }
 .project-gallery__image-button.is-3d-ready > .project-gallery__selected-image {
   opacity: 0;
+  transition: opacity 0.18s;
 }
 .project-gallery__image-button > div:has(canvas) {
   position: absolute !important;

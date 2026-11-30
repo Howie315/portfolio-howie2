@@ -27,5 +27,6 @@ The implementation started from `b020fceaa60b8a8f47a25243b21e80ab09dcb504`, the 
 - Skip the separate Vercel Optimize audit, as explicitly selected by the user.
 - Keep R3F and scene assets out of the critical initial JavaScript path where practical and respect reduced motion. The Valley intentionally keeps animating outside the hero, while hidden tabs and the global pause stop it. Supporting project, globe, and cursor effects stop or unmount offscreen. Provide a useful static visual if rendering or scene startup fails.
 - Progressively enhance project screenshots with correctly fitted 3D frames and cinder transitions, experience with a paused-or-running particle globe, and the portrait with a subtle cursor ripple. Preserve real HTML images, native controls, and source screenshot inspection on touch and reduced-motion paths.
+- Research supporting 3D showcases before refinement. Use procedural phone/browser displays with layered source previews, a queued cinder wipe, and a denser globe; retain the shorter copy, Valley environment, portrait ripple, and exact contact-trail graph.
 - Make project screenshots inspectable at full size and fix modal focus behavior found during the audit.
 - Use official release documentation and the npm stable tags to select compatible React, React DOM, React Three Fiber, and TypeScript versions.

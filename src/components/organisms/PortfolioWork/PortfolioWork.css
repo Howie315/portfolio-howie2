@@ -114,19 +114,21 @@
 .portfolio-work__visual {
   align-items: center;
   background: var(--portfolio-stage);
-  border: 2px solid var(--portfolio-cobalt);
+  border: 1px solid #91aebc;
   border-radius: 1.5rem;
-  box-shadow: 8px 8px 0 var(--portfolio-lilac);
+  box-shadow:
+    0 14px 30px #17343f17,
+    inset 0 1px 0 #ffffffa6;
   display: flex;
   min-height: clamp(23rem, 38vw, 35rem);
   overflow: hidden;
   position: relative;
 }
 .portfolio-work__visual--fitness {
-  background: #dfe5f5;
+  background: radial-gradient(ellipse at 45% 30%, #f4faf9, #d9e5ed 80%);
 }
 .portfolio-work__visual--messaging {
-  background: #e4e0f4;
+  background: radial-gradient(ellipse at 55% 25%, #eff7f5, #dbe3ed 80%);
 }
 .portfolio-work__details {
   max-width: 34rem;

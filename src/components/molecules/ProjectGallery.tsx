@@ -154,6 +154,7 @@ export default function ProjectGallery({
                 images={images}
                 selectedIndex={index}
                 onReady={onReady}
+                onFailure={onFailure}
                 pointer={pointer}
                 onInvalidate={onInvalidate}
               />

@@ -33,6 +33,23 @@
   width: 100%;
 }
 
+.connected-globe__stage > div:has(canvas) {
+  position: absolute !important;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.connected-globe.is-ready .connected-globe__stage > div:has(canvas) {
+  opacity: 1;
+}
+.connected-globe.is-ready .connected-globe__poster {
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+.connected-globe__poster {
+  transition: none;
+}
+
 .connected-globe__atmosphere {
   background:
     radial-gradient(
@@ -111,34 +128,6 @@
   font-size: 0.7rem;
 }
 
-.connected-globe__caption {
-  margin-top: 1rem;
-}
-
-.connected-globe__caption h3 {
-  color: inherit;
-  font-family: var(
-    --portfolio-display,
-    "Clash Display",
-    "Segoe UI",
-    sans-serif
-  );
-  font-size: clamp(1.35rem, 2vw, 1.7rem);
-  font-weight: 500;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  margin: 0;
-}
-
-.connected-globe__caption p {
-  color: var(--portfolio-muted, #56617e);
-  font-family: var(--portfolio-body, "Cabinet Grotesk", "Segoe UI", sans-serif);
-  font-size: 0.9rem;
-  line-height: 1.55;
-  margin: 0.45rem 0 0;
-  max-width: 32ch;
-}
-
 @media (max-width: 720px) {
   .connected-globe__stage {
     aspect-ratio: 1.45 / 1;
@@ -148,6 +137,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .connected-globe__stage > div:has(canvas),
+  .connected-globe__poster,
   .connected-globe__motion-toggle {
     transition: none;
   }

@@ -1,14 +1,19 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { useMemo, useRef } from "react";
+import { useEffect, useMemo, useRef, type RefObject } from "react";
 import { AdditiveBlending, Color, Group, ShaderMaterial } from "three";
+import type { ShowcasePointer } from "../showcase.types";
+import ContextLossFallback from "../ContextLossFallback";
 export type GlobeMotion = "running" | "still";
 
 export interface ParticleGlobeProps {
   motion: GlobeMotion;
+  pointer: RefObject<ShowcasePointer>;
+  onReady: () => void;
+  onFailure: () => void;
 }
 
-const SPHERE_COUNT = 2_600;
-const ORBIT_COUNT = 900;
+const SPHERE_COUNT = 3_600;
+const ORBIT_COUNT = 1_300;
 const SPHERE_RADIUS = 0.94;
 const ORBIT_RADIUS = 1.47;
 const MAX_PIXEL_RATIO = 1.5;
@@ -110,16 +115,17 @@ const createParticleData = (): ParticleData => {
   return { positions, sizes, layers, seeds };
 };
 
-function GlobeParticles({ motion }: ParticleGlobeProps) {
+function GlobeParticles({ motion, pointer, onReady }: ParticleGlobeProps) {
   const group = useRef<Group>(null);
   const material = useRef<ShaderMaterial>(null);
-  const { gl } = useThree();
+  const { gl, size } = useThree();
+  const ready = useRef(false);
   const data = useMemo(createParticleData, []);
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
       uPointScale: {
-        value: 13.2 * Math.min(gl.getPixelRatio(), MAX_PIXEL_RATIO),
+        value: 16.8 * Math.min(gl.getPixelRatio(), MAX_PIXEL_RATIO),
       },
       uOpacity: { value: 0.88 },
       uCoreColor: { value: new Color("#f3ffff") },
@@ -136,16 +142,37 @@ function GlobeParticles({ motion }: ParticleGlobeProps) {
     [gl],
   );
 
+  useEffect(() => {
+    if (material.current)
+      material.current.uniforms.uPointScale.value =
+        16.8 * Math.min(gl.getPixelRatio(), MAX_PIXEL_RATIO);
+  }, [gl, size.width, size.height]);
+
   useFrame((_, delta) => {
     if (motion !== "running") return;
     const step = Math.min(delta, 0.05);
-    if (group.current) group.current.rotation.y += step * 0.055;
+    if (group.current) {
+      group.current.rotation.y += step * 0.075;
+      const blend = 1 - Math.exp(-step * 4);
+      group.current.rotation.x +=
+        (-0.64 + pointer.current.y * 0.06 - group.current.rotation.x) * blend;
+      group.current.rotation.z +=
+        (0.22 + pointer.current.x * 0.05 - group.current.rotation.z) * blend;
+    }
     if (material.current) material.current.uniforms.uTime.value += step;
   });
 
   return (
     <group ref={group} rotation={[-0.64, 0, 0.22]}>
-      <points frustumCulled={false}>
+      <points
+        frustumCulled={false}
+        onAfterRender={() => {
+          if (!ready.current) {
+            ready.current = true;
+            queueMicrotask(onReady);
+          }
+        }}
+      >
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"
@@ -169,7 +196,7 @@ function GlobeParticles({ motion }: ParticleGlobeProps) {
   );
 }
 
-export default function ParticleGlobe({ motion }: ParticleGlobeProps) {
+export default function ParticleGlobe(props: ParticleGlobeProps) {
   return (
     <Canvas
       aria-hidden="true"
@@ -182,11 +209,12 @@ export default function ParticleGlobe({ motion }: ParticleGlobeProps) {
               window.innerWidth <= 600 ? 1 : MAX_PIXEL_RATIO,
             )
       }
-      frameloop={motion === "running" ? "always" : "demand"}
+      frameloop={props.motion === "running" ? "always" : "demand"}
       gl={{ alpha: true, antialias: true, powerPreference: "low-power" }}
       style={{ height: "100%", pointerEvents: "none", width: "100%" }}
     >
-      <GlobeParticles motion={motion} />
+      <GlobeParticles {...props} />
+      <ContextLossFallback onFailure={props.onFailure} />
     </Canvas>
   );
 }
