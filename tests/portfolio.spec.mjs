@@ -26,6 +26,41 @@ const shaderModules = (page) =>
       .map((entry) => entry.name),
   );
 
+test("resume offers a real PDF download and a readable mobile/print layout", async ({
+  page,
+}) => {
+  await page.goto("/resume.html");
+  const download = page.getByRole("link", {
+    name: "Download PDF",
+    exact: true,
+  });
+  const [file] = await Promise.all([
+    page.waitForEvent("download"),
+    download.click(),
+  ]);
+  expect(file.suggestedFilename()).toBe("Howie_Nguyen_Resume.pdf");
+  expect(await file.failure()).toBeNull();
+  const response = await page.request.get("/Howie_Nguyen_Resume.pdf");
+  expect(response.ok()).toBe(true);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+  expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.locator(".toolbar")).not.toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Professional Experience", exact: true }),
+  ).toBeVisible();
+  await expect(page.locator("main")).toHaveCSS(
+    "font-family",
+    "Arial, Helvetica, sans-serif",
+  );
+});
+
 test.describe("HTML content and controls", () => {
   test.use({ reducedMotion: "reduce" });
 

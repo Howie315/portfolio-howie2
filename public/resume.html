@@ -5,172 +5,202 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Howie Nguyen — Frontend Software Engineer. Experience at Synchrony Financial and Sizzle, specializing in React, TypeScript, and AI product integration."
+      content="Howie Nguyen - frontend software engineer building React and TypeScript applications, ChatGPT integrations, and AI developer tools."
     />
-    <title>Howie Nguyen — Résumé</title>
-    <link rel="icon" href="/monogram.svg" type="image/svg+xml" />
+    <title>Howie_Nguyen_Resume</title>
     <style>
       * {
         box-sizing: border-box;
       }
       body {
         margin: 0;
-        background: #f5f3ed;
-        color: #172b31;
+        background: #f3f4f5;
+        color: #17232c;
         font:
-          15px/1.55 system-ui,
+          15px/1.4 Arial,
+          Helvetica,
           sans-serif;
       }
       main {
         max-width: 860px;
-        margin: 40px auto;
-        padding: 48px 60px;
+        margin: 30px auto;
+        padding: 44px 56px;
         background: white;
-        border: 1px solid #d6d9d2;
+        border: 1px solid #d5dce1;
       }
       h1 {
-        font-size: 38px;
-        letter-spacing: -1.5px;
-        line-height: 1.15;
+        font-size: 34px;
+        line-height: 1.1;
         margin: 0 0 5px;
       }
       h2 {
-        font-size: 12px;
-        letter-spacing: 1.5px;
-        text-transform: uppercase;
-        border-bottom: 1px solid #d6d9d2;
-        padding-bottom: 8px;
-        margin: 32px 0 18px;
+        font-size: 15px;
+        line-height: 1.25;
+        margin: 22px 0 9px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #aeb9c2;
       }
       h3 {
-        font-size: 17px;
+        font-size: 15px;
+        line-height: 1.3;
         margin: 0;
       }
       p {
-        margin: 6px 0 12px;
+        margin: 0 0 8px;
       }
       a {
         color: inherit;
         text-underline-offset: 3px;
+        overflow-wrap: anywhere;
+      }
+      .subtitle {
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .contact {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+      .contact p {
+        margin: 0;
+      }
+      .skills p {
+        margin-bottom: 4px;
+      }
+      .position {
+        font-size: 14px;
+        margin: 2px 0 6px;
       }
       ul {
         padding-left: 18px;
-        margin: 12px 0 22px;
+        margin: 6px 0 14px;
       }
       li + li {
-        margin-top: 7px;
+        margin-top: 5px;
       }
-      .contact {
+      .project + .project {
+        margin-top: 10px;
+      }
+      .project p {
+        margin: 3px 0;
+      }
+      .project-source {
         font-size: 12px;
-        display: flex;
-        gap: 7px 15px;
-        flex-wrap: wrap;
-      }
-      .role {
-        display: flex;
-        gap: 20px;
-        justify-content: space-between;
-        align-items: baseline;
-      }
-      .date {
-        font-size: 12px;
-        white-space: nowrap;
-      }
-      .subtitle {
-        font-size: 20px;
-        margin-bottom: 15px;
       }
       .toolbar {
         max-width: 860px;
-        margin: 25px auto;
+        margin: 20px auto;
+        padding-inline: 16px;
         display: flex;
-        justify-content: space-between;
+        flex-wrap: wrap;
         align-items: center;
-        padding-inline: 20px;
-        font-size: 13px;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 14px;
+      }
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      button,
+      .download {
+        font: inherit;
+        padding: 10px 15px;
+        border: 1px solid #17232c;
+        border-radius: 4px;
+        cursor: pointer;
       }
       button {
-        font: inherit;
-        background: #172b31;
+        color: #17232c;
+        background: white;
+      }
+      .download {
         color: white;
-        border: 0;
-        border-radius: 4px;
-        padding: 11px 17px;
-        cursor: pointer;
+        background: #17232c;
+        text-decoration: none;
       }
       button:focus-visible,
       a:focus-visible {
-        outline: 3px solid #c4492f;
+        outline: 3px solid #215d91;
         outline-offset: 4px;
-      }
-      .note {
-        font-size: 12px;
-        color: #52636a;
-      }
-      .project p {
-        font-size: 14px;
-      }
-      .project + .project {
-        margin-top: 18px;
       }
       @media (max-width: 600px) {
         main {
-          padding: 30px 22px;
-          margin: 20px 12px;
-        }
-        .role {
-          display: block;
-        }
-        .contact {
-          display: block;
-        }
-        .contact a {
-          display: block;
-          margin-top: 5px;
+          margin: 16px 10px;
+          padding: 28px 20px;
         }
         h1 {
-          font-size: 32px;
+          font-size: 30px;
+        }
+        .contact {
+          font-size: 12px;
         }
       }
       @media print {
         body {
           background: white;
-          font-size: 10pt;
-          line-height: 1.35;
+          color: black;
+          font-size: 10.5pt;
+          line-height: 1.3;
         }
         main {
           border: 0;
+          margin: 0;
           padding: 0;
           max-width: none;
-          margin: 0;
         }
-        .toolbar,
-        .note {
+        .toolbar {
           display: none;
         }
         h1 {
-          font-size: 28pt;
+          font-size: 24pt;
         }
         h2 {
-          margin-top: 20px;
+          font-size: 12pt;
+          margin-top: 14pt;
+          margin-bottom: 6pt;
+          padding-bottom: 3pt;
+          break-after: avoid;
+        }
+        h3 {
+          font-size: 11pt;
+          break-after: avoid;
+        }
+        .subtitle {
+          font-size: 11pt;
+          margin-bottom: 5pt;
+        }
+        .contact {
+          font-size: 10pt;
+          line-height: 1.35;
+        }
+        .position {
+          font-size: 10.5pt;
+          margin: 1pt 0 4pt;
+          break-after: avoid;
         }
         a {
           text-decoration: none;
         }
-        .contact {
-          font-size: 9pt;
-        }
-        .role {
-          break-after: avoid;
-        }
         article {
           break-inside: avoid;
         }
-        li + li {
-          margin-top: 4px;
-        }
         ul {
-          margin-bottom: 15px;
+          margin: 4pt 0 10pt;
+        }
+        li + li {
+          margin-top: 3pt;
+        }
+        .skills p {
+          margin-bottom: 3pt;
+        }
+        .project + .project {
+          margin-top: 7pt;
+        }
+        .project-source {
+          font-size: 9pt;
         }
         @page {
           size: letter;
@@ -181,101 +211,132 @@
   </head>
   <body>
     <div class="toolbar">
-      <a href="/">← Portfolio</a
-      ><button type="button" onclick="window.print()">
-        Print / Save as PDF
-      </button>
+      <a href="/">Back to portfolio</a>
+      <div class="toolbar-actions">
+        <a class="download" href="/Howie_Nguyen_Resume.pdf" download
+          >Download PDF</a
+        >
+        <button type="button" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+      </div>
     </div>
     <main>
-      <header>
-        <h1>Howie Nguyen</h1>
-        <p class="subtitle">Frontend Software Engineer</p>
-        <div class="contact">
+      <h1>Howie Nguyen</h1>
+      <p class="subtitle">Frontend Software Engineer | AI Developer Tools</p>
+      <div class="contact">
+        <p>
           <a href="mailto:nguyen.howie2010@gmail.com"
             >nguyen.howie2010@gmail.com</a
-          ><a href="tel:+15132825266">+1 513 282-5266</a
-          ><a href="https://www.linkedin.com/in/howie-nguyen-491587216/"
-            >LinkedIn: howie-nguyen-491587216</a
-          ><a href="https://github.com/Howie315">GitHub: Howie315</a>
-        </div>
-      </header>
-      <h2>Profile</h2>
-      <p>
-        Frontend engineer working with React and TypeScript on healthcare
-        dashboards, ChatGPT apps, and internal developer tools.
-      </p>
-      <h2>Experience</h2>
-      <article>
-        <div class="role">
-          <h3>Synchrony Financial</h3>
-          <span class="date">July 2024 – Present</span>
-        </div>
-        <p><strong>Front End Software Engineer</strong></p>
-        <ul>
-          <li>
-            Built a ChatGPT app that displays Synchrony Marketplace cards using
-            Model Context Protocol (MCP) tools and custom widgets.
-          </li>
-          <li>
-            Built internal MCP tools for Apptimize, ServiceNow, Microsoft Teams,
-            and Splunk. Developers and the team's AWS-hosted AI harness use them
-            to implement and review code.
-          </li>
-          <li>
-            Packaged an AI orchestration framework in Nexus for reuse across
-            repositories.
-          </li>
-        </ul>
-      </article>
-      <article>
-        <div class="role">
-          <h3>Sizzle</h3>
-          <span class="date">July 2023 – July 2024</span>
-        </div>
-        <p><strong>Front End Engineer</strong></p>
-        <ul>
-          <li>
-            Built a React and TypeScript dietitian dashboard from Figma designs,
-            with timelines, charts, RTK Query, and Firebase Analytics.
-          </li>
-          <li>
-            Cut deployment time by 25% through Vercel automation, CI/CD, and
-            caching.
-          </li>
-          <li>
-            Refined shared SCSS themes and typography, cutting repeated styling
-            code by 18%.
-          </li>
-        </ul>
-      </article>
-      <h2>Selected projects</h2>
-      <article class="project">
-        <h3>JymBois Fitness App · Team project</h3>
+          >
+          | <a href="tel:+15132825266">+1 513 282-5266</a>
+        </p>
         <p>
-          React Native, Firebase, JavaScript, Expo. Contributed calendar
-          screens, exercise log dialogs, and workout database and API work.
+          <a href="https://howie-portfolio.vercel.app"
+            >howie-portfolio.vercel.app</a
+          >
+          | <a href="https://github.com/Howie315">github.com/Howie315</a>
+        </p>
+        <p>
+          <a href="https://www.linkedin.com/in/howie-nguyen-491587216/"
+            >linkedin.com/in/howie-nguyen-491587216</a
+          >
+        </p>
+      </div>
+
+      <h2>Summary</h2>
+      <p>
+        Software engineer building React and TypeScript interfaces, ChatGPT
+        integrations, and internal developer tools for financial services and
+        healthcare.
+      </p>
+
+      <h2>Skills</h2>
+      <div class="skills">
+        <p>
+          <strong>Frontend:</strong> React, TypeScript, JavaScript, React
+          Native, HTML, CSS, SCSS, Tailwind CSS
+        </p>
+        <p>
+          <strong>Data and APIs:</strong> RTK Query, Firebase, Firebase
+          Analytics, MongoDB, API integration
+        </p>
+        <p>
+          <strong>Developer tools:</strong> Model Context Protocol (MCP), AWS,
+          Nexus, Git, Vercel, CI/CD
+        </p>
+      </div>
+
+      <h2>Professional Experience</h2>
+      <article>
+        <h3>Synchrony Financial</h3>
+        <p class="position">
+          <strong>Front End Software Engineer</strong> | 07/2024 - Present
+        </p>
+        <ul>
+          <li>
+            Built a ChatGPT app that presents Synchrony Marketplace cards
+            through custom widgets backed by Model Context Protocol (MCP) tools.
+          </li>
+          <li>
+            Built MCP tools for Apptimize, ServiceNow, Microsoft Teams, and
+            Splunk, now used with an AWS-hosted AI harness by 12+ teams to
+            implement and review code.
+          </li>
+          <li>
+            Published a reusable AI orchestration framework to Nexus for
+            distribution across repositories.
+          </li>
+        </ul>
+      </article>
+      <article>
+        <h3>Sizzle</h3>
+        <p class="position">
+          <strong>Front End Engineer</strong> | 07/2023 - 07/2024
+        </p>
+        <ul>
+          <li>
+            Developed a React and TypeScript dashboard for dietitians,
+            translating Figma designs into patient timelines and charts with RTK
+            Query and Firebase Analytics.
+          </li>
+          <li>
+            Reduced deployment time by 25% with automated Vercel deployments,
+            CI/CD pipelines, and caching.
+          </li>
+          <li>
+            Consolidated shared SCSS themes and typography, reducing repeated
+            styling code by 18%.
+          </li>
+        </ul>
+      </article>
+
+      <h2>Projects</h2>
+      <article class="project">
+        <h3>JymBois Fitness App | Team project</h3>
+        <p>
+          Contributed calendar screens, exercise log dialogs, and workout
+          database and API work to a React Native fitness app built with
+          Firebase, JavaScript, and Expo.
+        </p>
+        <p class="project-source">
           <a href="https://github.com/CS180-spring/cs180-22-jymbois"
-            >Source on GitHub ↗</a
+            >github.com/CS180-spring/cs180-22-jymbois</a
           >
         </p>
       </article>
       <article class="project">
-        <h3>Sizzle Messaging · Cross-platform prototype</h3>
+        <h3>Sizzle Messaging | Team prototype</h3>
         <p>
           Messaging prototype for dietitians and patients, targeting Android,
-          iOS, and web. React, Kotlin Multiplatform, Swift, MongoDB.
+          iOS, and web with React, Kotlin Multiplatform, Swift, and MongoDB.
+        </p>
+        <p class="project-source">
           <a href="https://github.com/Howie315/Sizzle-Messaging"
-            >Source on GitHub ↗</a
+            >github.com/Howie315/Sizzle-Messaging</a
           >
         </p>
       </article>
-      <h2>Skills</h2>
-      <p>
-        React · TypeScript · JavaScript · React Native · HTML/CSS · SCSS ·
-        Tailwind CSS · RTK Query · API integration · MCP · Firebase · MongoDB ·
-        Git · Vercel
-      </p>
-      <p class="note">Use “Print / Save as PDF” above for a printable copy.</p>
     </main>
   </body>
 </html>

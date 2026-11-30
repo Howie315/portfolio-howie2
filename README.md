@@ -46,7 +46,7 @@ To check an already-deployed site, set `PLAYWRIGHT_BASE_URL` to its URL before r
 - `src/components/templates/RecruiterLayout.tsx`: page shell and navigation.
 - `src/data/`: experience, project, and contact information. Each project owns its stable ID, display metadata, images, and image captions; the page renders records without positional lookups.
 - `src/hooks/useWebGPUVisibility.ts`: shared capability, preference, focus, and viewport gate. The portrait uses a 60 px visibility margin and contact uses 120 px. Heavy shader imports stay in lazy modules.
-- `public/resume.html`: independently accessible, printable résumé. Update it alongside experience and project data when career details change.
+- `public/resume.html`: independently accessible, printable résumé. Update it alongside experience and project data when career details change. Run `npm run resume:export` to regenerate `public/Howie_Nguyen_Resume.pdf` with Playwright Chromium, then commit both. The PDF is served as a direct download; the Vercel build does not run Chromium. See `docs/resume-review.md` for the content/format review.
 - `docs/supporting-3d-research.md`: primary references, observations, design rationale, and graphics budgets.
 
 The graphics are decorative; meaningful text and links remain HTML. Hover response is restricted to fine pointers. Reduced motion shows static artwork. Supporting effects pause or unmount offscreen; the Valley remains continuous across sections and pauses in hidden tabs or through Scene controls. Browsers without WebGL retain the still artwork, and browsers without WebGPU retain the portrait and contact background. Model attribution is recorded in `docs/valley-assets.md` and displayed on the page.
