@@ -274,9 +274,20 @@ test("shared WebGPU gates respond to focus, preferences and viewport", async ({
       await expect(page.locator(".cursor-ripple-shader")).toHaveClass(
         /is-ready/,
       );
-    await page.evaluate(() => dispatchEvent(new Event("blur")));
+    // Headless Chromium retains virtual focus across tabs; change the actual
+    // snapshot as well as notifying subscribers about the simulated blur.
+    await page.evaluate(() => {
+      Object.defineProperty(document, "hasFocus", {
+        configurable: true,
+        value: () => false,
+      });
+      dispatchEvent(new Event("blur"));
+    });
     await expect(canvas).toHaveCount(0);
-    await page.evaluate(() => dispatchEvent(new Event("focus")));
+    await page.evaluate(() => {
+      delete document.hasFocus;
+      dispatchEvent(new Event("focus"));
+    });
     await expect(canvas).toHaveCount(1);
     await page.emulateMedia({ forcedColors: "active" });
     await expect(canvas).toHaveCount(0);

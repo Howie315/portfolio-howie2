@@ -38,8 +38,22 @@ Functions use `const` arrows, with `export const` for named exports and the exis
 
 The ast-grep rules cover TypeScript, TSX, and JavaScript source, scripts, and tests. Six rule-fixture suites verify accepted arrows/single conditionals and rejected declarations/function expressions/nested conditionals. `npm run check` includes formatting, the source scan, rule fixtures, type checking, the production build, and browser tests.
 
-The production entry JavaScript measures 102.55 kB gzip after Effect and this style cleanup, compared with 93.22 kB before this change (about 9.3 kB added). Graphics modules remain lazy. The existing optional Shaders chunk warning remains.
+The production entry JavaScript measures 102.45 kB gzip after Effect, the style cleanup, and the Context7 subscription review, compared with 93.22 kB before these changes (about 9.2 kB added). Graphics modules remain lazy. The existing optional Shaders chunk warning remains.
 
 ## Verification
+
+### Context7 review
+
+The Context7 MCP skill was applied through its public MCP endpoint, resolving each library before querying its documentation. The selected primary documentation sources were:
+
+| Context7 library              | Requested version | Documentation served                             | Applied guidance                                                                                                                            |
+| ----------------------------- | ----------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/reactjs/react.dev`          | 19.3.1            | Current official docs; exact version not indexed | `useMediaQuery` and `useDocumentFocus` read external snapshots through `useSyncExternalStore`; WebGPU eligibility is derived during render. |
+| `/pmndrs/react-three-fiber`   | 9.8.2             | Version 9.8.2                                    | Preserve demand rendering, explicit invalidation, and ownership of cached loader textures.                                                  |
+| `/websites/effect_website_v4` | 4.1.7             | Current v4 docs; exact patch not indexed         | `tryPromise` captures synchronous throws and promise rejection; `match` recovers expected clipboard failures before `runPromise`.           |
+
+The React guidance is documented in [external-store subscriptions](https://react.dev/reference/react/useSyncExternalStore). The graphics guidance is in [R3F on-demand rendering](https://r3f.docs.pmnd.rs/advanced/scaling-performance); the async boundary is supported by [Effect's API reference](https://effect.website/docs/v4/api/effect/Effect). GPU frame callbacks retain refs and Three.js mutations rather than introducing React state updates or an Effect runtime per frame.
+
+The WebGPU lifecycle regression now changes the focus snapshot together with its blur/focus notifications. Headless Chromium retains virtual focus across tabs, so this verifies subscription behavior without claiming a physical operating-system focus test.
 
 The maintained touch regression checks both project renderers on a coarse pointer at DPR 3: tap-triggered shader progress, completion, idle draw count, full-image dialogs, document hide/restore, and runtime reduced motion. The desktop checks retain queued transitions, hover invalidation, context-loss fallback, and globe pause/resume. WebKit iPhone emulation also checks both rendered galleries and touch dialogs. Browser emulation is not a physical iPhone performance measurement.
