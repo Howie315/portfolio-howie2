@@ -27,7 +27,10 @@ const PortfolioAbout = () => {
           I enjoy following a feature from the screen through to the API behind
           it.
         </p>
-        <p>Outside work, I lift, play racket sports, and read manga.</p>
+        <p>
+          Outside work, I lift a lot and play tennis and pickleball. I'm a big
+          foodie too, and I like reading manga when I'm taking it easy.
+        </p>
       </div>
     </section>
   );
