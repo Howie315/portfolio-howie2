@@ -4,6 +4,7 @@ import { AdditiveBlending, Color, Group, ShaderMaterial } from "three";
 import type { ShowcasePointer } from "../showcase.types";
 import ContextLossFallback from "../ContextLossFallback";
 import { getScenePixelRatio } from "../../../utils/pixelRatio";
+import { useFirstFrame } from "../useFirstFrame";
 export type GlobeMotion = "running" | "still";
 
 export interface ParticleGlobeProps {
@@ -128,7 +129,7 @@ const GlobeParticles = ({ motion, pointer, onReady }: ParticleGlobeProps) => {
   const group = useRef<Group>(null);
   const material = useRef<ShaderMaterial>(null);
   const { gl, size } = useThree();
-  const ready = useRef(false);
+  const reportReady = useFirstFrame(onReady);
   const data = useMemo(createParticleData, []);
   const uniforms = useMemo(
     () => ({
@@ -173,15 +174,7 @@ const GlobeParticles = ({ motion, pointer, onReady }: ParticleGlobeProps) => {
 
   return (
     <group ref={group} rotation={[-0.64, 0, 0.22]}>
-      <points
-        frustumCulled={false}
-        onAfterRender={() => {
-          if (!ready.current) {
-            ready.current = true;
-            queueMicrotask(onReady);
-          }
-        }}
-      >
+      <points frustumCulled={false} onAfterRender={reportReady}>
         <bufferGeometry>
           <bufferAttribute
             attach="attributes-position"

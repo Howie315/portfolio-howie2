@@ -38,7 +38,7 @@ Functions use `const` arrows, with `export const` for named exports and the exis
 
 The ast-grep rules cover TypeScript, TSX, and JavaScript source, scripts, and tests. Six rule-fixture suites verify accepted arrows/single conditionals and rejected declarations/function expressions/nested conditionals. `npm run check` includes formatting, the source scan, rule fixtures, type checking, the production build, and browser tests.
 
-The production entry JavaScript measures 102.45 kB gzip after Effect, the style cleanup, and the Context7 subscription review, compared with 93.22 kB before these changes (about 9.2 kB added). Graphics modules remain lazy. The existing optional Shaders chunk warning remains.
+The production entry JavaScript measures 102.93 kB gzip after Effect, the style cleanup, and the Context7 reviews, compared with 93.22 kB before these changes (about 9.7 kB added). Graphics modules remain lazy. The existing optional Shaders chunk warning remains.
 
 ## Verification
 
@@ -55,5 +55,16 @@ The Context7 MCP skill was applied through its public MCP endpoint, resolving ea
 The React guidance is documented in [external-store subscriptions](https://react.dev/reference/react/useSyncExternalStore). The graphics guidance is in [R3F on-demand rendering](https://r3f.docs.pmnd.rs/advanced/scaling-performance); the async boundary is supported by [Effect's API reference](https://effect.website/docs/v4/api/effect/Effect). GPU frame callbacks retain refs and Three.js mutations rather than introducing React state updates or an Effect runtime per frame.
 
 The WebGPU lifecycle regression now changes the focus snapshot together with its blur/focus notifications. Headless Chromium retains virtual focus across tabs, so this verifies subscription behavior without claiming a physical operating-system focus test.
+
+### Renderer resource and callback review
+
+A subsequent Context7 pass resolved React, React Three Fiber, and Effect before requesting scoped documentation on custom callback hooks, render-loop mutations, and synchronous resource finalization. R3F 9.8.2 documentation was available; React 19.3.1 and Effect 4.1.7 again used current official documentation where the exact patch was not indexed.
+
+- `useFirstFrame` centralizes the project/globe first-frame guard and deferred readiness notification. Each renderer retains its own ref, and the callback identity is stable. This follows [React's custom-hook guidance](https://react.dev/reference/react/useCallback#optimizing-a-custom-hook).
+- `withDisposable` uses Effect's `acquireUseRelease` for synchronous temporary resources. The project-lighting bake brackets the room and PMREM generator separately, so generator acquisition, baking, or disposal failures still release the successfully acquired outer room. The returned environment render target remains owned by the React scene lifecycle and is disposed on unmount. Shared loader textures are not included in these temporary scopes.
+- The clipboard hook returns stable `copy` and `reset` callbacks. Its state remains independent for each contact action.
+- Frame-by-frame motion retains ref mutation and delta-based R3F callbacks, following [R3F's performance guidance](https://r3f.docs.pmnd.rs/advanced/pitfalls). Effect executes at operation/resource boundaries.
+
+The resource regression checks successful baking and failures during generator acquisition, baking, and disposal, including release order and retention of the returned texture. Existing browser checks exercise the actual project renderers, queued transitions, idle behavior, context loss, and globe readiness.
 
 The maintained touch regression checks both project renderers on a coarse pointer at DPR 3: tap-triggered shader progress, completion, idle draw count, full-image dialogs, document hide/restore, and runtime reduced motion. The desktop checks retain queued transitions, hover invalidation, context-loss fallback, and globe pause/resume. WebKit iPhone emulation also checks both rendered galleries and touch dialogs. Browser emulation is not a physical iPhone performance measurement.

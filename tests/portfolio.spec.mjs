@@ -26,6 +26,43 @@ const shaderModules = (page) =>
       .map((entry) => entry.name),
   );
 
+test("temporary lighting resources release when acquisition or baking fails", async () => {
+  const { withDisposable } = await import("../src/utils/withDisposable.ts");
+
+  for (const failure of ["none", "generator", "bake", "dispose"]) {
+    const released = [];
+    const texture = { dispose: () => released.push("texture") };
+    const bake = () =>
+      withDisposable(
+        () => ({ dispose: () => released.push("room") }),
+        () =>
+          withDisposable(
+            () => {
+              if (failure === "generator") throw new Error("Generator failed");
+
+              return {
+                dispose: () => {
+                  released.push("generator");
+                  if (failure === "dispose") throw new Error("Disposal failed");
+                },
+              };
+            },
+            () => {
+              if (failure === "bake") throw new Error("Bake failed");
+
+              return texture;
+            },
+          ),
+      );
+
+    if (failure === "none") expect(bake()).toBe(texture);
+    else expect(bake).toThrow();
+
+    const expected = failure === "generator" ? ["room"] : ["generator", "room"];
+    expect(released).toEqual(expected);
+  }
+});
+
 test("resume offers a real PDF download and a readable mobile/print layout", async ({
   page,
 }) => {

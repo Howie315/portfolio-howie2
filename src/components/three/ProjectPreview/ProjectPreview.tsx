@@ -24,6 +24,7 @@ import type { ShowcasePointer } from "../showcase.types";
 import ContextLossFallback from "../ContextLossFallback";
 import StudioEnvironment from "./StudioEnvironment";
 import { getScenePixelRatio } from "../../../utils/pixelRatio";
+import { useFirstFrame } from "../useFirstFrame";
 import {
   createCinderNoise,
   screenVertex,
@@ -134,7 +135,7 @@ const ScreenScene = ({
   const { invalidate, camera, size, gl } = useThree();
   const frame = useRef<Group>(null);
   const entrance = useRef(0);
-  const presented = useRef(false);
+  const reportReady = useFirstFrame(onReady);
   const state = useRef<TransitionState>({
     shown: selectedIndex,
     incoming: selectedIndex,
@@ -317,11 +318,6 @@ const ScreenScene = ({
     if (moving || transition.active || entrance.current < 1) invalidate();
   });
 
-  const reportReady = (): void => {
-    if (presented.current) return;
-    presented.current = true;
-    queueMicrotask(onReady);
-  };
   const previous =
     textures[(selectedIndex + textures.length - 1) % textures.length];
   const next = textures[(selectedIndex + 1) % textures.length];

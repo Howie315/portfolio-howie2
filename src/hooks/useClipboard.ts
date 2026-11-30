@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import * as Effect from "effect/Effect";
 
 export type CopyStatus = "idle" | "copied" | "failed";
@@ -7,7 +7,7 @@ export type CopyStatus = "idle" | "copied" | "failed";
 export const useClipboard = (text: string) => {
   const [status, setStatus] = useState<CopyStatus>("idle");
 
-  const copy = async (): Promise<void> => {
+  const copy = useCallback(async (): Promise<void> => {
     const result = await Effect.tryPromise(() =>
       navigator.clipboard.writeText(text),
     ).pipe(
@@ -18,9 +18,9 @@ export const useClipboard = (text: string) => {
       Effect.runPromise,
     );
     setStatus(result);
-  };
+  }, [text]);
 
-  const reset = (): void => setStatus("idle");
+  const reset = useCallback((): void => setStatus("idle"), []);
 
   return { status, copy, reset };
 };
