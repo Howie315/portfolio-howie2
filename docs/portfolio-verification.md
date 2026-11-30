@@ -43,9 +43,9 @@ Luna agents inspected the live waterfall reference, checked its current public s
 
 ## Existing validation limits
 
-There is no configured `npm test` runner. The behavior above was checked with Playwright CLI against the built preview; the retained CRA-era test file is not a claim of a passing unit-test suite.
+The earlier design work above was checked through Playwright CLI. The subsequent structure cleanup replaces the unused CRA/Jest scaffold with the maintained Playwright suite in `tests/portfolio.spec.mjs`. `npm run check` runs type checking, the production build, and browser tests; `npm test` starts its own production preview against an existing build. Tests cover eight source-image/caption/dialog/focus flows, contact copying, mobile menu/overflow, static graphics fallbacks, WebGPU lifecycle gates, queued project transitions, idle draws, and actual graphics-context loss. GPU-dependent tests explicitly skip when their required adapter is unavailable. These are browser interaction tests, not a unit-test suite or physical-phone benchmark.
 
-The repository-wide Prettier command reports pre-existing formatting debt in untouched legacy files. Only changed files were formatted in this refresh. Device-dependent WebGL performance/deprecation warnings may still appear, while the checked flows have no JavaScript page errors.
+Repository-wide Prettier and diff whitespace checks pass after removal of the unused earlier designs and animation JSON files. Device-dependent WebGL performance/deprecation warnings may still appear, while the checked flows have no JavaScript page errors.
 
 The optional Shaders dependency produces a 303.34 kB gzip shared chunk, which triggers Vite's existing chunk-size warning. It is dynamically loaded only for eligible, focused, visible portrait/contact views; it is absent from the initial module preloads. Reduced-motion, touch, unsupported WebGPU, and forced-color paths keep the complete static content. The waterfall scene including rain is about 10 kB gzip, the shared R3F chunk is about 56.1 kB gzip, and the shared Three.js vendor chunk is about 197.2 kB gzip. These are bundle measurements, not device performance claims.
 

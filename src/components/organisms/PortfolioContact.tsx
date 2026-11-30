@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { contactMethods, emailContact } from "../../data/site";
 import ContactAction from "../molecules/ContactAction";
 import CursorTrailGate from "../molecules/CursorTrailGate";
@@ -7,6 +7,7 @@ import "../molecules/cursor-trail.css";
 type CopyStatus = "idle" | "copied" | "failed";
 
 export default function PortfolioContact() {
+  const regionRef = useRef<HTMLElement>(null);
   const [copyStatus, setCopyStatus] = useState<CopyStatus>("idle");
   const email = emailContact;
   const copyEmail = async () => {
@@ -19,12 +20,13 @@ export default function PortfolioContact() {
   };
   return (
     <footer
+      ref={regionRef}
       className="portfolio-contact cursor-trail-region"
       id="contact"
       aria-labelledby="contact-heading"
     >
       <div className="cursor-trail-layer" aria-hidden="true">
-        <CursorTrailGate />
+        <CursorTrailGate regionRef={regionRef} />
       </div>
       <div className="portfolio-contact-top cursor-trail-content">
         <div>

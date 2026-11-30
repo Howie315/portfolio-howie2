@@ -7,7 +7,7 @@ import {
   useState,
 } from "react";
 import type { MouseEvent, PointerEvent } from "react";
-import type { ProjectImage } from "../../data/projects";
+import type { ProjectImage, ProjectVariant } from "../../data/projects";
 import { usePrefersReducedMotion } from "../../hooks/usePrefersReducedMotion";
 import { isWebGLSupported } from "../../utils/webgl";
 import VisualBoundary from "./VisualBoundary";
@@ -19,22 +19,8 @@ const ProjectPreview = lazy(
 export interface ProjectGalleryProps {
   images: ReadonlyArray<ProjectImage>;
   title: string;
-  variant: "fitness" | "messaging";
+  variant: ProjectVariant;
 }
-const captionsByVariant = {
-  fitness: [
-    "Account access",
-    "Training dashboard",
-    "Workout timer",
-    "Activity calendar",
-  ],
-  messaging: [
-    "Account access",
-    "Care team overview",
-    "Patient details",
-    "Patient conversation",
-  ],
-} as const;
 
 export default function ProjectGallery({
   images,
@@ -43,7 +29,6 @@ export default function ProjectGallery({
 }: ProjectGalleryProps) {
   const [index, setIndex] = useState(Math.min(1, images.length - 1));
   const [openImage, setOpenImage] = useState<ProjectImage | null>(null);
-  const [caption, setCaption] = useState("");
   const [visible, setVisible] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -95,7 +80,7 @@ export default function ProjectGallery({
     if (!show3D) setReady(false);
   }, [show3D]);
   const selected = images[index];
-  const label = captionsByVariant[variant][index] ?? `${title} screen`;
+  const label = selected?.caption ?? `${title} screen`;
   const dialogRef = useCallback((dialog: HTMLDialogElement | null) => {
     if (!dialog) return;
     dialog.showModal();
@@ -136,7 +121,6 @@ export default function ProjectGallery({
         }}
         onClick={(event) => {
           opener.current = event.currentTarget;
-          setCaption(label);
           setOpenImage(selected);
         }}
       >
@@ -176,7 +160,7 @@ export default function ProjectGallery({
             onClick={() => setIndex(imageIndex)}
           >
             <img src={image.src} alt="" loading="lazy" decoding="async" />
-            <span>{captionsByVariant[variant][imageIndex] ?? "Screen"}</span>
+            <span>{image.caption}</span>
           </button>
         ))}
       </div>
@@ -192,7 +176,7 @@ export default function ProjectGallery({
             <div className="project-gallery__dialog-heading">
               <div>
                 <p>{title}</p>
-                <h2>{caption}</h2>
+                <h2>{openImage.caption}</h2>
               </div>
               <button
                 type="button"

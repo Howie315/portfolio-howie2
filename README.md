@@ -1,6 +1,6 @@
 # Howie Nguyen — Portfolio
 
-A recruiter-focused portfolio built with React 19.3, TypeScript 7, Vite, and Tailwind CSS 4. A new React Three Fiber interface sculpture and anime.js 4 depth choreography form the main hero. Selected work, career experience, résumé, and contact details remain directly readable. The old room-based studio and its separate navigation mode have been removed.
+A recruiter-focused portfolio built with React 19.3, TypeScript 7, Vite, and React Three Fiber. The Valley of the End environment runs behind readable HTML, with animated water and rain, physical project displays, a particle globe, and optional WebGPU portrait/contact effects. Anime.js handles the hero entrance. Tailwind CSS 4 supplies the existing CSS baseline.
 
 ## Development
 
@@ -17,23 +17,39 @@ npm run build
 npm run preview
 ```
 
-`npm run format:check` checks repository formatting. Archived components under `src/features/` are retained from the original portfolio and excluded from TypeScript compilation; the active page is `src/components/pages/RecruiterPortfolioPage.tsx`.
+`npm run format:check` checks repository formatting. The active page is `src/components/pages/RecruiterPortfolioPage.tsx`; earlier unused designs and the CRA/Jest scaffold have been removed. All remaining source code is included in TypeScript checks.
+
+## Browser checks
+
+```sh
+npx playwright install chromium
+npm run check
+```
+
+`check` runs type checking, builds the production site, then runs the maintained Playwright suite in `tests/`. `npm test` runs against an existing build, starting and stopping its own preview on port 4173. `npm run test:ui` opens Playwright's test UI. Reports, traces, and screenshots are ignored by Git.
+
+The suite covers all eight source-image dialogs and captions, keyboard/focus restoration, contact email copying, mobile navigation, responsive overflow, reduced-motion/no-graphics fallbacks, queued project transitions, idle rendering, graphics-context loss, and the shared WebGPU gates. The shader lifecycle check requires a real WebGPU adapter and is explicitly skipped when unavailable; WebGL checks likewise require WebGL2. No phone frame-rate benchmark is implied.
+
+To check an already-deployed site, set `PLAYWRIGHT_BASE_URL` to its URL before running `npm test`; this skips the local preview. `PLAYWRIGHT_CHANNEL=chrome` selects installed Chrome instead of Playwright's bundled Chromium.
 
 ## Content and structure
 
 - `src/quarks/portfolio.css`: shared color, typography, and utility tokens.
 - `src/components/atoms/`: small reusable controls.
 - `src/components/molecules/ContactAction.tsx`: shared contact dialog with email copying, Gmail, and email-app options.
-- `src/components/organisms/PortfolioHero/`: responsive perspective layers, animation, pointer response, and motion preferences.
-- `src/components/three/InterfaceSculpture/`: original Three.js device geometry, local screenshot textures, lighting, and rendering lifecycle.
+- `src/components/organisms/PortfolioHero/`: HTML introduction and motion-safe entrance.
+- `src/components/three/WaterfallValley/`: model, animated water, rain, and scene rendering.
+- `src/components/three/ProjectPreview/`: procedural device displays and queued cinder transitions.
+- `src/components/three/ParticleGlobe/`: experience-section particle renderer.
 - `src/components/organisms/PortfolioWork/`: selected project case studies and screenshots.
 - `src/components/organisms/Portfolio{Navigation,Experience,About,Contact}.tsx`: main content sections.
 - `src/components/templates/RecruiterLayout.tsx`: page shell and navigation.
-- `src/data/`: experience, project, and contact information.
+- `src/data/`: experience, project, and contact information. Each project owns its stable ID, display metadata, images, and image captions; the page renders records without positional lookups.
+- `src/hooks/useWebGPUVisibility.ts`: shared capability, preference, focus, and viewport gate. The portrait uses a 60 px visibility margin and contact uses 120 px. Heavy shader imports stay in lazy modules.
 - `public/resume.html`: independently accessible, printable résumé. Update it alongside experience and project data when career details change.
-- `docs/portfolio-design-research.md`: seven open-source portfolio references, observations, and design rationale.
+- `docs/supporting-3d-research.md`: primary references, observations, design rationale, and graphics budgets.
 
-The hero is decorative; meaningful text and links remain HTML. Hover response is restricted to fine pointers. Reduced-motion preferences show a static composition, and visibility checks stop offscreen rendering. The scene is lazy-loaded after the page content; browsers without WebGL receive the CSS depth fallback.
+The graphics are decorative; meaningful text and links remain HTML. Hover response is restricted to fine pointers. Reduced motion shows static artwork. Supporting effects pause or unmount offscreen; the Valley remains continuous across sections and pauses in hidden tabs or through Scene controls. Browsers without WebGL retain the still artwork, and browsers without WebGPU retain the portrait and contact background. Model attribution is recorded in `docs/valley-assets.md` and displayed on the page.
 
 ## Vercel
 
