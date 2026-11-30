@@ -22,6 +22,7 @@ import type { ProjectImage } from "../../../data/projects";
 import { showcaseMotion, showcasePalette } from "../../../quarks/showcase";
 import type { ShowcasePointer } from "../showcase.types";
 import ContextLossFallback from "../ContextLossFallback";
+import StudioEnvironment from "./StudioEnvironment";
 import {
   createCinderNoise,
   screenVertex,
@@ -177,6 +178,7 @@ function ScreenScene({
           uDirection: { value: 1 },
           uSeed: { value: 17.3 },
           uResolution: { value: new Vector2(300, 400) },
+          uSheen: { value: new Vector2(0.1, -0.02) },
         },
         vertexShader: screenVertex,
         fragmentShader: screenFragment,
@@ -274,6 +276,7 @@ function ScreenScene({
     const targetY = pointer.current.x * 0.14 + 0.1;
     group.rotation.x += (targetX - group.rotation.x) * blend;
     group.rotation.y += (targetY - group.rotation.y) * blend;
+    material.uniforms.uSheen.value.set(group.rotation.y, group.rotation.x);
     const moving =
       Math.abs(group.rotation.x - targetX) +
         Math.abs(group.rotation.y - targetY) >
@@ -434,6 +437,7 @@ export default function ProjectPreview(props: ProjectPreviewProps) {
     >
       <ambientLight intensity={1.1} color="#dce9ee" />
       <ContextLossFallback onFailure={props.onFailure} />
+      <StudioEnvironment />
       <directionalLight position={[-3, 4, 5]} intensity={2.8} color="#fff6e8" />
       <directionalLight
         position={[3, 1, -2]}

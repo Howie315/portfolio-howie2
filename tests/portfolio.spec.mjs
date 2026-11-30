@@ -334,6 +334,43 @@ test("project renderers settle after queued transitions and restore artwork afte
   }
   await page.locator("#experience").scrollIntoViewIfNeeded();
   await expect(page.locator(".connected-globe.is-ready")).toBeVisible();
+  await expect(
+    page.locator(".connected-globe__stage > div:has(canvas)"),
+  ).toHaveCSS("opacity", "1");
+  await page.getByRole("button", { name: "Pause globe rotation" }).click();
+  await expect(page.locator(".connected-globe")).toHaveAttribute(
+    "data-globe-motion",
+    "still",
+  );
+  const globe = page.locator(".connected-globe canvas");
+  // Let the demand frame finish before comparing the paused rendered artwork.
+  await page.evaluate(
+    () =>
+      new Promise((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(resolve)),
+      ),
+  );
+  const bounds = await globe.boundingBox();
+  // Compare the rendered interior, excluding the HTML button's hover transition.
+  const captureGlobe = () =>
+    page.screenshot({
+      clip: {
+        x: bounds.x + 20,
+        y: bounds.y + 20,
+        width: bounds.width - 40,
+        height: bounds.height - 95,
+      },
+    });
+  const paused = await captureGlobe();
+  await page.waitForTimeout(250);
+  expect(
+    paused.equals(await captureGlobe()),
+    "Pause freezes globe and orbital highlight",
+  ).toBe(true);
+  await page.getByRole("button", { name: "Resume globe rotation" }).click();
+  await expect
+    .poll(async () => !paused.equals(await captureGlobe()))
+    .toBe(true);
   await page
     .locator(".connected-globe canvas")
     .evaluate((canvas) =>

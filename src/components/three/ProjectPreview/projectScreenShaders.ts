@@ -51,6 +51,7 @@ export const screenVertex = /* glsl */ `
 export const screenFragment = /* glsl */ `
   uniform sampler2D uFrom, uTo, uNoise;
   uniform vec2 uFromFit, uToFit, uResolution;
+  uniform vec2 uSheen;
   uniform float uProgress, uBurn, uDirection, uSeed;
   varying vec2 vUv;
 
@@ -120,6 +121,13 @@ export const screenFragment = /* glsl */ `
           + vec3(1.4, 0.56, 0.09) * thread * 0.8 + vec3(0.95, 0.20, 0.022) * glow * heat * 0.35;
       }
       }
+    }
+    // A narrow, low-opacity glass reflection stays clear of the active ember.
+    if (uBurn < 0.5) {
+      float line = 0.83 + uSheen.x * 0.45 + (vUv.y - 0.5) * 0.22;
+      float glint = exp(-pow((vUv.x - line) / 0.035, 2.0));
+      float edge = smoothstep(0.65, 1.0, vUv.x);
+      image.rgb = mix(image.rgb, vec3(0.88, 0.98, 1.0), glint * edge * 0.045);
     }
     gl_FragColor = image;
     #include <colorspace_fragment>

@@ -107,7 +107,13 @@ export default function ProjectGallery({
   return (
     <div className={`project-gallery project-gallery--${variant}`} ref={region}>
       <div className="project-gallery__heading">
-        <span aria-live="polite">{label}</span>
+        <span className="project-gallery__selection" aria-live="polite">
+          <span className="project-gallery__ordinal" aria-hidden="true">
+            {String(index + 1).padStart(2, "0")} /{" "}
+            {String(images.length).padStart(2, "0")}
+          </span>
+          {label}
+        </span>
         <span aria-hidden="true">Open full image ↗</span>
       </div>
       <button

@@ -27,6 +27,7 @@ const vertexShader = /* glsl */ `
   varying float vLayer;
   varying float vNear;
   varying float vSeed;
+  varying float vTracer;
 
   void main() {
     vec3 point = position;
@@ -39,6 +40,9 @@ const vertexShader = /* glsl */ `
     vLayer = aLayer;
     vNear = 1.0 - smoothstep(4.0, 6.0, -viewPosition.z);
     vSeed = aSeed;
+    float angle = atan(position.z, position.x);
+    vTracer = pow(max(0.0, cos(angle - uTime * 0.28)), 32.0) * step(0.5, aLayer);
+    gl_PointSize *= 1.0 + vTracer * 0.25;
   }
 `;
 
@@ -50,6 +54,7 @@ const fragmentShader = /* glsl */ `
   varying float vLayer;
   varying float vNear;
   varying float vSeed;
+  varying float vTracer;
 
   void main() {
     float radius = length(gl_PointCoord - vec2(0.5));
@@ -58,7 +63,10 @@ const fragmentShader = /* glsl */ `
     vec3 color = mix(uCoreColor, uOrbitColor, smoothstep(0.35, 0.9, vLayer));
     color = mix(color * 0.5, color, 0.48 + vNear * 0.52);
     color += vec3(1.0) * vNear * (1.0 - vLayer) * 0.12;
-    float alpha = softDisc * softDisc * sparkle * uOpacity;
+    // Back-facing core points recede; one slow highlight follows the existing orbit.
+    float depth = mix(0.38, 1.0, vNear);
+    color += uOrbitColor * vTracer * 0.18;
+    float alpha = softDisc * softDisc * sparkle * uOpacity * depth;
     gl_FragColor = vec4(color, alpha);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>

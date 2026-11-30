@@ -14,6 +14,21 @@
 .project-gallery__heading > span:first-child {
   font-weight: 700;
 }
+.project-gallery__selection {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+.project-gallery__ordinal {
+  border-right: 1px solid #91aebc80;
+  color: #526180;
+  font-family: var(--portfolio-utility);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  padding-right: 12px;
+  white-space: nowrap;
+}
 .project-gallery__heading > span:last-child {
   font-size: 10px;
 }

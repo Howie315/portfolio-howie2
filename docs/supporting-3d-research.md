@@ -1,5 +1,7 @@
 # Supporting 3D sections
 
+The subsequent Luna-assisted comparison and material/depth polish are recorded in [round two](supporting-3d-research-round-two.md).
+
 The portfolio keeps its Valley scene and concise recruiter copy. Supporting work uses an object showcase (Lane C): physical screen frames, restrained pointer depth, and normal HTML actions. Experience retains the requested particle globe; portrait and contact retain their existing WebGPU effects.
 
 ## References inspected
