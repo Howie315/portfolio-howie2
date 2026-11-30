@@ -15,11 +15,11 @@
       body {
         margin: 0;
         background: #f3f4f5;
-        color: #17232c;
+        color: #111;
         font:
-          15px/1.4 Arial,
-          Helvetica,
-          sans-serif;
+          16px/1.35 "Times New Roman",
+          Times,
+          serif;
       }
       main {
         max-width: 860px;
@@ -32,13 +32,16 @@
         font-size: 34px;
         line-height: 1.1;
         margin: 0 0 5px;
+        text-align: center;
       }
       h2 {
         font-size: 15px;
         line-height: 1.25;
         margin: 22px 0 9px;
         padding-bottom: 5px;
-        border-bottom: 1px solid #aeb9c2;
+        border-bottom: 1px solid #111;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
       }
       h3 {
         font-size: 15px;
@@ -57,10 +60,12 @@
         font-size: 16px;
         font-weight: 700;
         margin-bottom: 8px;
+        text-align: center;
       }
       .contact {
         font-size: 13px;
         line-height: 1.5;
+        text-align: center;
       }
       .contact p {
         margin: 0;
@@ -71,6 +76,15 @@
       .position {
         font-size: 14px;
         margin: 2px 0 6px;
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .job-title {
+        font-style: italic;
+      }
+      .date {
+        white-space: nowrap;
       }
       ul {
         padding-left: 18px;
@@ -137,12 +151,19 @@
         .contact {
           font-size: 12px;
         }
+        .position {
+          display: block;
+        }
+        .date {
+          display: block;
+          margin-top: 2px;
+        }
       }
       @media print {
         body {
           background: white;
           color: black;
-          font-size: 10.5pt;
+          font-size: 11pt;
           line-height: 1.3;
         }
         main {
@@ -177,7 +198,8 @@
           line-height: 1.35;
         }
         .position {
-          font-size: 10.5pt;
+          display: flex;
+          font-size: 11pt;
           margin: 1pt 0 4pt;
           break-after: avoid;
         }
@@ -200,7 +222,7 @@
           margin-top: 7pt;
         }
         .project-source {
-          font-size: 9pt;
+          font-size: 10pt;
         }
         @page {
           size: letter;
@@ -229,17 +251,16 @@
           <a href="mailto:nguyen.howie2010@gmail.com"
             >nguyen.howie2010@gmail.com</a
           >
-          | <a href="tel:+15132825266">+1 513 282-5266</a>
-        </p>
-        <p>
-          <a href="https://howie-portfolio.vercel.app"
-            >howie-portfolio.vercel.app</a
-          >
-          | <a href="https://github.com/Howie315">github.com/Howie315</a>
+          | <a href="tel:+15132825266">+1 513 282-5266</a> |
+          <a href="https://github.com/Howie315">github.com/Howie315</a>
         </p>
         <p>
           <a href="https://www.linkedin.com/in/howie-nguyen-491587216/"
             >linkedin.com/in/howie-nguyen-491587216</a
+          >
+          |
+          <a href="https://howie-portfolio.vercel.app"
+            >howie-portfolio.vercel.app</a
           >
         </p>
       </div>
@@ -251,37 +272,22 @@
         healthcare.
       </p>
 
-      <h2>Skills</h2>
-      <div class="skills">
-        <p>
-          <strong>Frontend:</strong> React, TypeScript, JavaScript, React
-          Native, HTML, CSS, SCSS, Tailwind CSS
-        </p>
-        <p>
-          <strong>Data and APIs:</strong> RTK Query, Firebase, Firebase
-          Analytics, MongoDB, API integration
-        </p>
-        <p>
-          <strong>Developer tools:</strong> Model Context Protocol (MCP), AWS,
-          Nexus, Git, Vercel, CI/CD
-        </p>
-      </div>
-
       <h2>Professional Experience</h2>
       <article>
         <h3>Synchrony Financial</h3>
         <p class="position">
-          <strong>Front End Software Engineer</strong> | 07/2024 - Present
+          <span class="job-title">Front End Software Engineer</span>
+          <span class="date">07/2024 - Present</span>
         </p>
         <ul>
           <li>
-            Built a ChatGPT app that presents Synchrony Marketplace cards
-            through custom widgets backed by Model Context Protocol (MCP) tools.
+            Built Model Context Protocol (MCP) tools used by 12+ teams with an
+            AWS-hosted AI harness for code implementation and review,
+            integrating Apptimize, ServiceNow, Microsoft Teams, and Splunk.
           </li>
           <li>
-            Built MCP tools for Apptimize, ServiceNow, Microsoft Teams, and
-            Splunk, now used with an AWS-hosted AI harness by 12+ teams to
-            implement and review code.
+            Built a ChatGPT app that presents Synchrony Marketplace cards
+            through custom widgets backed by MCP tools.
           </li>
           <li>
             Published a reusable AI orchestration framework to Nexus for
@@ -292,7 +298,8 @@
       <article>
         <h3>Sizzle</h3>
         <p class="position">
-          <strong>Front End Engineer</strong> | 07/2023 - 07/2024
+          <span class="job-title">Front End Engineer</span>
+          <span class="date">07/2023 - 07/2024</span>
         </p>
         <ul>
           <li>
@@ -337,6 +344,21 @@
           >
         </p>
       </article>
+      <h2>Technical Skills</h2>
+      <div class="skills">
+        <p>
+          <strong>Frontend:</strong> React, TypeScript, JavaScript, React
+          Native, HTML, CSS, SCSS, Tailwind CSS
+        </p>
+        <p>
+          <strong>Data and APIs:</strong> RTK Query (Redux Toolkit), Firebase,
+          Firebase Analytics, MongoDB, API integration
+        </p>
+        <p>
+          <strong>Developer tools:</strong> Model Context Protocol (MCP), AWS,
+          Nexus, Git, Vercel, CI/CD
+        </p>
+      </div>
     </main>
   </body>
 </html>

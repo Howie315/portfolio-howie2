@@ -55,10 +55,9 @@ test("resume offers a real PDF download and a readable mobile/print layout", asy
   await expect(
     page.getByRole("heading", { name: "Professional Experience", exact: true }),
   ).toBeVisible();
-  await expect(page.locator("main")).toHaveCSS(
-    "font-family",
-    "Arial, Helvetica, sans-serif",
-  );
+  await expect(
+    page.getByRole("heading", { name: "Technical Skills", exact: true }),
+  ).toBeVisible();
 });
 
 test.describe("HTML content and controls", () => {

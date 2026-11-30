@@ -4,17 +4,17 @@ Reviewed November 29, 2026. Target: balanced frontend engineering and AI develop
 
 ## ATS compatibility
 
-No universal ATS score or job-match percentage is assigned. No target job description or employer ATS was supplied, and local PDF text extraction is not an ATS simulator.
+No universal ATS score or job-match percentage is assigned. The subsequent [job/template benchmark](resume-job-benchmark.md) compares current employer descriptions, but no single application target or employer ATS was selected. Local PDF text extraction is not an ATS simulator.
 
 - **Format:** one-page, tagged, text-based PDF named `Howie_Nguyen_Resume.pdf`, exported from the editable `public/resume.html` source.
-- **Reading order:** contact information, Summary, Skills, Professional Experience, Projects. Plain-text extraction preserves this sequence and the experience bullets.
-- **Layout:** one column, Arial, 10.5 pt print body, standard section names, consistent `MM/YYYY` dates. No tables, text boxes, skill bars, images, page headers/footers, or decorative icons in the PDF.
+- **Reading order:** contact information, Summary, Professional Experience, Projects, Technical Skills. Plain-text extraction preserves this sequence and the experience bullets.
+- **Layout:** Jake-inspired one-column format, Times New Roman, 11 pt print body, standard section names, consistent `MM/YYYY` dates. No tables, text boxes, skill bars, images, page headers/footers, or decorative icons in the PDF. Dates are visually aligned within their role lines and checked in extracted text.
 - **Contact:** email, phone, portfolio, GitHub, and LinkedIn appear as visible text in the document body. Seven PDF link annotations include the two project repositories.
 - **Submission:** the HTML page now offers a direct PDF download as well as browser printing. The toolbar is excluded from print.
 
 ## Keyword coverage
 
-These terms describe supplied experience and projects. They are not inferred requirements from a job description, and frequency alone does not establish qualification or guarantee an interview.
+These terms describe supplied experience and projects. The benchmark maps them to job requirements without treating frequency alone as qualification or a guarantee of an interview.
 
 | Area                | Explicit terms retained or surfaced                                                 |
 | ------------------- | ----------------------------------------------------------------------------------- |
@@ -42,10 +42,10 @@ Each role remains at three bullets. A number is used where supplied; unmeasured 
 - The 12+ adoption figure comes from Howie's report that more than twelve teams use the new tools and AWS-hosted harness. It is not independently audited.
 - The 25% and 18% figures, employers, titles, and dates are retained from the current published resume. Older archived entries with conflicting dates were not restored.
 - Education details were requested but not supplied. No school, degree, graduation date, certification, location, or additional employment is fabricated.
-- Tailoring to a particular opening still requires its job description. No guarantee of ATS ranking or screening outcome is made.
+- A particular application still needs a role-specific review; the mixed-market benchmark is not a complete qualification match. No guarantee of ATS ranking or screening outcome is made.
 
 ## Export and verification
 
 Run `npm run resume:export` after editing the resume HTML. It uses installed Playwright Chromium to print the same source with print styles, no page headers/footers, and tagged text. Commit the resulting public PDF alongside the HTML so Vercel does not need a browser during its build.
 
-The exported PDF was reopened with pypdf: one Letter-size page, readable text, and seven link annotations. A Poppler render was visually inspected for clipping, overlaps, missing glyphs, and reading order. The PDF is about 71 kB. Intermediate render/text checks live in ignored `output/pdf/`.
+The exported PDF was reopened with pypdf: one Letter-size page, readable text, and seven link annotations. A Poppler render was visually inspected for clipping, overlaps, missing glyphs, and reading order. The current serif PDF is about 102 kB. Intermediate render/text checks live in ignored `output/pdf/`.
