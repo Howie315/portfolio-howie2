@@ -8,7 +8,7 @@ The [original jakegut/resume repository](https://github.com/jakegut/resume) is a
 
 Those are useful layout choices, not evidence that the template is universally best or that every fork represents an official update. This version borrows the visual principles through the existing editable HTML/PDF workflow; no LaTeX build dependency or copied TeX macros are added.
 
-For Howie's supplied work history, the order is **Summary → Professional Experience → Projects → Technical Skills**. The current employment and adoption result appear before the skills inventory. Education remains omitted until details are supplied. The print design uses Times New Roman at 11 pt, centered two-line contact information, restrained section rules, and right-aligned dates within each otherwise linear role entry. Source and PDF text order are checked rather than assuming visual alignment guarantees parsing.
+Following Howie's November 30 request, the order is **Education → Professional Experience → Projects → Technical Skills**. Education replaces the summary using the two credentials recovered from the earlier resume. The current employment and adoption result still appear before the skills inventory. The print design uses Times New Roman at 11 pt, centered two-line contact information, restrained section rules, and right-aligned dates within each otherwise linear entry. Source and PDF text order are checked rather than assuming visual alignment guarantees parsing.
 
 ## Employer pages inspected
 
@@ -37,7 +37,7 @@ Search results for specific Troveo, 1Password, Ramp, and Beacon AI postings were
 ## How to adapt the base for an actual application
 
 - **AI experience / developer platform:** retain the MCP-adoption → API-to-MCP migration → ChatGPT-widgets → reusable-framework order. Prepare a concrete walkthrough of one MCP integration, the migration from embedded skill API calls, the harness's role, how teams onboarded, and what “12+ teams” counts. Only add authentication, testing, error-handling, or evaluation details you can substantiate.
-- **Frontend product role:** lead the summary with React/TypeScript interfaces; put the ChatGPT widget bullet first within Synchrony while retaining the adoption bullet. Use the dashboard and shared styling work as product/UI examples. Prepare a feature walkthrough from design to API data to the rendered screen.
+- **Frontend product role:** emphasize React/TypeScript interfaces in the experience and project descriptions; put the ChatGPT widget bullet first within Synchrony while retaining the adoption bullet. Use the dashboard and shared styling work as product/UI examples. Prepare a feature walkthrough from design to API data to the rendered screen.
 - **Higher-seniority full-stack role:** use the descriptions as gap prompts. Do not relabel the actual employment titles, inflate years, or claim production architecture/operations ownership solely to mirror the ad.
 
 No ATS match percentage is assigned across this mixed sample: a shared keyword count would conceal differences in required seniority, location, education, and production depth. This benchmark identifies supported strengths and unanswered requirements instead.
