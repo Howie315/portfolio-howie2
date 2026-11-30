@@ -9,7 +9,7 @@ No universal ATS score or job-match percentage is assigned. The subsequent [job/
 - **Format:** one-page, tagged, text-based PDF named `Howie_Nguyen_Resume.pdf`, exported from the editable `public/resume.html` source.
 - **Reading order:** contact information, Summary, Professional Experience, Projects, Technical Skills. Plain-text extraction preserves this sequence and the experience bullets.
 - **Layout:** Jake-inspired one-column format, Times New Roman, 11 pt print body, standard section names, consistent `MM/YYYY` dates. No tables, text boxes, skill bars, images, page headers/footers, or decorative icons in the PDF. Dates are visually aligned within their role lines and checked in extracted text.
-- **Contact:** email, phone, portfolio, GitHub, and LinkedIn appear as visible text in the document body. Seven PDF link annotations include the two project repositories.
+- **Contact:** email, phone, portfolio, GitHub, and LinkedIn appear as visible text in the document body. Nine PDF link annotations include both project repositories and direct links to each project's portfolio screenshots.
 - **Submission:** the HTML page now offers a direct PDF download as well as browser printing. The toolbar is excluded from print.
 
 ## Keyword coverage
@@ -48,4 +48,15 @@ Each role remains at three bullets. A number is used where supplied; unmeasured 
 
 Run `npm run resume:export` after editing the resume HTML. It uses installed Playwright Chromium to print the same source with print styles, no page headers/footers, and tagged text. Commit the resulting public PDF alongside the HTML so Vercel does not need a browser during its build.
 
-The exported PDF was reopened with pypdf: one Letter-size page, readable text, and seven link annotations. A Poppler render was visually inspected for clipping, overlaps, missing glyphs, and reading order. The current serif PDF is about 102 kB. Intermediate render/text checks live in ignored `output/pdf/`.
+The exported PDF was reopened with pypdf: one Letter-size page, readable text, and nine link annotations. A Poppler render was visually inspected for clipping, overlaps, missing glyphs, and reading order. Intermediate render/text checks live in ignored `output/pdf/`.
+
+## Final technical, section, formatting, and quantification pass
+
+Applied the user-requested tech-resume-optimizer, resume-formatter, resume-section-builder, resume-quantifier, and creative-portfolio-resume skills after the job benchmark.
+
+- **Technical skills:** four compact categories distinguish languages/styling, frontend frameworks/state, data/APIs, and AI/developer tooling. Redux Toolkit is expanded alongside RTK Query; Expo is supported by the existing JymBois project. No proficiency ratings, unverified cloud services, or job-ad technologies are inserted.
+- **Sections:** retain the concise summary to connect the frontend and AI-tooling work. Professional experience remains first among the substantive evidence sections, ahead of projects and the skills inventory, following the user's Jake-inspired direction and the stronger recent adoption result. Three bullets per employer preserve the user's earlier brevity preference. No filler education, certificates, awards, or coursework is added.
+- **Formatting:** one Letter page, 0.55-inch margins, Times New Roman, 11 pt body, 12 pt section headings, and 10 pt secondary links. The name is intentionally 24 pt for the Jake-inspired hierarchy. Readability and actual extraction are checked rather than treating every generic size/spacing suggestion as a hard requirement.
+- **Metrics:** three of six employment bullets carry supplied quantitative results: 12+ teams using the tools/harness, 25% less deployment time, and 18% less repeated styling code. The remaining three describe the ChatGPT app, framework distribution, and dashboard output. No estimates are manufactured to force a number into each bullet. The four named service integrations provide concrete scope without another redundant count.
+- **Measurement opportunities:** further substantiated improvements would be the number of active repositories consuming the framework, actual ChatGPT-app adoption, and a defensible dashboard workload or usability measure. These remain questions for future evidence, not claims in this version.
+- **Portfolio strategy:** the existing designed, interactive website carries the creative presentation; the PDF stays conventional for applications. New per-project screenshot links connect those two views without embedding images, QR codes, or graphics in the PDF or creating another copy of the career facts to maintain.
