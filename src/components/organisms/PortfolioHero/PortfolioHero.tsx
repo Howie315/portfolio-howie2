@@ -29,10 +29,7 @@ const PortfolioHero = () => {
           Howie <span>Nguyen</span>
           <span className="portfolio-hero__period">.</span>
         </h1>
-        <p>
-          Frontend engineer
-          <br /> React & TypeScript
-        </p>
+        <p>AI Engineer</p>
       </div>
       <div className="portfolio-hero__introduction">
         <div className="portfolio-hero__copy">
@@ -40,13 +37,13 @@ const PortfolioHero = () => {
             <span /> Currently at Synchrony
           </p>
           <h2 data-hero-enter>
-            I build web apps
+            I build AI apps
             <br />
             <em>and developer tools.</em>
           </h2>
           <p className="portfolio-hero__intro" data-hero-enter>
-            I've worked on healthcare dashboards, ChatGPT integrations, and
-            internal tools for writing and reviewing code.
+            I build ChatGPT integrations and MCP tools that engineering teams
+            use to write and review code.
           </p>
           <div className="portfolio-hero__actions" data-hero-enter>
             <a

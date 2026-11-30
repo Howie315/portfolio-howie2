@@ -32,8 +32,7 @@ const PortfolioContact = () => {
             Let's talk<span>.</span>
           </h2>
           <p>
-            If you're hiring a frontend engineer, I'd like to hear about the
-            role.
+            If you're hiring an AI engineer, I'd like to hear about the role.
           </p>
         </div>
         <ContactAction />
