@@ -12,9 +12,9 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
     duration: "July 2024 - Present",
     description: [
       "Equipped 12+ teams with Model Context Protocol (MCP) tools for coding and review in an AWS-hosted AI harness, integrating Apptimize, ServiceNow, Microsoft Teams, Splunk, and other systems.",
-      "Made API integrations reusable across agent workflows by moving calls out of individual skills into shared MCP tools.",
+      "Migrated API calls embedded in agent skills to standalone MCP tools.",
       "Brought Synchrony Marketplace into ChatGPT with interactive widgets that render cards from API data retrieved through MCP.",
-      "Published Synchrony's first AI orchestration package to Nexus, driving adoption across the organization and enabling new AI engineering projects.",
+      "Published Synchrony's first AI orchestration package to Nexus, driving organization-wide adoption and helping grow the AI proof-of-value portfolio to about 10 projects.",
     ],
     technologies: ["React", "TypeScript", "MCP", "AWS"],
   },
