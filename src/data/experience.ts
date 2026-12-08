@@ -11,7 +11,7 @@ export const experienceEntries: ReadonlyArray<ExperienceEntry> = [
     title: "Front End Software Engineer - Synchrony Financial",
     duration: "July 2024 - Present",
     description: [
-      "Equipped 12+ teams with Model Context Protocol (MCP) tools for coding and review in an AWS-hosted AI harness, integrating Apptimize, ServiceNow, Microsoft Teams, and Splunk.",
+      "Equipped 12+ teams with Model Context Protocol (MCP) tools for coding and review in an AWS-hosted AI harness, integrating Apptimize, ServiceNow, Microsoft Teams, Splunk, and other systems.",
       "Made API integrations reusable across agent workflows by moving calls out of individual skills into shared MCP tools.",
       "Brought Synchrony Marketplace into ChatGPT with interactive widgets that render cards from API data retrieved through MCP.",
       "Published Synchrony's first AI orchestration package to Nexus, driving adoption across the organization and enabling new AI engineering projects.",
